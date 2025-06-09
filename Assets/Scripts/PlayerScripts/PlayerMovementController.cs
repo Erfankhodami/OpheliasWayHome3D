@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class PlayerMovementController : MonoBehaviour
 {
-    [SerializeField] private float normalSpeed;
-    [SerializeField] private float crouchSpeed;
+    public float normalSpeed=10;
+    public float runningSpeed = 20;
     private float moveSpeed;
     private Rigidbody playerRigidbody;
     void Start()
