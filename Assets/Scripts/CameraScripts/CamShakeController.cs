@@ -21,10 +21,11 @@ public class CamShakeController : MonoBehaviour
         {
             if (_playerMovementController.isWalking)
             {
-                shakeTime += Time.deltaTime * shakeFrequency;
-                //_firstPersonCamController.offset.z = Mathf.PerlinNoise1D(shakeTime) * shakeAmount;
                 float speedRelativeness = _playerMovementController.moveSpeed / _playerMovementController.normalSpeed;
-                _firstPersonCamController.offset.y = Mathf.Sin(shakeTime) * shakeAmount * speedRelativeness*_playerRigidbody.linearVelocity.normalized.magnitude;
+                speedRelativeness *= Mathf.Clamp(_playerRigidbody.linearVelocity.magnitude,0,1);
+                shakeTime += Time.deltaTime * shakeFrequency*speedRelativeness;
+                //_firstPersonCamController.offset.z = Mathf.PerlinNoise1D(shakeTime) * shakeAmount;
+                _firstPersonCamController.offset.y = Mathf.Sin(shakeTime) * shakeAmount * speedRelativeness;
             }
         }
     }
