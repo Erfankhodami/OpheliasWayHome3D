@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FirstPersonCamController : MonoBehaviour
 {
-    [SerializeField] private Vector3 offset;
+    public Vector3 offset;
     private PlayerMovementController playerMovementController;
     void Start()
     {
