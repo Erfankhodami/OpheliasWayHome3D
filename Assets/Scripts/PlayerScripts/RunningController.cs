@@ -5,15 +5,18 @@ using UnityEngine;
 public class RunningController : MonoBehaviour
 {
     public float maxStamina = 5;
+    [SerializeField] private float runningSpeed = 20;
     private PlayerMovementController playerMovementController;
     private float stamina;
-    private KeyCode runKey= KeyCode.LeftShift;
+    private KeyCode runKey = KeyCode.LeftShift;
     private Coroutine fillStaminaRoutine;
+
     void Start()
     {
         playerMovementController = GetComponent<PlayerMovementController>();
         stamina = maxStamina;
     }
+
     void Update()
     {
         HandleRunning();
@@ -27,6 +30,7 @@ public class RunningController : MonoBehaviour
             Run();
             StopFillingStamina();
         }
+
         if (Input.GetKey(runKey))
         {
             if (stamina <= 0)
@@ -34,9 +38,11 @@ public class RunningController : MonoBehaviour
                 StopRunning();
                 return;
             }
+
             //drain stamina
             DrainStamina();
         }
+
         if (Input.GetKeyUp(runKey))
         {
             //normal walk
@@ -48,13 +54,24 @@ public class RunningController : MonoBehaviour
 
     void Run()
     {
-        playerMovementController.moveSpeed = playerMovementController.runningSpeed;
+        if (playerMovementController.isCrouching)
+        {
+            return;
+        }
+        playerMovementController.moveSpeed = runningSpeed;
+        playerMovementController.isRunning = true;
     }
 
     void StopRunning()
     {
+        if (playerMovementController.isCrouching)
+        {
+            return;
+        }
         playerMovementController.moveSpeed = playerMovementController.normalSpeed;
+        playerMovementController.isRunning = false;
     }
+
     void DrainStamina()
     {
         stamina -= Time.deltaTime;
@@ -68,6 +85,7 @@ public class RunningController : MonoBehaviour
             fillStaminaRoutine = null;
         }
     }
+
     void StartFillingStamina()
     {
         if (fillStaminaRoutine == null)
@@ -78,13 +96,15 @@ public class RunningController : MonoBehaviour
 
     IEnumerator FillStamina()
     {
-        while (stamina<maxStamina)
+        while (stamina < maxStamina)
         {
             if (Input.GetKey(runKey))
             {
                 yield break;
             }
-            stamina+=Time.deltaTime;
+
+            //filling speed is 1.5 times greater than draining it
+            stamina += Time.deltaTime*1.5f;
             yield return null;
         }
     }

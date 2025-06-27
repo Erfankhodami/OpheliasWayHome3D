@@ -6,11 +6,12 @@ public class PlayerMovementController : MonoBehaviour
 {
     [HideInInspector] public bool isWalking;
     public float normalSpeed = 10;
-    public float runningSpeed = 20;
     public float moveSpeed;
     [SerializeField] private float drag = 5;
     [SerializeField] private float movementDeadzone = .8f;
     private Rigidbody playerRigidbody;
+    [HideInInspector] public bool isRunning = false;
+    [HideInInspector] public bool isCrouching = false;
 
     void Start()
     {
@@ -40,7 +41,8 @@ public class PlayerMovementController : MonoBehaviour
             isWalking = false;
         }
         movement.Normalize();
-        playerRigidbody.AddForce(movement * moveSpeed, ForceMode.Force);
+        //using 50 as multiplier
+        playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
         playerRigidbody.linearVelocity *= drag / 10;
     }
 }
