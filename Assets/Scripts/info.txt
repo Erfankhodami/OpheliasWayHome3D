@@ -1,129 +1,104 @@
-🔧 Systems to Consider (Ranked by Value vs Effort)
-1. 🧠 Sanity System (Basic Version)
-Purpose: Adds tension and long-term stakes without needing enemies.
-
-In darkness: slowly trigger post-processing effects (blur, whispering, mild hallucinations).
-
-Example: stay in dark > camera tilt + heartbeat + faint whisper.
-
-Easy to do using Unity's post-processing + timers.
-
-2. 📓 Simple Journal/Objectives System
-Purpose: Keeps player focused and connected to story.
-
-After major moments, show small popup:
-
-📓 “New Goal: Find a way out of the bus stop.”
-
-Optional: Press Tab to open Journal with 1-2 notes.
-
-Makes the world feel “designed,” not random.
-
-3. 🔁 Checkpoints / Auto-Save System
-Purpose: Helps in future levels and replay testing.
-
-Trigger saves after puzzles, cutscenes, or at gates.
-
-Even just remembering flashlight state or sanity is useful.
-
-4. 📦 Basic Inventory System (Lightweight)
-Purpose: Supports puzzles and gives a layer of interactivity.
-
-Max 3–5 slots.
-
-Can store things like: fuse, battery, key, strange photo, etc.
-
-UI pops up on pickup only.
-
-5. 💬 Subtitle / Monologue System
-Purpose: Tells story and sets mood without extra cutscenes.
-
-Trigger when player enters area or solves puzzle.
-
-Adds Ophelia’s personality:
-
-“This place doesn’t feel right anymore.”
-
-6. 👣 Footstep Sound Manager
-Purpose: Subtle immersion tool.
-
-Change footstep SFX based on ground (concrete, grass, leaves).
-
-Also useful for stealth levels later.
-
-7. 🎭 Event Trigger System (Reusable Scare Logic)
-Purpose: Lets you easily add horror moments later.
-
-A generic trigger script → plays sound, spawns shadow, flickers light.
-
-Reuse across levels without rebuilding logic.
-
-
-
-
-
-
-
-
-
-🎮 Level 1 (Bus Stop) - Solo Dev Coding To-Do List
-✅ Core Setup
- //Set up new Unity scene for the bus stop
-
- //Import essential assets (terrain, props, lighting)
-
- //Basic player controller (walking, looking around, crouch/run)
-
- Main camera setup (with post-processing if needed)
-
- Assign BusStopCutSceneController.cs to player and make it indipenend of PlayerMovment.cs script
+🧭 Full Mechanics Roadmap (GDD-Based)
+✅ Phase 1: Core Systems (Week 1)
+ Flashlight (toggle on/off, with battery drain)
  
-🎬 Cutscene System
- //Design and implement a cutscene system (trigger-based)
+ inventory system (for items and drawing pages)
+ 
+ Basic interaction system (for doors, lockers, light switches)
 
- Create timeline cutscene: Player arriving at bus stop
+ //Movement (Walk, Run, Jump, Crouch)
 
- Add camera transitions and sound FX to cutscene
-
- Implement cutscene skip feature
-
-🧩 Puzzle System (1–2 small puzzles)
- Design simple puzzles (e.g., fuse box, find item to unlock path)
-
- Create interaction system (click/use items)
-
- Inventory system (if needed for puzzles)
-
- Puzzle success logic + small feedback (e.g., eerie sound, animation)
-
-👻 Horror Elements
- Ambient sounds (wind, distant footsteps, etc.)
-
- Basic jumpscare system (trigger area → play animation/SFX)
-
- Subtle visual effects (flickering lights, shadows)
-
- Randomized creepy events (e.g., noise behind player)
-
-🚶 Scene Navigation
- Invisible walls or blockers to restrict player movement
-
- Trigger to end level (e.g., after cutscene/puzzle complete)
-
- Save/load checkpoint (optional but helpful)
-
-🧪 Debug & Tools
- Toggle for debug info (e.g., FPS, trigger zones)
-
- Level reload hotkey (for testing puzzles)
-
- Dev cheat: unlock all interactions for testing
+ //Stamina system
 
 
+🧠 Phase 2: Sanity & Flashlight Mechanics (Week 2)
+ Sanity system (decreases in darkness, increases near light)
 
+ Visual/audio sanity effects (blurring, whispers, heartbeat)
 
+ Flashlight upgrade system (charge using light after upgrade)
 
+ Battery pickups and battery bar UI
 
+👻 Phase 3: Enemy AI (Week 3–4)
+🔨 Common Framework:
+ Patrol, chase, detect player
 
+ Audio feedback (alert sounds)
 
+ Losing sight and returning to path
+
+ Death/catch system (restart or respawn)
+
+🧔 Father (Level 2):
+ Roaming AI
+
+ Speed boost on chase
+
+ Belt attack VFX/sfx
+
+ Can be dodged by hiding (grasses, trees)
+
+🤱 Mother (Level 3):
+ Cabin patrol system
+
+ Enter/exit house mechanic
+
+ Slow crawl and sound tracking
+
+ Fog detection limited by flashlight
+
+🧒 Brother (Level 4):
+ Roaming AI + random ball throws
+
+ Sprint chase if player is spotted
+
+ Break line of sight to escape
+
+ Hide behind buildings mechanic
+
+📖 Phase 4: Drawing Book System (Week 5)
+ Page pickup → triggers memory/dialogue
+
+ Track pages per level
+
+ Block level transition unless all pages are found
+
+ Pages placed in specific puzzles (locker + key, stealth zones, etc.)
+
+🎮 Phase 5: Level-Specific Mechanics (Week 6)
+ Simple cutscenes (Ophelia’s lines, camera movement)
+
+ Trigger areas for jumpscares or events
+
+ Level transition triggers (after pages found)
+
+ Final falling sequence (Level 5 ending)
+
+🧪 Phase 6: UI + Save/Load (Week 7)
+ Main menu + start game
+
+ Pause menu
+
+ Simple checkpoint or respawn system
+
+ Drawing book UI (optional but nice)
+
+🧹 Phase 7: Polish & Testing (Week 8)
+ Polish visuals, add audio
+
+ Optimize lighting/performance
+
+ Playtest + fix bugs
+
+ Final export for Itch.io or your platform
+
+🔥 Extras (if you have time)
+Inventory UI for keys
+
+Flashlight flicker when enemy is close
+
+Memory flashbacks (audio+visual) on finding pages
+
+Creepy whispering AI audio detection
 
