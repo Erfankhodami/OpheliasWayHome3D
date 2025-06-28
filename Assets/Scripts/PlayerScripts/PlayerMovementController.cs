@@ -45,4 +45,5 @@ public class PlayerMovementController : MonoBehaviour
         playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
         playerRigidbody.linearVelocity *= drag / 10;
     }
+    
 }
