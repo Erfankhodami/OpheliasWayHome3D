@@ -14,6 +14,11 @@ public class InventoryUIController : MonoBehaviour
         counter++;
     }
 
+    public void MoveSelectionIndicator(int num)
+    {
+        selectionIndicator.transform.position=placeHolders[num].transform.position;
+    }
+
     public void EnableDialog(string itemName)
     {
         pickupDialogText.gameObject.SetActive(true);

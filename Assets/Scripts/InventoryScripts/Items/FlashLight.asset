@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: flash light
   iconPrefab: {fileID: 8663994064567043214, guid: b7348a0c3bf79fc4598099bb384ff35e, type: 3}
+  modelPrefab: {fileID: 1995335767024316928, guid: ee0a4d856122d5945b80c44431cbb5c0, type: 3}
+  inHandPrefab: {fileID: 3813448106712704097, guid: 1a7afb903de20ec4aa4ad69aa4e2218f, type: 3}

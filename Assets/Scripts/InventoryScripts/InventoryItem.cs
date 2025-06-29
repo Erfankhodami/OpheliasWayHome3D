@@ -4,6 +4,8 @@ using UnityEngine;
 [System.Serializable]
 public class InventoryItem : ScriptableObject
 {
-    public string name;
+    public new string name;
     public GameObject iconPrefab;
+    public GameObject modelPrefab;
+    public GameObject inHandPrefab;
 }
