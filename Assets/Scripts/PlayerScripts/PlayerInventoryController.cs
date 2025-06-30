@@ -83,7 +83,7 @@ public class PlayerInventoryController : MonoBehaviour
         _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
         _inHandItemGameObject.transform.SetParent(_handPlaceHolder.transform);
         
-        _itemsInteractionController.FindItemInHand(selectedItem.inHandPrefab);
+        _itemsInteractionController.FindItemInHand(_inHandItemGameObject);
     }
 
     void AddItemToInventory(GameObject gameObject)
