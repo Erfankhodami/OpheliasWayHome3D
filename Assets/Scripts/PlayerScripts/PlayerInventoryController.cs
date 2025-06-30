@@ -10,9 +10,11 @@ public class PlayerInventoryController : MonoBehaviour
     private GameObject _inHandItemGameObject;
     private InventoryUIController _inventoryUIController;
     private GameObject _handPlaceHolder;
+    private ItemsInteractionController _itemsInteractionController;
 
     void Start()
     {
+        _itemsInteractionController=GetComponent<ItemsInteractionController>();
         _handPlaceHolder = Camera.main.transform.GetChild(0).gameObject;
         _inventoryUIController = FindFirstObjectByType<InventoryUIController>();
     }
@@ -25,7 +27,6 @@ public class PlayerInventoryController : MonoBehaviour
         {
             if (theObjectPlayerIsFacing.CompareTag("Item"))
             {
-                print(theObjectPlayerIsFacing);
                 _inventoryUIController.EnableDialog(theObjectPlayerIsFacing.name);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
@@ -81,6 +82,8 @@ public class PlayerInventoryController : MonoBehaviour
         selectedItem = inventoryItems[num-1];
         _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
         _inHandItemGameObject.transform.SetParent(_handPlaceHolder.transform);
+        
+        _itemsInteractionController.FindItemInHand(selectedItem.inHandPrefab);
     }
 
     void AddItemToInventory(GameObject gameObject)
