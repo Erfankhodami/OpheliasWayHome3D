@@ -798,7 +798,6 @@ GameObject:
   m_Component:
   - component: {fileID: 451069433}
   - component: {fileID: 451069435}
-  - component: {fileID: 451069434}
   m_Layer: 0
   m_Name: HandPlaceHolder
   m_TagString: Untagged
@@ -821,18 +820,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 330585546}
   m_LocalEulerAnglesHint: {x: 0, y: 27.38, z: 0}
---- !u!114 &451069434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 451069432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f302aeef82cc09446b0e4addea9d9624, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &451069435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2091,7 +2078,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3708399ff56bdbd41bb21bc9dfaa1a8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inventoryItems: []
+  inventoryItems:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   rayDistance: 10
   selectedItem: {fileID: 0}
 --- !u!114 &1259887177

@@ -1,17 +1,34 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class InventoryUIController : MonoBehaviour
 { 
+    
     [SerializeField] private GameObject[] placeHolders;
     [SerializeField] private GameObject selectionIndicator;
     [SerializeField] private int counter=0;
     [SerializeField] private TextMeshProUGUI pickupDialogText;
-    public void AddItem(InventoryItem item)
+    private List<InventoryItem> _inventoryItems=new List<InventoryItem>();
+    private List<GameObject> _inventoryItemsGameObjects=new List<GameObject>();
+    public void AddItem(InventoryItem item,int whereToPlace)
     {
-        Vector3 pos=placeHolders[counter].transform.position;
-        Instantiate(item.iconPrefab,pos,Quaternion.identity,transform);
-        counter++;
+        Vector3 pos=placeHolders[whereToPlace].transform.position;
+        _inventoryItemsGameObjects.Add(Instantiate(item.iconPrefab,pos,Quaternion.identity,transform));
+        _inventoryItems.Add(item);
+    }
+
+    public void RemoveItem(InventoryItem item)
+    {
+        for (int i = 0; i < _inventoryItems.Count; i++)
+        {
+            if (_inventoryItems[i] == item)
+            {
+                _inventoryItems[i]=null;
+                Destroy(_inventoryItemsGameObjects[i]);
+                _inventoryItemsGameObjects[i]=null;
+            }
+        }
     }
 
     public void MoveSelectionIndicator(int num)

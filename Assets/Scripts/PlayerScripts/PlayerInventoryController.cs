@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class PlayerInventoryController : MonoBehaviour
 {
-    [SerializeField] private List<InventoryItem> inventoryItems;
+    [SerializeField] private List<InventoryItem> inventoryItems=new List<InventoryItem>(){null,null,null,null,null,null};
     [SerializeField] private float rayDistance;
     [SerializeField] private InventoryItem selectedItem;
     private GameObject _inHandItemGameObject;
@@ -34,6 +35,11 @@ public class PlayerInventoryController : MonoBehaviour
                 }
             }
         }
+
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            DropItem(_inHandItemGameObject.GetComponent<ItemHolder>().item);
+        }
         CheckForItemSelection();
     }
 
@@ -46,6 +52,22 @@ public class PlayerInventoryController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             SelectItem(2);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            SelectItem(3);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            SelectItem(4);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            SelectItem(5);
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            SelectItem(6);
         }
     }
 
@@ -65,19 +87,23 @@ public class PlayerInventoryController : MonoBehaviour
     {
         AddItemToInventory(item);
         Destroy(item);
-        SelectItem(inventoryItems.Count);
+        //SelectItem(inventoryItems.Count);
+    }
+
+    private void DropItem(InventoryItem item)
+    {
+        RemoveItemFromInventory(item);
+        Instantiate(item.modelPrefab,transform.position,Quaternion.identity);
+        Destroy(_inHandItemGameObject);
     }
 
     void SelectItem(int num)
     {
-        if (num > inventoryItems.Count)
+        _inventoryUIController.MoveSelectionIndicator(num-1);
+        Destroy(_inHandItemGameObject);
+        if (inventoryItems[num - 1] is null)
         {
             return;
-        }
-        _inventoryUIController.MoveSelectionIndicator(num-1);
-        if (_inHandItemGameObject != null)
-        {
-            Destroy(_inHandItemGameObject);
         }
         selectedItem = inventoryItems[num-1];
         _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
@@ -86,11 +112,18 @@ public class PlayerInventoryController : MonoBehaviour
         _itemsInteractionController.FindItemInHand(_inHandItemGameObject);
     }
 
+    void RemoveItemFromInventory(InventoryItem item)
+    {
+        int index = FindInventoryItemInList(item, inventoryItems);
+        inventoryItems[index]=null;
+        _inventoryUIController.RemoveItem(item);
+    }
     void AddItemToInventory(GameObject gameObject)
     {
         InventoryItem item=GetInventoryItem(gameObject);
-        inventoryItems.Add(item);
-        _inventoryUIController.AddItem(item);
+        int index = FindFirstEmptyCellIndex(inventoryItems);
+        inventoryItems[index]=item;
+        _inventoryUIController.AddItem(item,index);
     }
 
     InventoryItem GetInventoryItem(GameObject item)
@@ -101,5 +134,31 @@ public class PlayerInventoryController : MonoBehaviour
     public List<InventoryItem> GetInventoryItems()
     {
         return inventoryItems;
+    }
+
+    private int FindInventoryItemInList(InventoryItem item,List<InventoryItem> items)
+    {
+        print(item.name);
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i] == item)
+            {
+                return i;
+            }
+        }
+        Debug.LogError("item didnt found!");
+        return -1;
+    }
+
+    private int FindFirstEmptyCellIndex(List<InventoryItem> items)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (items[i] is null)
+            {
+                return i;
+            }
+        }
+        return -1;
     }
 }
