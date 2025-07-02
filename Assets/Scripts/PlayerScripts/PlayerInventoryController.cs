@@ -92,8 +92,13 @@ public class PlayerInventoryController : MonoBehaviour
 
     private void DropItem(InventoryItem item)
     {
-        RemoveItemFromInventory(item);
+        ConsumeItem(item);
         Instantiate(item.modelPrefab,transform.position,Quaternion.identity);
+    }
+
+    private void ConsumeItem(InventoryItem item)
+    {
+        RemoveItemFromInventory(item);
         Destroy(_inHandItemGameObject);
     }
 
