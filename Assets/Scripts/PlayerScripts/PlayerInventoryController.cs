@@ -97,4 +97,9 @@ public class PlayerInventoryController : MonoBehaviour
     {
         return item.GetComponent<ItemHolder>().item;
     }
+
+    public List<InventoryItem> GetInventoryItems()
+    {
+        return inventoryItems;
+    }
 }

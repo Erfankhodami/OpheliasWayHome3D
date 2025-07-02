@@ -5,10 +5,11 @@ using UnityEngine.Experimental.GlobalIllumination;
 
 public class FlashlightController : ItemBehaviour
 {
+    public static bool _hasChargingMod = false;
     [SerializeField] private Light _light;
+    [SerializeField] private float maxCharge = 100;
     private static bool _isActive = false;
-    private static bool _hasChargingMod = false;
-    private static float _chargePercentage=100;
+    private static float _chargeAmount = 100;
     private bool _isCharging = false;
     private FlashlightUIController _flashlightUIController;
     private LayerMask _lightLayerMask;
@@ -16,9 +17,9 @@ public class FlashlightController : ItemBehaviour
 
     private void Start()
     {
-        _lightLayerMask=LayerMask.GetMask("Light");
+        _lightLayerMask = LayerMask.GetMask("Light");
         _flashlightUIController = FindFirstObjectByType<FlashlightUIController>();
-        _light=transform.GetChild(0).gameObject.GetComponent<Light>();
+        _light = transform.GetChild(0).gameObject.GetComponent<Light>();
         if (_isActive)
         {
             TurnOn();
@@ -27,9 +28,10 @@ public class FlashlightController : ItemBehaviour
         {
             TurnOff();
         }
+
         _flashlightUIController.EnableFlashlightUI();
         StartCoroutine(ManageCharging());
-        _hasChargingMod=true;
+        //_hasChargingMod = true;
     }
 
     private void Update()
@@ -38,12 +40,14 @@ public class FlashlightController : ItemBehaviour
         {
             return;
         }
+
         Collider[] hit = Physics.OverlapSphere(transform.position, 1, _lightLayerMask);
         if (hit.Length > 0)
         {
             _isCharging = true;
             return;
         }
+
         _isCharging = false;
     }
 
@@ -56,31 +60,45 @@ public class FlashlightController : ItemBehaviour
             {
                 if (_isActive)
                 {
-                    Decharge(5f);
+                    UpdateCharge(-2f);
                 }
             }
             else
             {
-                Charge(10f);
+                UpdateCharge(10f);
             }
         }
     }
 
-    void Charge(float amount)
+    void UpdateCharge(float amount)
     {
-        _chargePercentage += amount;
-        _flashlightUIController.UpdateFlashlightChargeSlider(_chargePercentage);
-        UpdateIntensity(_chargePercentage);
+        if (amount > 0)
+        {
+            if (_chargeAmount > maxCharge)
+            {
+                return;
+            }
 
+            if (!_hasChargingMod)
+            {
+                return;
+            }
+        }
+
+        if (amount < 0)
+        {
+            if (_chargeAmount < 0)
+            {
+                return;
+            }
+        }
+
+        _chargeAmount += amount;
+        _flashlightUIController.UpdateFlashlightChargeSlider(
+            MathUtilities.MapNumberToPercent(_chargeAmount, maxCharge));
+        UpdateIntensity(_chargeAmount);
     }
 
-    void Decharge(float amount)
-    {
-        _chargePercentage -= amount;
-        _flashlightUIController.UpdateFlashlightChargeSlider(_chargePercentage);
-        UpdateIntensity(_chargePercentage);
-    }
-    
     public override void Interact()
     {
         if (!_isActive)
@@ -92,6 +110,7 @@ public class FlashlightController : ItemBehaviour
             TurnOff();
         }
     }
+
     private void TurnOn()
     {
         _light.enabled = true;
@@ -100,7 +119,7 @@ public class FlashlightController : ItemBehaviour
 
     private void TurnOff()
     {
-        _light.enabled=false;
+        _light.enabled = false;
         _isActive = false;
     }
 
@@ -115,5 +134,10 @@ public class FlashlightController : ItemBehaviour
         {
             _flashlightUIController.DisableFlashlightUI();
         }
+    }
+
+    public void InstallMod()
+    {
+        _hasChargingMod = true;
     }
 }

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a066604a87151d44b392734cb02cece, type: 3}
+  m_Name: FlashlightMod
+  m_EditorClassIdentifier: 
+  name: FlashlightChargingMod
+  iconPrefab: {fileID: 8663994064567043214, guid: dcdd597582a2fcc4ea84d98131e04d91, type: 3}
+  modelPrefab: {fileID: 8921324255699371673, guid: ed2a56b7fc36730488e91e37b91b8212, type: 3}
+  inHandPrefab: {fileID: 8334266593038132868, guid: 1032225319af2234594fbb944833708d, type: 3}
