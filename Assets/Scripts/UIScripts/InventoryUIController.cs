@@ -9,8 +9,8 @@ public class InventoryUIController : MonoBehaviour
     [SerializeField] private GameObject selectionIndicator;
     [SerializeField] private int counter=0;
     [SerializeField] private TextMeshProUGUI pickupDialogText;
-    private List<InventoryItem> _inventoryItems=new List<InventoryItem>();
-    private List<GameObject> _inventoryItemsGameObjects=new List<GameObject>();
+    private readonly List<InventoryItem> _inventoryItems=new List<InventoryItem>();
+    private readonly List<GameObject> _inventoryItemsGameObjects=new List<GameObject>();
     public void AddItem(InventoryItem item,int whereToPlace)
     {
         Vector3 pos=placeHolders[whereToPlace].transform.position;

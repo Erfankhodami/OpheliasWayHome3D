@@ -3,22 +3,29 @@ using UnityEngine;
 
 public class ItemsInteractionController : MonoBehaviour
 {
-    [SerializeField] private ItemBehaviour _itemBehaviour;
-
-    public void FindItemInHand(GameObject item)
+    [SerializeField] private ItemBehaviour temInHand;
+    private PlayerInventoryController _playerInventoryController;
+    
+    private void Start()
     {
-        _itemBehaviour = item.gameObject.GetComponent<ItemBehaviour>();
+        _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
+        _playerInventoryController.ItemSelection += FindItemInHand;
+    }
+
+    private void FindItemInHand(GameObject item)
+    {
+        temInHand = item.gameObject.GetComponent<ItemBehaviour>();
     }
 
     void Update()
     {
-        if (_itemBehaviour is null)
+        if (temInHand is null)
         {
             return;
         }
         if (Input.GetKeyDown(KeyCode.F))
         {
-            _itemBehaviour.Interact();
+            temInHand.Interact();
         }       
     }
 }

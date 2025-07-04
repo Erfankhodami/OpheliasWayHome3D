@@ -4,15 +4,15 @@ public class CrouchingController : MonoBehaviour
 {
     [SerializeField] private float crouchSize;
     [SerializeField] private float crouchSpeed = 5;
-    private PlayerMovementController playerMovementController;
+    private PlayerMovementController _playerMovementController;
     private CapsuleCollider _playerCollider;
-    private float normalSize;
+    private float _normalSize;
 
     void Start()
     {
-        playerMovementController = GetComponent<PlayerMovementController>();
+        _playerMovementController = GetComponent<PlayerMovementController>();
         _playerCollider = GetComponent<CapsuleCollider>();
-        normalSize = _playerCollider.height;
+        _normalSize = _playerCollider.height;
     }
 
     void Update()
@@ -20,15 +20,15 @@ public class CrouchingController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftControl))
         {
             _playerCollider.height = crouchSize;
-            playerMovementController.moveSpeed = crouchSpeed;
-            playerMovementController.isCrouching = true;
+            _playerMovementController.moveSpeed = crouchSpeed;
+            _playerMovementController.isCrouching = true;
         }
 
         if (Input.GetKeyUp(KeyCode.LeftControl))
         {
-            _playerCollider.height = normalSize;
-            playerMovementController.moveSpeed = playerMovementController.normalSpeed;
-            playerMovementController.isCrouching = false;
+            _playerCollider.height = _normalSize;
+            _playerMovementController.moveSpeed = _playerMovementController.normalSpeed;
+            _playerMovementController.isCrouching = false;
         }
     }
 }

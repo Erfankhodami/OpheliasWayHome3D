@@ -6,15 +6,15 @@ public class RunningController : MonoBehaviour
 {
     public float maxStamina = 5;
     [SerializeField] private float runningSpeed = 20;
-    private PlayerMovementController playerMovementController;
-    private float stamina;
-    private KeyCode runKey = KeyCode.LeftShift;
-    private Coroutine fillStaminaRoutine;
+    private PlayerMovementController _playerMovementController;
+    private float _stamina;
+    private readonly KeyCode _runKey = KeyCode.LeftShift;
+    private Coroutine _fillStaminaRoutine;
 
     void Start()
     {
-        playerMovementController = GetComponent<PlayerMovementController>();
-        stamina = maxStamina;
+        _playerMovementController = GetComponent<PlayerMovementController>();
+        _stamina = maxStamina;
     }
 
     void Update()
@@ -24,16 +24,16 @@ public class RunningController : MonoBehaviour
 
     void HandleRunning()
     {
-        if (Input.GetKeyDown(runKey))
+        if (Input.GetKeyDown(_runKey))
         {
             //run
             Run();
             StopFillingStamina();
         }
 
-        if (Input.GetKey(runKey))
+        if (Input.GetKey(_runKey))
         {
-            if (stamina <= 0)
+            if (_stamina <= 0)
             {
                 StopRunning();
                 return;
@@ -43,7 +43,7 @@ public class RunningController : MonoBehaviour
             DrainStamina();
         }
 
-        if (Input.GetKeyUp(runKey))
+        if (Input.GetKeyUp(_runKey))
         {
             //normal walk
             //start filling stamina
@@ -54,57 +54,57 @@ public class RunningController : MonoBehaviour
 
     void Run()
     {
-        if (playerMovementController.isCrouching)
+        if (_playerMovementController.isCrouching)
         {
             return;
         }
-        playerMovementController.moveSpeed = runningSpeed;
-        playerMovementController.isRunning = true;
+        _playerMovementController.moveSpeed = runningSpeed;
+        _playerMovementController.isRunning = true;
     }
 
     void StopRunning()
     {
-        if (playerMovementController.isCrouching)
+        if (_playerMovementController.isCrouching)
         {
             return;
         }
-        playerMovementController.moveSpeed = playerMovementController.normalSpeed;
-        playerMovementController.isRunning = false;
+        _playerMovementController.moveSpeed = _playerMovementController.normalSpeed;
+        _playerMovementController.isRunning = false;
     }
 
     void DrainStamina()
     {
-        stamina -= Time.deltaTime;
+        _stamina -= Time.deltaTime;
     }
 
     void StopFillingStamina()
     {
-        if (fillStaminaRoutine != null)
+        if (_fillStaminaRoutine != null)
         {
-            StopCoroutine(fillStaminaRoutine);
-            fillStaminaRoutine = null;
+            StopCoroutine(_fillStaminaRoutine);
+            _fillStaminaRoutine = null;
         }
     }
 
     void StartFillingStamina()
     {
-        if (fillStaminaRoutine == null)
+        if (_fillStaminaRoutine == null)
         {
-            fillStaminaRoutine = StartCoroutine(FillStamina());
+            _fillStaminaRoutine = StartCoroutine(FillStamina());
         }
     }
 
     IEnumerator FillStamina()
     {
-        while (stamina < maxStamina)
+        while (_stamina < maxStamina)
         {
-            if (Input.GetKey(runKey))
+            if (Input.GetKey(_runKey))
             {
                 yield break;
             }
 
             //filling speed is 1.5 times greater than draining it
-            stamina += Time.deltaTime*1.5f;
+            _stamina += Time.deltaTime*1.5f;
             yield return null;
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine.Experimental.GlobalIllumination;
 
 public class FlashlightController : ItemBehaviour
 {
-    public static bool _hasChargingMod = false;
+    private static bool _hasChargingMod = false;
     [SerializeField] private Light _light;
     [SerializeField] private float maxCharge = 100;
     private static bool _isActive = false;
@@ -31,7 +31,7 @@ public class FlashlightController : ItemBehaviour
 
         _flashlightUIController.EnableFlashlightUI();
         StartCoroutine(ManageCharging());
-        //_hasChargingMod = true;
+        //hasChargingMod = true;
     }
 
     private void Update()
@@ -49,6 +49,23 @@ public class FlashlightController : ItemBehaviour
         }
 
         _isCharging = false;
+    }
+
+    public override void Interact()
+    {
+        if (!_isActive)
+        {
+            TurnOn();
+        }
+        else
+        {
+            TurnOff();
+        }
+    }
+
+    public void InstallMod()
+    {
+        _hasChargingMod = true;
     }
 
     IEnumerator ManageCharging()
@@ -99,18 +116,6 @@ public class FlashlightController : ItemBehaviour
         UpdateIntensity(_chargeAmount);
     }
 
-    public override void Interact()
-    {
-        if (!_isActive)
-        {
-            TurnOn();
-        }
-        else
-        {
-            TurnOff();
-        }
-    }
-
     private void TurnOn()
     {
         _light.enabled = true;
@@ -134,10 +139,5 @@ public class FlashlightController : ItemBehaviour
         {
             _flashlightUIController.DisableFlashlightUI();
         }
-    }
-
-    public void InstallMod()
-    {
-        _hasChargingMod = true;
     }
 }

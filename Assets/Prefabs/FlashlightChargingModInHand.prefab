@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4987259497845441906}
   - component: {fileID: 6273336930141132486}
   - component: {fileID: 5672138005471319168}
+  - component: {fileID: -3810445021567489762}
   m_Layer: 0
   m_Name: FlashlightChargingModInHand
   m_TagString: Item
@@ -99,3 +100,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbeef1bc6eb0466bad9bed3c13d93bc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-3810445021567489762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8334266593038132868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edbb5a2d1cd7d154386c59870c5b0de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: 542637423be698c49b7d768b7d33cef1, type: 2}

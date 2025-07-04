@@ -4,30 +4,26 @@ using UnityEditor;
 using UnityEngine;
 public class FlashlightModController : ItemBehaviour
 {
-    private FlashlightController flashlightController;
+    private FlashlightModInstaller _flashlightModInstaller;
     private PlayerInventoryController _playerInventoryController;
 
     private void Start()
     {
+        _flashlightModInstaller=FindFirstObjectByType<FlashlightModInstaller>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
     }
 
     public override void Interact()
     {
-        bool hasFlashlight = false;
-        List<InventoryItem> inventoryItems = _playerInventoryController.GetInventoryItems();
-        foreach (InventoryItem item in inventoryItems)
+        bool result=_flashlightModInstaller.InstallMod();
+        if (result)
         {
-            if (item.name == "Flashlight")
-            {
-                //flashlightController._hasChargingMod = true;
-                hasFlashlight = true;
-                print("installed mod");
-            }
+            print("Mod installed");
+            _playerInventoryController.ConsumeItem(GetComponent<ItemHolder>().item);
         }
-        if (!hasFlashlight)
+        else
         {
-            print("find flashlight first!");   
+            print("find a flashlight first!");
         }
     }
 }

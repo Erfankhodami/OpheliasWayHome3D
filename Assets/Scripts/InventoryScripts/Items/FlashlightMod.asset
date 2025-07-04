@@ -16,3 +16,4 @@ MonoBehaviour:
   iconPrefab: {fileID: 8663994064567043214, guid: dcdd597582a2fcc4ea84d98131e04d91, type: 3}
   modelPrefab: {fileID: 8921324255699371673, guid: ed2a56b7fc36730488e91e37b91b8212, type: 3}
   inHandPrefab: {fileID: 8334266593038132868, guid: 1032225319af2234594fbb944833708d, type: 3}
+  consumable: 1

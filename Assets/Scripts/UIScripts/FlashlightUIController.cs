@@ -5,10 +5,10 @@ using Slider = UnityEngine.UI.Slider;
 public class FlashlightUIController : MonoBehaviour
 {
     [SerializeField] private GameObject flashlightUI;
-    [SerializeField] private Slider _chargeSlider;
+    [SerializeField] private Slider chargeSlider;
     public void UpdateFlashlightChargeSlider(float percent)
     {
-        _chargeSlider.value = percent / 100f;
+        chargeSlider.value = percent / 100f;
     }
     
     public void EnableFlashlightUI()

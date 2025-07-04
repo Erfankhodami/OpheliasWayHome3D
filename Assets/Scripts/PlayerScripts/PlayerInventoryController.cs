@@ -13,6 +13,8 @@ public class PlayerInventoryController : MonoBehaviour
     private GameObject _handPlaceHolder;
     private ItemsInteractionController _itemsInteractionController;
 
+    public Action<GameObject> ItemSelection;
+
     void Start()
     {
         _itemsInteractionController=GetComponent<ItemsInteractionController>();
@@ -38,7 +40,8 @@ public class PlayerInventoryController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.G))
         {
-            DropItem(_inHandItemGameObject.GetComponent<ItemHolder>().item);
+            InventoryItem item = _inHandItemGameObject.GetComponent<ItemHolder>().item;
+            DropItem(item);
         }
         CheckForItemSelection();
     }
@@ -96,7 +99,7 @@ public class PlayerInventoryController : MonoBehaviour
         Instantiate(item.modelPrefab,transform.position,Quaternion.identity);
     }
 
-    private void ConsumeItem(InventoryItem item)
+    public void ConsumeItem(InventoryItem item)
     {
         RemoveItemFromInventory(item);
         Destroy(_inHandItemGameObject);
@@ -114,7 +117,7 @@ public class PlayerInventoryController : MonoBehaviour
         _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
         _inHandItemGameObject.transform.SetParent(_handPlaceHolder.transform);
         
-        _itemsInteractionController.FindItemInHand(_inHandItemGameObject);
+        ItemSelection.Invoke(_inHandItemGameObject);
     }
 
     void RemoveItemFromInventory(InventoryItem item)

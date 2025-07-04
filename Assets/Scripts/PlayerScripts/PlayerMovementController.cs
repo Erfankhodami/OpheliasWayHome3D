@@ -9,13 +9,13 @@ public class PlayerMovementController : MonoBehaviour
     public float moveSpeed;
     [SerializeField] private float drag = 5;
     [SerializeField] private float movementDeadzone = .8f;
-    private Rigidbody playerRigidbody;
+    private Rigidbody _playerRigidbody;
     [HideInInspector] public bool isRunning = false;
     [HideInInspector] public bool isCrouching = false;
 
     void Start()
     {
-        playerRigidbody = GetComponent<Rigidbody>();
+        _playerRigidbody = GetComponent<Rigidbody>();
         moveSpeed = normalSpeed;
     }
 
@@ -42,8 +42,8 @@ public class PlayerMovementController : MonoBehaviour
         }
         movement.Normalize();
         //using 50 as multiplier
-        playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
-        playerRigidbody.linearVelocity *= drag / 10;
+        _playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
+        _playerRigidbody.linearVelocity *= drag / 10;
     }
     
 }

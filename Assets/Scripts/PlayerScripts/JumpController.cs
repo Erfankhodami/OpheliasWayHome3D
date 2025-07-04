@@ -4,25 +4,25 @@ public class JumpController : MonoBehaviour
 {
     [SerializeField] private float jumpForce;
     [SerializeField] private float gravityModifierScale=1;
-    private bool canJump=true;
-    private Rigidbody playerRigidbody;
-    private CapsuleCollider capsuleCollider;
-    private LayerMask floorMask;
-    private KeyCode jumpKey=KeyCode.Space;
+    private bool _canJump=true;
+    private Rigidbody _playerRigidbody;
+    private CapsuleCollider _capsuleCollider;
+    private LayerMask _floorMask;
+    private readonly KeyCode _jumpKey=KeyCode.Space;
     void Start()
     {
-        floorMask=LayerMask.GetMask("Floor");
-        playerRigidbody=GetComponent<Rigidbody>();
-        capsuleCollider=GetComponent<CapsuleCollider>();
+        _floorMask=LayerMask.GetMask("Floor");
+        _playerRigidbody=GetComponent<Rigidbody>();
+        _capsuleCollider=GetComponent<CapsuleCollider>();
     }
     void Update()
     {
         
-        if (Input.GetKeyDown(jumpKey))
+        if (Input.GetKeyDown(_jumpKey))
         {
-            if (canJump)
+            if (_canJump)
             {
-                playerRigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                _playerRigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             }
         }
 
@@ -32,22 +32,22 @@ public class JumpController : MonoBehaviour
     void HandleJumpAbility()
     {
         Vector3 position = transform.position;
-        position.y -= capsuleCollider.height/2;
+        position.y -= _capsuleCollider.height/2;
         Vector3 halfExtents = new Vector3(0.2f,0.2f,0.2f);
-        Collider[] cols=Physics.OverlapBox(position, halfExtents, Quaternion.identity, floorMask);
+        Collider[] cols=Physics.OverlapBox(position, halfExtents, Quaternion.identity, _floorMask);
         if (cols.Length > 0)
         {
-            canJump=true;
+            _canJump=true;
         }
         else
         {
-            canJump=false;
+            _canJump=false;
             AddGravityForce();
         }
     }
 
     void AddGravityForce()
     {
-        playerRigidbody.AddForce(Vector3.down*gravityModifierScale, ForceMode.Acceleration);
+        _playerRigidbody.AddForce(Vector3.down*gravityModifierScale, ForceMode.Acceleration);
     }
 }
