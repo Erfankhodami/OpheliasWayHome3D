@@ -8,6 +8,9 @@ public class PlayerInventoryController : MonoBehaviour
     [SerializeField] private List<InventoryItem> inventoryItems=new List<InventoryItem>(){null,null,null,null,null,null};
     [SerializeField] private float rayDistance;
     [SerializeField] private InventoryItem selectedItem;
+    [SerializeField] private KeyCode interactKey;
+    [SerializeField] private KeyCode dropKey;
+    [SerializeField] private List<KeyCode> itemsKeys;
     private GameObject _inHandItemGameObject;
     private InventoryUIController _inventoryUIController;
     private GameObject _handPlaceHolder;
@@ -31,52 +34,39 @@ public class PlayerInventoryController : MonoBehaviour
             if (theObjectPlayerIsFacing.CompareTag("Item"))
             {
                 _inventoryUIController.EnableDialog(theObjectPlayerIsFacing.name);
-                if (Input.GetKeyDown(KeyCode.E))
+                if (Input.GetKeyDown(interactKey))
                 {
                     PickupItem(theObjectPlayerIsFacing);
                 }
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.G))
+        if (Input.GetKeyDown(dropKey))
         {
-            InventoryItem item = _inHandItemGameObject.GetComponent<ItemHolder>().item;
-            DropItem(item);
+            if (_inHandItemGameObject is not null)
+            {
+                InventoryItem item = _inHandItemGameObject.GetComponent<ItemHolder>().item;
+                DropItem(item);    
+            }
+            
         }
         CheckForItemSelection();
     }
 
     private void CheckForItemSelection()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        for (int i = 0; i < itemsKeys.Count; i++)
         {
-            SelectItem(1);
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            SelectItem(2);
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            SelectItem(3);
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            SelectItem(4);
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha5))
-        {
-            SelectItem(5);
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha6))
-        {
-            SelectItem(6);
+            if (Input.GetKeyDown(itemsKeys[i]))
+            {
+                SelectItem(i);
+            }
         }
     }
 
     private GameObject CheckForItem()
     {
-        Ray ray=new Ray(transform.position,Camera.main.transform.forward);
+        Ray ray=new Ray(transform.position,Camera.main!.transform.forward);
         RaycastHit hit;
         if(Physics.Raycast(ray, out hit, rayDistance))
         {
@@ -107,13 +97,13 @@ public class PlayerInventoryController : MonoBehaviour
 
     void SelectItem(int num)
     {
-        _inventoryUIController.MoveSelectionIndicator(num-1);
+        _inventoryUIController.MoveSelectionIndicator(num);
         Destroy(_inHandItemGameObject);
-        if (inventoryItems[num - 1] is null)
+        if (inventoryItems[num] is null)
         {
             return;
         }
-        selectedItem = inventoryItems[num-1];
+        selectedItem = inventoryItems[num];
         _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
         _inHandItemGameObject.transform.SetParent(_handPlaceHolder.transform);
         
