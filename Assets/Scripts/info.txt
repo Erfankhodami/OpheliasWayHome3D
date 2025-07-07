@@ -1,10 +1,10 @@
 🧭 Full Mechanics Roadmap (GDD-Based)
 ✅ Phase 1: Core Systems (Week 1)
- Flashlight (toggle on/off, with battery drain)
+ //Flashlight (toggle on/off, with battery drain)
  
- inventory system (for items and drawing pages)
+ //inventory system (for items and drawing pages)
  
- Basic interaction system (for doors, lockers, light switches)
+ //Basic interaction system (for doors, lockers, light switches)
 
  //Movement (Walk, Run, Jump, Crouch)
 
@@ -12,13 +12,12 @@
 
 
 🧠 Phase 2: Sanity & Flashlight Mechanics (Week 2)
- Sanity system (decreases in darkness, increases near light)
 
  Visual/audio sanity effects (blurring, whispers, heartbeat)
 
- Flashlight upgrade system (charge using light after upgrade)
+ //Flashlight upgrade system (charge using light after upgrade)
 
- Battery pickups and battery bar UI
+ //Battery pickups and battery bar UI
 
 👻 Phase 3: Enemy AI (Week 3–4)
 🔨 Common Framework:

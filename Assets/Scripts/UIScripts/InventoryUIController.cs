@@ -7,7 +7,6 @@ public class InventoryUIController : MonoBehaviour
     
     [SerializeField] private GameObject[] placeHolders;
     [SerializeField] private GameObject selectionIndicator;
-    [SerializeField] private int counter=0;
     [SerializeField] private TextMeshProUGUI pickupDialogText;
     private readonly List<InventoryItem> _inventoryItems=new List<InventoryItem>();
     private readonly List<GameObject> _inventoryItemsGameObjects=new List<GameObject>();

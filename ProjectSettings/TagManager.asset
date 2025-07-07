@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Item
   - Page
+  - Table
   layers:
   - Default
   - TransparentFX

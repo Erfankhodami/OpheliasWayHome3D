@@ -12,7 +12,7 @@ public class PlayerMovementController : MonoBehaviour
     private Rigidbody _playerRigidbody;
     [HideInInspector] public bool isRunning = false;
     [HideInInspector] public bool isCrouching = false;
-
+    private bool _canMove = true;
     void Start()
     {
         _playerRigidbody = GetComponent<Rigidbody>();
@@ -21,6 +21,10 @@ public class PlayerMovementController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!_canMove)
+        {
+            return;
+        }
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
         Vector3 movement = Vector3.zero;
@@ -45,5 +49,14 @@ public class PlayerMovementController : MonoBehaviour
         _playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
         _playerRigidbody.linearVelocity *= drag / 10;
     }
-    
+
+    public void DisableMovment()
+    {
+        _canMove=false;
+    }
+
+    public void EnableMovment()
+    {
+        _canMove=true;
+    }
 }

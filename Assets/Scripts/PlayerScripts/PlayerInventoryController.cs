@@ -21,7 +21,7 @@ public class PlayerInventoryController : MonoBehaviour
     void Start()
     {
         _itemsInteractionController=GetComponent<ItemsInteractionController>();
-        _handPlaceHolder = Camera.main.transform.GetChild(0).gameObject;
+        _handPlaceHolder=FindFirstObjectByType<FirstPersonCamController>().transform.GetChild(0).gameObject;
         _inventoryUIController = FindFirstObjectByType<InventoryUIController>();
     }
 

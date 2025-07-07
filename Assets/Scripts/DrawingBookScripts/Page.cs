@@ -6,5 +6,5 @@ using UnityEngine.Serialization;
 public class Page : ScriptableObject
 { 
     public int pageNumber;
-    public Sprite image;
+    public GameObject pagePrefab;
 }

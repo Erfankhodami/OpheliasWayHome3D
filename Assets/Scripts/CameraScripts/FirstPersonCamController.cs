@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class FirstPersonCamController : MonoBehaviour
@@ -10,10 +11,13 @@ public class FirstPersonCamController : MonoBehaviour
         playerMovementController = FindFirstObjectByType<PlayerMovementController>();
         FindFirstObjectByType<LookingController>().firstPersonCamController=this;
     }
-
-
     private void LateUpdate()
     {
         transform.position=playerMovementController.transform.position+offset;
+    }
+
+    public CinemachineCamera GetAttachedCamera()
+    {
+        return GetComponent<CinemachineCamera>();
     }
 }

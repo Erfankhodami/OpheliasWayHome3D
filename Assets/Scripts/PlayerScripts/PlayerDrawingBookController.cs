@@ -5,44 +5,97 @@ using UnityEngine;
 public class PlayerDrawingBookController : MonoBehaviour
 {
     [SerializeField] private float rayDist = 10;
-    [SerializeField] KeyCode interactKey = KeyCode.E;
+    [SerializeField] KeyCode collectPageKey = KeyCode.E;
+    [SerializeField] KeyCode openAndCloseBookKey = KeyCode.Q;
     private DrawingBookUIController _drawingBookUIController;
     private DrawingBookController _drawingBookController;
+    private PlayerMovementController _playerMovementController;
+    private LookingController _lookingController;
+    private bool isBookOpened = false;
     void Start()
     {
+        _lookingController=GetComponent<LookingController>();
+        _playerMovementController=GetComponent<PlayerMovementController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
         _drawingBookUIController = FindFirstObjectByType<DrawingBookUIController>();
     }
     void Update()
     {
-        GameObject _gameObject = CheckForPage();
+        _drawingBookUIController.DisableCollectingDialog();
+        _drawingBookUIController.DisableBookOpeningDialog();
+        if (isBookOpened)
+        {
+            _drawingBookUIController.EnableTableDialog();
+            if (Input.GetKeyDown(openAndCloseBookKey))
+            {
+                CloseBook();
+                _drawingBookUIController.DisableTableDialog();
+            }
+            return;
+        }
+
+        GameObject _gameObject = CheckForGameobject();
         if (_gameObject is not null)
         {
-            _drawingBookUIController.EnableDialog();
-            if (Input.GetKeyDown(interactKey))
+            if(_gameObject.CompareTag("Page"))
             {
-                print("take the page");
-                Page page = _gameObject.GetComponent<PageHolder>().page;
-                _drawingBookController.AddPage(page);
-                Destroy(_gameObject);
+                _drawingBookUIController.EnableCollectingDialog();
+                if (Input.GetKeyDown(collectPageKey))
+                {
+                    CollectPage(_gameObject);
+                }
             }
-        }
-        else
-        {
-            _drawingBookUIController.DisableDialog();
+
+            if (_gameObject.CompareTag("Table"))
+            {
+                _drawingBookUIController.EnableBookOpeningDialog();
+                if (Input.GetKeyDown(openAndCloseBookKey))
+                {
+                    OpenBook(_gameObject);
+                }
+            }
         }
     }
 
-    GameObject? CheckForPage()
+    private void CollectPage(GameObject pageGameObject)
+    {
+        Page page = pageGameObject.GetComponent<PageHolder>().page;
+        _drawingBookController.AddPage(page);
+        Destroy(pageGameObject);
+    }
+
+    private void OpenBook(GameObject table)
+    {
+        DisableControlls();
+        _drawingBookController.OpenBook(table);
+        isBookOpened = true;
+    }
+
+    private void CloseBook()
+    {
+        EnableControlls();
+        _drawingBookController.CloseBook();
+        isBookOpened = false;
+    }
+
+    private void DisableControlls()
+    {
+        _playerMovementController.DisableMovment();
+        _lookingController.DisableLooking();
+    }
+
+    private void EnableControlls()
+    {
+        _playerMovementController.EnableMovment();
+        _lookingController.EnableLooking();
+    }
+    GameObject? CheckForGameobject()
     {
         Ray ray=new Ray(transform.position,Camera.main!.transform.forward);
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, rayDist))
         {
-            if (hit.collider.gameObject.CompareTag("Page"))
-            {
-                return hit.collider.gameObject;    
-            }
+            return hit.collider.gameObject;
         }
         return null;
     }

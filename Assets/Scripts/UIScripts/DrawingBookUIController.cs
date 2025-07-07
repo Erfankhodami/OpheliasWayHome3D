@@ -3,14 +3,37 @@ using UnityEngine;
 
 public class DrawingBookUIController : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI _text;
-    public void EnableDialog()
-    {
-        _text.gameObject.SetActive(true);
+    [SerializeField] private TextMeshProUGUI collectingDialogText;
+    [SerializeField] private TextMeshProUGUI bookOpeningDialogText;
+    [SerializeField] private TextMeshProUGUI tableDialogText;
+    
+    public void EnableCollectingDialog()
+    {  
+        collectingDialogText.gameObject.SetActive(true);
     }
 
-    public void DisableDialog()
+    public void DisableCollectingDialog()
+    {  
+        collectingDialogText.gameObject.SetActive(false);
+    }
+
+    public void EnableBookOpeningDialog()
     {
-        _text.gameObject.SetActive(false);
+        bookOpeningDialogText.gameObject.SetActive(true);
+    }
+
+    public void DisableBookOpeningDialog()
+    {
+        bookOpeningDialogText.gameObject.SetActive(false);
+    }
+
+    public void EnableTableDialog()
+    {
+        tableDialogText.gameObject.SetActive(true);
+    }
+
+    public void DisableTableDialog()
+    {
+        tableDialogText.gameObject.SetActive(false);
     }
 }
