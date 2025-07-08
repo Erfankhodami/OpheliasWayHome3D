@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Page1
   m_EditorClassIdentifier: 
   pageNumber: 5
-  image: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  pagePrefab: {fileID: 4672806473177364051, guid: 6464d86909238f146afc3675e14e4549, type: 3}

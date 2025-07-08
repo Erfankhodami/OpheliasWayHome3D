@@ -89,7 +89,7 @@ public class PlayerDrawingBookController : MonoBehaviour
         _playerMovementController.EnableMovment();
         _lookingController.EnableLooking();
     }
-    GameObject? CheckForGameobject()
+    GameObject CheckForGameobject()
     {
         Ray ray=new Ray(transform.position,Camera.main!.transform.forward);
         RaycastHit hit;

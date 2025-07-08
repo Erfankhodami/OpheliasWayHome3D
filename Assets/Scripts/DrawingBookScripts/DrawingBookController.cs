@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DrawingBookController : MonoBehaviour
@@ -8,34 +9,28 @@ public class DrawingBookController : MonoBehaviour
     [SerializeField] private static List<Page> pages=new List<Page>(new Page[10]);
     private static int _lastSelectedPageNumber;
     private CamFocusOnTableController _camFocusOnTableController;
+    private PageExaminationController _pageExaminationController;
     void Start()
     {
+        _pageExaminationController = FindFirstObjectByType<PageExaminationController>();
         _camFocusOnTableController=FindFirstObjectByType<CamFocusOnTableController>();
-    }
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Tab))
-        {
-            //bring down book UI
-        }
     }
 
     public void OpenBook(GameObject table)
     {
+        
         CinemachineCamera cam = table.GetComponentInChildren<CinemachineCamera>();
         _camFocusOnTableController.FocusOnTable(cam);
+        print(table);
+        _pageExaminationController.ShowBook(pages,table);
     }
 
     public void CloseBook()
     {
         _camFocusOnTableController.GetUpFromTable();
+        _pageExaminationController.CloseBook();
     }
-
-    void ShowPage(int pageNumber)
-    {
-        GameObject page=pages[pageNumber].pagePrefab;
-        //Instantiate(page,)
-    }
+    
     public void AddPage(Page page)
     {
         pages[page.pageNumber]=page;
