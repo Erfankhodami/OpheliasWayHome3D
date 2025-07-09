@@ -25,6 +25,15 @@ public class DrawingBookController : MonoBehaviour
         _pageExaminationController.ShowBook(pages,table);
     }
 
+    public void NextPage()
+    {
+        _pageExaminationController.NextPage();
+    }
+
+    public void PreviousPage()
+    {
+        _pageExaminationController.PreviousPage();
+    }
     public void CloseBook()
     {
         _camFocusOnTableController.GetUpFromTable();

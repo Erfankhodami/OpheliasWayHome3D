@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5672138005471319168}
   - component: {fileID: -3810445021567489762}
   m_Layer: 0
-  m_Name: FlashlightChargingModInHand
+  m_Name: InHandFlashlightChargingMod
   m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

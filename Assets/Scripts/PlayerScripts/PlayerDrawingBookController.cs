@@ -5,8 +5,10 @@ using UnityEngine;
 public class PlayerDrawingBookController : MonoBehaviour
 {
     [SerializeField] private float rayDist = 10;
-    [SerializeField] KeyCode collectPageKey = KeyCode.E;
-    [SerializeField] KeyCode openAndCloseBookKey = KeyCode.Q;
+    [SerializeField] private KeyCode collectPageKey = KeyCode.E;
+    [SerializeField] private KeyCode openAndCloseBookKey = KeyCode.Q;
+    [SerializeField] private KeyCode nextPageKey = KeyCode.RightArrow;
+    [SerializeField] private KeyCode previousPageKey = KeyCode.LeftArrow;
     private DrawingBookUIController _drawingBookUIController;
     private DrawingBookController _drawingBookController;
     private PlayerMovementController _playerMovementController;
@@ -31,6 +33,17 @@ public class PlayerDrawingBookController : MonoBehaviour
                 CloseBook();
                 _drawingBookUIController.DisableTableDialog();
             }
+
+            if (Input.GetKeyDown(nextPageKey))
+            {
+                _drawingBookController.NextPage();
+            }
+
+            if (Input.GetKeyDown(previousPageKey))
+            {
+                _drawingBookController.PreviousPage();
+            }
+            
             return;
         }
 
