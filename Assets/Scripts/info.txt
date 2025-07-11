@@ -21,6 +21,9 @@
 
 👻 Phase 3: Enemy AI (Week 3–4)
 🔨 Common Framework:
+
+ using FSM fine state machine for enemy logic
+
  Patrol, chase, detect player
 
  Audio feedback (alert sounds)
