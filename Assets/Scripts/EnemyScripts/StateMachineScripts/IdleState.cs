@@ -8,7 +8,7 @@ public class IdleState : IEnemyState
     }
     public void Enter()
     {
-        
+        _enemy._agent.isStopped = true;
     }
 
     public void Execute()

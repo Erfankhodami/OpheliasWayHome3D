@@ -8,11 +8,10 @@ using Random=UnityEngine.Random;
 
 public class EnemyBehaviour : MonoBehaviour
 {
+    public NavMeshAgent _agent;
     private List<PatrolPointsController> _patrolPoints;
-    private NavMeshAgent _agent;
     private IEnemyState _currentState;
     private GameObject _player;
-    private bool _canMove=true;
     //states to implement:
     //idle
     //patrol walk
@@ -33,24 +32,18 @@ public class EnemyBehaviour : MonoBehaviour
     
     public void Patrol()
     {
-        if (!_canMove)
-        {
-            _agent.isStopped=true;
-            return;
-        }
-        _agent.isStopped=false;
         if (CheckIfRechedDest())
         {
             GetNewPatrolPoint();
+            ChangeState(new IdleState(this));
             StartCoroutine(StopMovmentForSeconds(2));
         }
     }
 
     IEnumerator StopMovmentForSeconds(float time)
     {
-        _canMove = false;
         yield return new WaitForSeconds(time);
-        _canMove = true;
+        ChangeState(new PatrolState(this));
     }
     private void GetNewPatrolPoint()
     {

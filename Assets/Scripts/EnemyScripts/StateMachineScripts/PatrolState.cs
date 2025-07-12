@@ -12,6 +12,7 @@ public class PatrolState : IEnemyState
     public void Enter()
     {
         Debug.Log("entered");
+        _enemy._agent.isStopped = false;
     }
 
     public void Execute()
