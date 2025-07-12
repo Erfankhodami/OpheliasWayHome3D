@@ -4,21 +4,26 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
-using Random=UnityEngine.Random;
+using Random = UnityEngine.Random;
 
 public class EnemyBehaviour : MonoBehaviour
 {
-    public NavMeshAgent _agent;
+    public NavMeshAgent agent;
+    [SerializeField] private float spottingRange=5;
+    [SerializeField] private float spottingDetectionInSight=15;
+    [SerializeField] private float spottingAngle=90;
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
+
     private GameObject _player;
+
     //states to implement:
     //idle
     //patrol walk
     //run tward player
     private void Start()
     {
-        _agent=GetComponent<NavMeshAgent>();
+        agent = GetComponent<NavMeshAgent>();
         _patrolPoints = FindObjectsByType<PatrolPointsController>(FindObjectsSortMode.None).ToList();
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
         _currentState = new PatrolState(this);
@@ -27,35 +32,69 @@ public class EnemyBehaviour : MonoBehaviour
     private void Update()
     {
         _currentState.Execute();
-    }
 
-    
-    public void Patrol()
-    {
-        if (CheckIfRechedDest())
+        if (_currentState is not FollowPlayerState)
         {
-            GetNewPatrolPoint();
-            ChangeState(new IdleState(this));
-            StartCoroutine(StopMovmentForSeconds(2));
+            if (CheckIfInSight())
+            {
+                ChangeState(new FollowPlayerState(this));
+            }
         }
     }
 
-    IEnumerator StopMovmentForSeconds(float time)
+
+    public void FollowPlayer()
+    {
+        agent.SetDestination(_player.transform.position);
+    }
+
+    private bool CheckIfInSight()
+    {
+        Vector3 dirToPlayer = _player.transform.position - transform.position;
+        float distance = (dirToPlayer).magnitude;
+        if (distance < spottingRange)
+        {
+            return true;
+        }
+        float angle=Vector3.Angle(dirToPlayer,transform.forward);
+        if (angle < (spottingAngle / 2))
+        {
+            if (distance < spottingDetectionInSight)
+            {
+                return true;   
+            }
+        }
+        return false;
+    }
+
+    public void Patrol()
+    {
+        if (CheckIfReachedDest())
+        {
+            GetNewPatrolPoint();
+            ChangeState(new IdleState(this));
+            StartCoroutine(StopMovementForSeconds(2));
+        }
+    }
+
+    IEnumerator StopMovementForSeconds(float time)
     {
         yield return new WaitForSeconds(time);
         ChangeState(new PatrolState(this));
     }
+
     private void GetNewPatrolPoint()
     {
         int randomIndex = Random.Range(0, _patrolPoints.Count);
-        _agent.SetDestination(_patrolPoints[randomIndex].transform.position);
+        agent.SetDestination(_patrolPoints[randomIndex].transform.position);
     }
 
-    private bool CheckIfRechedDest()
+
+    private bool CheckIfReachedDest()
     {
-        if (!_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance)
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
-            if (!_agent.hasPath || _agent.velocity.sqrMagnitude == 0f)
+            if (!agent.hasPath || agent.velocity.sqrMagnitude == 0f)
             {
                 return true;
             }
@@ -63,7 +102,7 @@ public class EnemyBehaviour : MonoBehaviour
 
         return false;
     }
-    
+
     private void ChangeState(IEnemyState newState)
     {
         _currentState.Exit();
