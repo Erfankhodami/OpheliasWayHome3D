@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class FlashlightModInstaller : MonoBehaviour
 {
+    public bool isFlashlightEnabled = false;
     private bool _hasModInstalled;
     private PlayerInventoryController _playerInventoryController;
     

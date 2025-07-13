@@ -5,40 +5,66 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
+using SuspicionMeterEnums;
 
 public class EnemyBehaviour : MonoBehaviour
 {
     public NavMeshAgent agent;
-    [SerializeField] private float spottingRange=5;
-    [SerializeField] private float spottingDetectionInSight=15;
-    [SerializeField] private float spottingAngle=90;
+    [SerializeField] private float spottingRange = 5;
+    [SerializeField] private float spottingDetectionInSight = 15;
+    [SerializeField] private float spottingRangeWithFlashlight = 20;
+    [SerializeField] private float spottingAngle = 90;
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
-
     private GameObject _player;
+    private FlashlightModInstaller _flashlightModInstaller;
+    private SuspicionMeterController _suspicionMeterController;
 
-    //states to implement:
-    //idle
-    //patrol walk
-    //run tward player
     private void Start()
     {
+        _suspicionMeterController = GetComponent<SuspicionMeterController>();
+        _flashlightModInstaller = FindFirstObjectByType<FlashlightModInstaller>();
         agent = GetComponent<NavMeshAgent>();
         _patrolPoints = FindObjectsByType<PatrolPointsController>(FindObjectsSortMode.None).ToList();
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
         _currentState = new PatrolState(this);
+        StartCoroutine(UpdateSuspicion());
     }
 
     private void Update()
     {
         _currentState.Execute();
+        UpdateState();
+    }
 
-        if (_currentState is not FollowPlayerState)
+    private void UpdateState()
+    {
+        SuspicionMeterState state = _suspicionMeterController.GetState();
+        switch (state)
         {
-            if (CheckIfInSight())
-            {
-                ChangeState(new FollowPlayerState(this));
-            }
+            case SuspicionMeterState.Chase:
+                if (_currentState is not FollowPlayerState)
+                {
+                    ChangeState(new FollowPlayerState(this));
+                }
+
+                break;
+
+            case SuspicionMeterState.Investigate:
+                if (_currentState is not InvestigateState)
+                {
+                    ChangeState(new InvestigateState(this));
+                }
+
+                break;
+
+            case SuspicionMeterState.Cool:
+                if (_currentState is not PatrolState)
+                {
+                    ChangeState(new PatrolState(this));
+                }
+
+                break;
         }
     }
 
@@ -48,23 +74,39 @@ public class EnemyBehaviour : MonoBehaviour
         agent.SetDestination(_player.transform.position);
     }
 
-    private bool CheckIfInSight()
+    private IEnumerator UpdateSuspicion()
     {
-        Vector3 dirToPlayer = _player.transform.position - transform.position;
-        float distance = (dirToPlayer).magnitude;
-        if (distance < spottingRange)
+        while (true)
         {
-            return true;
-        }
-        float angle=Vector3.Angle(dirToPlayer,transform.forward);
-        if (angle < (spottingAngle / 2))
-        {
-            if (distance < spottingDetectionInSight)
+            Vector3 dirToPlayer = _player.transform.position - transform.position;
+            float distance = (dirToPlayer).magnitude;
+            float angle = Vector3.Angle(dirToPlayer, transform.forward);
+
+            if (_flashlightModInstaller.isFlashlightEnabled)
             {
-                return true;   
+                if (distance < spottingRangeWithFlashlight)
+                {
+                    _suspicionMeterController.AddSuspicion(10);
+                }
             }
+            else if (distance < spottingRange)
+            {
+                _suspicionMeterController.AddSuspicion(10);
+            }
+            else if (angle < (spottingAngle / 2))
+            {
+                if (distance < spottingDetectionInSight)
+                {
+                    _suspicionMeterController.AddSuspicion(20);
+                }
+            }
+            else
+            {
+                _suspicionMeterController.SubtractSuspicion(10);
+            }
+
+            yield return new WaitForSeconds(1);
         }
-        return false;
     }
 
     public void Patrol()
