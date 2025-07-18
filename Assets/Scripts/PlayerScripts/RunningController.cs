@@ -108,4 +108,10 @@ public class RunningController : MonoBehaviour
             yield return null;
         }
     }
+
+    public float GetStamina()
+    {
+        return _stamina/maxStamina;
+    }
+    
 }

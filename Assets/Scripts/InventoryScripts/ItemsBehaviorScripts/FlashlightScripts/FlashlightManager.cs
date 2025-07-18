@@ -1,8 +1,7 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FlashlightModInstaller : MonoBehaviour
+public class FlashlightManager : MonoBehaviour
 {
     public bool isFlashlightEnabled = false;
     private bool _hasModInstalled;

@@ -17,13 +17,13 @@ public class EnemyBehaviour : MonoBehaviour
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
     private GameObject _player;
-    private FlashlightModInstaller _flashlightModInstaller;
+    private FlashlightManager _flashlightManager;
     private SuspicionMeterController _suspicionMeterController;
 
     private void Start()
     {
         _suspicionMeterController = GetComponent<SuspicionMeterController>();
-        _flashlightModInstaller = FindFirstObjectByType<FlashlightModInstaller>();
+        _flashlightManager = FindFirstObjectByType<FlashlightManager>();
         agent = GetComponent<NavMeshAgent>();
         _patrolPoints = FindObjectsByType<PatrolPointsController>(FindObjectsSortMode.None).ToList();
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
@@ -82,7 +82,7 @@ public class EnemyBehaviour : MonoBehaviour
             float distance = (dirToPlayer).magnitude;
             float angle = Vector3.Angle(dirToPlayer, transform.forward);
 
-            if (_flashlightModInstaller.isFlashlightEnabled)
+            if (_flashlightManager.isFlashlightEnabled)
             {
                 if (distance < spottingRangeWithFlashlight)
                 {

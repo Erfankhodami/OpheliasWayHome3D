@@ -115,10 +115,18 @@ public class PlayerInventoryController : MonoBehaviour
         int index = FindInventoryItemInList(item, inventoryItems);
         inventoryItems[index]=null;
         _inventoryUIController.RemoveItem(item);
+        InventoryManager.instance.RemoveItemFromInventory(item);
     }
-    void AddItemToInventory(GameObject gameObject)
+    public void AddItemToInventory(GameObject gameObject)
     {
         InventoryItem item=GetInventoryItem(gameObject);
+        int index = FindFirstEmptyCellIndex(inventoryItems);
+        inventoryItems[index]=item;
+        _inventoryUIController.AddItem(item,index);
+        InventoryManager.instance.AddItemToInventory(item);
+    }
+    public void AddItemToInventory(InventoryItem item)
+    {
         int index = FindFirstEmptyCellIndex(inventoryItems);
         inventoryItems[index]=item;
         _inventoryUIController.AddItem(item,index);
@@ -127,11 +135,6 @@ public class PlayerInventoryController : MonoBehaviour
     InventoryItem GetInventoryItem(GameObject item)
     {
         return item.GetComponent<ItemHolder>().item;
-    }
-
-    public List<InventoryItem> GetInventoryItems()
-    {
-        return inventoryItems;
     }
 
     private int FindInventoryItemInList(InventoryItem item,List<InventoryItem> items)
@@ -158,5 +161,10 @@ public class PlayerInventoryController : MonoBehaviour
             }
         }
         return -1;
+    }
+
+    public List<InventoryItem> GetInventoryItems()
+    {
+        return inventoryItems;
     }
 }

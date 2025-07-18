@@ -13,11 +13,11 @@ public class FlashlightController : ItemBehaviour
     private bool _isCharging = false;
     private FlashlightUIController _flashlightUIController;
     private LayerMask _lightLayerMask;
-    private FlashlightModInstaller _flashlightModInstaller;
+    private FlashlightManager _flashlightManager;
 
     private void Start()
     {
-        _flashlightModInstaller = FindFirstObjectByType<FlashlightModInstaller>();
+        _flashlightManager = FindFirstObjectByType<FlashlightManager>();
         _lightLayerMask = LayerMask.GetMask("Light");
         _flashlightUIController = FindFirstObjectByType<FlashlightUIController>();
         _light = transform.GetChild(0).gameObject.GetComponent<Light>();
@@ -121,14 +121,14 @@ public class FlashlightController : ItemBehaviour
     {
         _light.enabled = true;
         _isActive = true;
-        _flashlightModInstaller.isFlashlightEnabled=true;
+        _flashlightManager.isFlashlightEnabled=true;
     }
 
     private void TurnOff()
     {
         _light.enabled = false;
         _isActive = false;
-        _flashlightModInstaller.isFlashlightEnabled=false;
+        _flashlightManager.isFlashlightEnabled=false;
     }
 
     void UpdateIntensity(float intensity)

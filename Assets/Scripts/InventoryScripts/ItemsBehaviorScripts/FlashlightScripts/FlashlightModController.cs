@@ -4,18 +4,18 @@ using UnityEditor;
 using UnityEngine;
 public class FlashlightModController : ItemBehaviour
 {
-    private FlashlightModInstaller _flashlightModInstaller;
+    private FlashlightManager _flashlightManager;
     private PlayerInventoryController _playerInventoryController;
 
     private void Start()
     {
-        _flashlightModInstaller=FindFirstObjectByType<FlashlightModInstaller>();
+        _flashlightManager=FindFirstObjectByType<FlashlightManager>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
     }
 
     public override void Interact()
     {
-        bool result=_flashlightModInstaller.InstallMod();
+        bool result=_flashlightManager.InstallMod();
         if (result)
         {
             print("Mod installed");

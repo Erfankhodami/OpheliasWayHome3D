@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1583396923573081743}
-  - component: {fileID: 9009084005958343300}
   - component: {fileID: 698720923088032813}
   - component: {fileID: 4791277955600453000}
   m_Layer: 0
@@ -34,18 +33,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4358124649543058449}
   m_LocalEulerAnglesHint: {x: 0, y: 27.38, z: 0}
---- !u!114 &9009084005958343300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5488259028432801289}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f302aeef82cc09446b0e4addea9d9624, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &698720923088032813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,6 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02af71ca5a3b3b5439a179155c0109ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animationFramesCount: 30
 --- !u!1 &8724711810920762422
 GameObject:
   m_ObjectHideFlags: 0
