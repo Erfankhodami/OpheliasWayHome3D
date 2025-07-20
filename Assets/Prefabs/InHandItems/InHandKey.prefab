@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7257409786936391089}
   - component: {fileID: 2950695240740435979}
   - component: {fileID: 9210196777042290589}
+  - component: {fileID: 6123989146965747840}
   m_Layer: 0
   m_Name: InHandKey
   m_TagString: Untagged
@@ -100,3 +101,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   item: {fileID: 11400000, guid: caa5976810242764ba09777eddf306ac, type: 2}
+--- !u!114 &6123989146965747840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6605709130505537511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab205de9ba648d6a39f74c91e206631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  keyName: RedKey

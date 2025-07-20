@@ -1,9 +1,10 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class ItemsInteractionController : MonoBehaviour
 {
-    [SerializeField] private ItemBehaviour temInHand;
+    [SerializeField] private ItemBehaviour itemInHand;
     private PlayerInventoryController _playerInventoryController;
     
     private void Start()
@@ -14,18 +15,18 @@ public class ItemsInteractionController : MonoBehaviour
 
     private void FindItemInHand(GameObject item)
     {
-        temInHand = item.gameObject.GetComponent<ItemBehaviour>();
+        itemInHand = item.gameObject.GetComponent<ItemBehaviour>();
     }
 
     void Update()
     {
-        if (temInHand is null)
+        if (itemInHand is null)
         {
             return;
         }
         if (Input.GetKeyDown(KeyCode.F))
         {
-            temInHand.Interact();
+            itemInHand.Interact();
         }       
     }
 }

@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 public class PlayerInventoryController : MonoBehaviour
 {
+    public Action<GameObject> ItemSelection;
     [SerializeField] private List<InventoryItem> inventoryItems=new List<InventoryItem>(){null,null,null,null,null,null};
     [SerializeField] private float rayDistance;
     [SerializeField] private InventoryItem selectedItem;
@@ -15,8 +17,7 @@ public class PlayerInventoryController : MonoBehaviour
     private InventoryUIController _inventoryUIController;
     private GameObject _handPlaceHolder;
     private ItemsInteractionController _itemsInteractionController;
-
-    public Action<GameObject> ItemSelection;
+    private GameObject _inSightGameObject; 
 
     void Start()
     {
@@ -28,15 +29,15 @@ public class PlayerInventoryController : MonoBehaviour
     private void Update()
     {
         _inventoryUIController.DisableDialog();
-        GameObject theObjectPlayerIsFacing = CheckForItem();
-        if (theObjectPlayerIsFacing != null)
+        _inSightGameObject = CheckForItem();
+        if (_inSightGameObject is not null)
         {
-            if (theObjectPlayerIsFacing.CompareTag("Item"))
+            if (_inSightGameObject.CompareTag("Item"))
             {
-                _inventoryUIController.EnableDialog(theObjectPlayerIsFacing.name);
+                _inventoryUIController.EnableDialog(_inSightGameObject.name);
                 if (Input.GetKeyDown(interactKey))
                 {
-                    PickupItem(theObjectPlayerIsFacing);
+                    PickupItem(_inSightGameObject);
                 }
             }
         }
@@ -166,5 +167,10 @@ public class PlayerInventoryController : MonoBehaviour
     public List<InventoryItem> GetInventoryItems()
     {
         return inventoryItems;
+    }
+
+    [CanBeNull] public GameObject GetInSightGameObject()
+    {
+        return _inSightGameObject;
     }
 }
