@@ -79,9 +79,9 @@ public class PlayerInventoryController : MonoBehaviour
 
     private void PickupItem(GameObject item)
     {
-        AddItemToInventory(item);
+        int index=AddItemToInventory(item);
         Destroy(item);
-        //SelectItem(inventoryItems.Count);
+        SelectItem(index);
     }
 
     private void DropItem(InventoryItem item)
@@ -118,13 +118,14 @@ public class PlayerInventoryController : MonoBehaviour
         _inventoryUIController.RemoveItem(item);
         InventoryManager.instance.RemoveItemFromInventory(item);
     }
-    public void AddItemToInventory(GameObject gameObject)
+    private int AddItemToInventory(GameObject gameObject)
     {
         InventoryItem item=GetInventoryItem(gameObject);
         int index = FindFirstEmptyCellIndex(inventoryItems);
         inventoryItems[index]=item;
         _inventoryUIController.AddItem(item,index);
         InventoryManager.instance.AddItemToInventory(item);
+        return index;
     }
     public void AddItemToInventory(InventoryItem item)
     {
