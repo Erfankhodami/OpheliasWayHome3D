@@ -1,14 +1,17 @@
 ﻿using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class KeyController:ItemBehaviour
+public class KeyController : ItemBehaviour
 {
     [SerializeField] private string keyName;
     private PlayerInventoryController _playerInventoryController;
+    private ItemGuideController _itemGuideController;
     
     private void Start()
     {
+        _itemGuideController = FindFirstObjectByType<ItemGuideController>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
     }
 
@@ -20,15 +23,50 @@ public class KeyController:ItemBehaviour
         {
             return;
         }
+
         LockerController lockerController = inSightGameObject.GetComponent<LockerController>();
         if (lockerController is null)
         {
             return;
         }
-
+        
         if (lockerController.lockName == this.keyName)
         {
             lockerController.OpenLocker();
         }
+        else
+        {
+            StopAllCoroutines();
+            StartCoroutine(ShowKeyNotWorkingDialog(3));
+        }
+    }
+
+    public override void ShowGuide()
+    {
+        print("showguide");
+        if (!_itemGuideController.isGuideHided)
+        {
+            return;
+        }
+
+        if (isGuideShowedOnce)
+        {
+            return;
+        }
+        StartCoroutine(ShowGuideWithTime(2));
+    }
+
+    IEnumerator ShowGuideWithTime(int time)
+    {
+        _itemGuideController.ShowGuide("press F to try opening this lock");
+        yield return new WaitForSeconds(time);
+        _itemGuideController.HideGuide();
+    }
+
+    IEnumerator ShowKeyNotWorkingDialog(int time)
+    {
+        _itemGuideController.ShowGuide("this key is not working for this lock");
+        yield return new WaitForSeconds(time);
+        _itemGuideController.HideGuide();
     }
 }

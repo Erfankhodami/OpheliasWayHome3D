@@ -14,8 +14,10 @@ public class PlayerDrawingBookController : MonoBehaviour
     private PlayerMovementController _playerMovementController;
     private LookingController _lookingController;
     private bool isBookOpened = false;
+    private PageInspectionAnimationController _pageInspectionAnimationController;
     void Start()
     {
+        _pageInspectionAnimationController=FindFirstObjectByType<PageInspectionAnimationController>();
         _lookingController=GetComponent<LookingController>();
         _playerMovementController=GetComponent<PlayerMovementController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
@@ -74,7 +76,13 @@ public class PlayerDrawingBookController : MonoBehaviour
     {
         Page page = pageGameObject.GetComponent<PageHolder>().page;
         _drawingBookController.AddPage(page);
+        PlayPageInspectAnimation(page);
         Destroy(pageGameObject);
+    }
+
+    private void PlayPageInspectAnimation(Page collectedPage)
+    {
+        _pageInspectionAnimationController.StartInspectionAnimation(collectedPage.pagePrefab);
     }
 
     private void OpenBook(GameObject table)

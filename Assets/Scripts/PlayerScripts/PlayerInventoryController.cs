@@ -7,22 +7,27 @@ using UnityEngine.Rendering.Universal;
 public class PlayerInventoryController : MonoBehaviour
 {
     public Action<GameObject> ItemSelection;
-    [SerializeField] private List<InventoryItem> inventoryItems=new List<InventoryItem>(){null,null,null,null,null,null};
+
+    [SerializeField] private List<InventoryItem> inventoryItems = new List<InventoryItem>()
+        { null, null, null, null, null, null };
+
     [SerializeField] private float rayDistance;
     [SerializeField] private InventoryItem selectedItem;
     [SerializeField] private KeyCode interactKey;
     [SerializeField] private KeyCode dropKey;
     [SerializeField] private List<KeyCode> itemsKeys;
     private GameObject _inHandItemGameObject;
+    private ItemBehaviour _inHandItemBehaviour;
     private InventoryUIController _inventoryUIController;
     private GameObject _handPlaceHolder;
     private ItemsInteractionController _itemsInteractionController;
-    private GameObject _inSightGameObject; 
+    private GameObject _inSightGameObject;
+    private int _selectedItemIndex;
 
     void Start()
     {
-        _itemsInteractionController=GetComponent<ItemsInteractionController>();
-        _handPlaceHolder=FindFirstObjectByType<FirstPersonCamController>().transform.GetChild(0).gameObject;
+        _itemsInteractionController = GetComponent<ItemsInteractionController>();
+        _handPlaceHolder = FindFirstObjectByType<FirstPersonCamController>().transform.GetChild(0).gameObject;
         _inventoryUIController = FindFirstObjectByType<InventoryUIController>();
     }
 
@@ -40,17 +45,41 @@ public class PlayerInventoryController : MonoBehaviour
                     PickupItem(_inSightGameObject);
                 }
             }
+
+            if (_inHandItemGameObject is not null)
+            {
+                if (_inHandItemBehaviour is not null)
+                {
+                    if (_inSightGameObject.CompareTag("Locker"))
+                    {
+                        if (!_inSightGameObject.GetComponent<LockerController>().isOpen)
+                        {
+                            _inHandItemBehaviour.ShowGuide();
+                            _inHandItemBehaviour.isGuideShowedOnce = true;
+                        }
+                    }
+                }
+            }
         }
+
+        if (_inSightGameObject is null || !_inSightGameObject.CompareTag("Locker"))
+        {
+            if (_inHandItemBehaviour is not null)
+            {
+                _inHandItemBehaviour.isGuideShowedOnce = false;
+            }
+        }
+        
 
         if (Input.GetKeyDown(dropKey))
         {
             if (_inHandItemGameObject is not null)
             {
                 InventoryItem item = _inHandItemGameObject.GetComponent<ItemHolder>().item;
-                DropItem(item);    
+                DropItem(item);
             }
-            
         }
+
         CheckForItemSelection();
     }
 
@@ -60,16 +89,25 @@ public class PlayerInventoryController : MonoBehaviour
         {
             if (Input.GetKeyDown(itemsKeys[i]))
             {
+                if (i == _selectedItemIndex)
+                {
+                    if (_inHandItemGameObject is not null)
+                    {
+                        break;
+                    }
+                }
+
                 SelectItem(i);
+                _selectedItemIndex = i;
             }
         }
     }
 
     private GameObject CheckForItem()
     {
-        Ray ray=new Ray(transform.position,Camera.main!.transform.forward);
+        Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
         RaycastHit hit;
-        if(Physics.Raycast(ray, out hit, rayDistance))
+        if (Physics.Raycast(ray, out hit, rayDistance))
         {
             return hit.transform.gameObject;
         }
@@ -79,7 +117,7 @@ public class PlayerInventoryController : MonoBehaviour
 
     private void PickupItem(GameObject item)
     {
-        int index=AddItemToInventory(item);
+        int index = AddItemToInventory(item);
         Destroy(item);
         SelectItem(index);
     }
@@ -87,7 +125,7 @@ public class PlayerInventoryController : MonoBehaviour
     private void DropItem(InventoryItem item)
     {
         ConsumeItem(item);
-        Instantiate(item.modelPrefab,transform.position,Quaternion.identity);
+        Instantiate(item.modelPrefab, transform.position, Quaternion.identity);
     }
 
     public void ConsumeItem(InventoryItem item)
@@ -104,34 +142,38 @@ public class PlayerInventoryController : MonoBehaviour
         {
             return;
         }
+
         selectedItem = inventoryItems[num];
-        _inHandItemGameObject=Instantiate(selectedItem.inHandPrefab,_handPlaceHolder.transform.position,_handPlaceHolder.transform.rotation);
+        _inHandItemGameObject = Instantiate(selectedItem.inHandPrefab, _handPlaceHolder.transform.position,
+            _handPlaceHolder.transform.rotation);
         _inHandItemGameObject.transform.SetParent(_handPlaceHolder.transform);
-        
+        _inHandItemBehaviour = _inHandItemGameObject.GetComponent<ItemBehaviour>();
         ItemSelection.Invoke(_inHandItemGameObject);
     }
 
     void RemoveItemFromInventory(InventoryItem item)
     {
         int index = FindInventoryItemInList(item, inventoryItems);
-        inventoryItems[index]=null;
+        inventoryItems[index] = null;
         _inventoryUIController.RemoveItem(item);
         InventoryManager.instance.RemoveItemFromInventory(item);
     }
+
     private int AddItemToInventory(GameObject gameObject)
     {
-        InventoryItem item=GetInventoryItem(gameObject);
+        InventoryItem item = GetInventoryItem(gameObject);
         int index = FindFirstEmptyCellIndex(inventoryItems);
-        inventoryItems[index]=item;
-        _inventoryUIController.AddItem(item,index);
+        inventoryItems[index] = item;
+        _inventoryUIController.AddItem(item, index);
         InventoryManager.instance.AddItemToInventory(item);
         return index;
     }
+
     public void AddItemToInventory(InventoryItem item)
     {
         int index = FindFirstEmptyCellIndex(inventoryItems);
-        inventoryItems[index]=item;
-        _inventoryUIController.AddItem(item,index);
+        inventoryItems[index] = item;
+        _inventoryUIController.AddItem(item, index);
     }
 
     InventoryItem GetInventoryItem(GameObject item)
@@ -139,7 +181,7 @@ public class PlayerInventoryController : MonoBehaviour
         return item.GetComponent<ItemHolder>().item;
     }
 
-    private int FindInventoryItemInList(InventoryItem item,List<InventoryItem> items)
+    private int FindInventoryItemInList(InventoryItem item, List<InventoryItem> items)
     {
         print(item.name);
         for (int i = 0; i < items.Count; i++)
@@ -149,6 +191,7 @@ public class PlayerInventoryController : MonoBehaviour
                 return i;
             }
         }
+
         Debug.LogError("item didnt found!");
         return -1;
     }
@@ -162,6 +205,7 @@ public class PlayerInventoryController : MonoBehaviour
                 return i;
             }
         }
+
         return -1;
     }
 
@@ -170,7 +214,8 @@ public class PlayerInventoryController : MonoBehaviour
         return inventoryItems;
     }
 
-    [CanBeNull] public GameObject GetInSightGameObject()
+    [CanBeNull]
+    public GameObject GetInSightGameObject()
     {
         return _inSightGameObject;
     }

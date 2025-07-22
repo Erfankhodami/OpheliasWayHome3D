@@ -4,6 +4,7 @@ using UnityEngine;
 public class LockerController : MonoBehaviour
 {
     public string lockName;
+    public bool isOpen;
     private Animator animator;
 
     private void Start()
@@ -14,5 +15,6 @@ public class LockerController : MonoBehaviour
     public void OpenLocker()
     {
         animator.SetBool("Open",true);
+        isOpen = true;
     }
 }
