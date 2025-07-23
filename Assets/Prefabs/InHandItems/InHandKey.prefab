@@ -113,4 +113,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dab205de9ba648d6a39f74c91e206631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGuideShowedOnce: 0
   keyName: RedKey
+  itemHolder: {fileID: 11400000, guid: caa5976810242764ba09777eddf306ac, type: 2}

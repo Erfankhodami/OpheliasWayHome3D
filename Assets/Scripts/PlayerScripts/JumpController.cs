@@ -37,17 +37,27 @@ public class JumpController : MonoBehaviour
         Collider[] cols=Physics.OverlapBox(position, halfExtents, Quaternion.identity, _floorMask);
         if (cols.Length > 0)
         {
-            _canJump=true;
+            EnableJumpAbility();
         }
         else
         {
-            _canJump=false;
+            DisableJumpAbility();
             AddGravityForce();
         }
     }
-
+    
     void AddGravityForce()
     {
         _playerRigidbody.AddForce(Vector3.down*gravityModifierScale, ForceMode.Acceleration);
+    }
+
+    public void DisableJumpAbility()
+    {
+        _canJump=false;
+    }
+
+    public void EnableJumpAbility()
+    {
+        _canJump=true;
     }
 }

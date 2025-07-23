@@ -6,6 +6,7 @@ using UnityEngine;
 public class KeyController : ItemBehaviour
 {
     [SerializeField] private string keyName;
+    [SerializeField] private InventoryItem itemHolder;
     private PlayerInventoryController _playerInventoryController;
     private ItemGuideController _itemGuideController;
     
@@ -33,6 +34,7 @@ public class KeyController : ItemBehaviour
         if (lockerController.lockName == this.keyName)
         {
             lockerController.OpenLocker();
+            _playerInventoryController.ConsumeItem(itemHolder);
         }
         else
         {
@@ -53,6 +55,7 @@ public class KeyController : ItemBehaviour
         {
             return;
         }
+        StopAllCoroutines();
         StartCoroutine(ShowGuideWithTime(2));
     }
 

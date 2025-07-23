@@ -219,6 +219,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5841446130670212555}
   - {fileID: 489210648709636846}
   - {fileID: 5581580407301240032}
   - {fileID: 2921444849737920818}
@@ -226,7 +227,6 @@ RectTransform:
   - {fileID: 2334813603805650623}
   - {fileID: 5982804933337373674}
   - {fileID: 5246031252392861527}
-  - {fileID: 5841446130670212555}
   m_Father: {fileID: 3445303330250775382}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -878,6 +878,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1a87b590139fd04b99bc3aa56071243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isGuideHided: 1
 --- !u!1 &7877912220586523360
 GameObject:
   m_ObjectHideFlags: 0

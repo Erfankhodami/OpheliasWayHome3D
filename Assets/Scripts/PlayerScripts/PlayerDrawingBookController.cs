@@ -11,6 +11,7 @@ public class PlayerDrawingBookController : MonoBehaviour
     [SerializeField] private KeyCode previousPageKey = KeyCode.LeftArrow;
     private DrawingBookUIController _drawingBookUIController;
     private DrawingBookController _drawingBookController;
+    private JumpController _playerJumpController;
     private PlayerMovementController _playerMovementController;
     private LookingController _lookingController;
     private bool isBookOpened = false;
@@ -18,6 +19,7 @@ public class PlayerDrawingBookController : MonoBehaviour
     void Start()
     {
         _pageInspectionAnimationController=FindFirstObjectByType<PageInspectionAnimationController>();
+        _playerJumpController=FindFirstObjectByType<JumpController>();
         _lookingController=GetComponent<LookingController>();
         _playerMovementController=GetComponent<PlayerMovementController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
@@ -101,12 +103,14 @@ public class PlayerDrawingBookController : MonoBehaviour
 
     private void DisableControlls()
     {
+        _playerJumpController.DisableJumpAbility();
         _playerMovementController.DisableMovment();
         _lookingController.DisableLooking();
     }
 
     private void EnableControlls()
     {
+        _playerJumpController.EnableJumpAbility();
         _playerMovementController.EnableMovment();
         _lookingController.EnableLooking();
     }

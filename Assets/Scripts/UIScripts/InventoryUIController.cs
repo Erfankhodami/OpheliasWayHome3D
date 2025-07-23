@@ -32,7 +32,13 @@ public class InventoryUIController : MonoBehaviour
 
     public void MoveSelectionIndicator(int num)
     {
+        selectionIndicator.SetActive(true);
         selectionIndicator.transform.position=placeHolders[num].transform.position;
+    }
+
+    public void HideSelectionIndicator()
+    {
+        selectionIndicator.SetActive(false);
     }
 
     public void EnableDialog(string itemName)

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using UnityEngine;
@@ -12,7 +13,7 @@ public class PlayerInventoryController : MonoBehaviour
         { null, null, null, null, null, null };
 
     [SerializeField] private float rayDistance;
-    [SerializeField] private InventoryItem selectedItem;
+    [CanBeNull] [SerializeField] private InventoryItem selectedItem;
     [SerializeField] private KeyCode interactKey;
     [SerializeField] private KeyCode dropKey;
     [SerializeField] private List<KeyCode> itemsKeys;
@@ -22,7 +23,7 @@ public class PlayerInventoryController : MonoBehaviour
     private GameObject _handPlaceHolder;
     private ItemsInteractionController _itemsInteractionController;
     private GameObject _inSightGameObject;
-    private int _selectedItemIndex;
+    private int? _selectedItemIndex;
 
     void Start()
     {
@@ -69,7 +70,7 @@ public class PlayerInventoryController : MonoBehaviour
                 _inHandItemBehaviour.isGuideShowedOnce = false;
             }
         }
-        
+
 
         if (Input.GetKeyDown(dropKey))
         {
@@ -93,7 +94,7 @@ public class PlayerInventoryController : MonoBehaviour
                 {
                     if (_inHandItemGameObject is not null)
                     {
-                        break;
+                        return;
                     }
                 }
 

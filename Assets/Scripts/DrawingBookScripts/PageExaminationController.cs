@@ -8,6 +8,7 @@ public class PageExaminationController : MonoBehaviour
     private List<GameObject> _instantiatedPages=new List<GameObject>();
     private static int _selectedPageIndex=0;
     private bool _isAnimationPlaying;
+    
     public void ShowBook(List<Page> pages,GameObject table)
     {
         Transform pageTransform = table.transform.GetComponentInChildren<BookPlaceHolder>().transform;

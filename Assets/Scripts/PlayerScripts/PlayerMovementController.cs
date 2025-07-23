@@ -54,7 +54,7 @@ public class PlayerMovementController : MonoBehaviour
     {
         _canMove=false;
     }
-
+    
     public void EnableMovment()
     {
         _canMove=true;
