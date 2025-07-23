@@ -53,11 +53,7 @@ public class PlayerInventoryController : MonoBehaviour
                 {
                     if (_inSightGameObject.CompareTag("Locker"))
                     {
-                        if (!_inSightGameObject.GetComponent<LockerController>().isOpen)
-                        {
                             _inHandItemBehaviour.ShowGuide();
-                            _inHandItemBehaviour.isGuideShowedOnce = true;
-                        }
                     }
                 }
             }

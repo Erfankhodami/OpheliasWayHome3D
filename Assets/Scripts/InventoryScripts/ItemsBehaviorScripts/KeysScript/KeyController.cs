@@ -45,16 +45,11 @@ public class KeyController : ItemBehaviour
 
     public override void ShowGuide()
     {
-        print("showguide");
-        if (!_itemGuideController.isGuideHided)
-        {
-            return;
-        }
-
         if (isGuideShowedOnce)
         {
             return;
         }
+        base.ShowGuide();
         StopAllCoroutines();
         StartCoroutine(ShowGuideWithTime(2));
     }
@@ -70,6 +65,10 @@ public class KeyController : ItemBehaviour
     {
         _itemGuideController.ShowGuide("this key is not working for this lock");
         yield return new WaitForSeconds(time);
+        _itemGuideController.HideGuide();
+    }
+    private void OnDestroy()
+    {
         _itemGuideController.HideGuide();
     }
 }

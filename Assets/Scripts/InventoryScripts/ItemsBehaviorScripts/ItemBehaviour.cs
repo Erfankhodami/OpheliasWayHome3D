@@ -7,5 +7,7 @@ public class ItemBehaviour : MonoBehaviour
 
     public virtual void ShowGuide()
     {
+        isGuideShowedOnce = true;
     }
+    
 }
