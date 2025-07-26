@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class ItemsInteractionController : MonoBehaviour
+public class PlayerItemsInteractionController : MonoBehaviour
 {
     [SerializeField] private ItemBehaviour itemInHand;
     private PlayerInventoryController _playerInventoryController;

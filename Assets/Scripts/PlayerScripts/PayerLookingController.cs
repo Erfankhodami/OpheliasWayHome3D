@@ -1,13 +1,15 @@
 using System;
 using UnityEngine;
 
-public class LookingController : MonoBehaviour
+public class PayerLookingController : MonoBehaviour
 {
     public FirstPersonCamController firstPersonCamController;
     [SerializeField] private float sensitivity;
+    [SerializeField] private float rayDistance;
     private PlayerMovementController _playerMovementController;
     private float _xRotation;
     private bool _lock;
+    
     private void Start()
     {
         _playerMovementController=GetComponent<PlayerMovementController>();
@@ -29,6 +31,23 @@ public class LookingController : MonoBehaviour
         firstPersonCamController.transform.localRotation = Quaternion.Euler(_xRotation, _playerMovementController.transform.localEulerAngles.y, 0f);
         
         _playerMovementController.transform.Rotate(Vector3.up*inputX);
+    }
+    
+    private GameObject CheckForItem()
+    {
+        Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, rayDistance))
+        {
+            return hit.transform.gameObject;
+        }
+
+        return null;
+    }
+
+    public GameObject GetInSightGameObject()
+    {
+        return CheckForItem();
     }
 
     public void DisableLooking()

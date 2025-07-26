@@ -4,16 +4,16 @@ using UnityEngine.UI;
 
 public class StaminaUIController : MonoBehaviour
 {
-    private RunningController _runningController;
+    private PlayerRunningController _playerRunningController;
     private Slider _slider;
     private void Start()
     {
-        _runningController = FindFirstObjectByType<RunningController>();
+        _playerRunningController = FindFirstObjectByType<PlayerRunningController>();
         _slider = GetComponentInChildren<Slider>();
     }
 
     private void Update()
     {
-        _slider.value = _runningController.GetStamina();
+        _slider.value = _playerRunningController.GetStamina();
     }
 }

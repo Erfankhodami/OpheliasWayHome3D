@@ -9,9 +9,11 @@ public class KeyController : ItemBehaviour
     [SerializeField] private InventoryItem itemHolder;
     private PlayerInventoryController _playerInventoryController;
     private ItemGuideController _itemGuideController;
-    
+    private PayerLookingController _payerLookingController;
+
     private void Start()
     {
+        _payerLookingController = FindFirstObjectByType<PayerLookingController>();
         _itemGuideController = FindFirstObjectByType<ItemGuideController>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
     }
@@ -19,7 +21,7 @@ public class KeyController : ItemBehaviour
     public override void Interact()
     {
         print("interact");
-        GameObject inSightGameObject = _playerInventoryController.GetInSightGameObject();
+        GameObject inSightGameObject = _payerLookingController.GetInSightGameObject();
         if (inSightGameObject is null)
         {
             return;
@@ -30,7 +32,7 @@ public class KeyController : ItemBehaviour
         {
             return;
         }
-        
+
         if (lockerController.lockName == this.keyName)
         {
             lockerController.OpenLocker();
@@ -49,6 +51,7 @@ public class KeyController : ItemBehaviour
         {
             return;
         }
+
         base.ShowGuide();
         StopAllCoroutines();
         StartCoroutine(ShowGuideWithTime(2));
@@ -67,6 +70,7 @@ public class KeyController : ItemBehaviour
         yield return new WaitForSeconds(time);
         _itemGuideController.HideGuide();
     }
+
     private void OnDestroy()
     {
         _itemGuideController.HideGuide();

@@ -2,7 +2,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class RunningController : MonoBehaviour
+public class PlayerRunningController : MonoBehaviour
 {
     public float maxStamina = 5;
     [SerializeField] private float runningSpeed = 20;

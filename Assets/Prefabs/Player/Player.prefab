@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4403548839275498417}
   - component: {fileID: 5590313511492813815}
   - component: {fileID: 3347259337011247037}
+  - component: {fileID: 4637884215610861862}
   - component: {fileID: 184958668629452403}
   - component: {fileID: 7917268469927644256}
   - component: {fileID: 6898426463999421931}
@@ -19,6 +20,7 @@ GameObject:
   - component: {fileID: 2904171221002499467}
   - component: {fileID: 1607173205303254238}
   - component: {fileID: 2245757843020553951}
+  - component: {fileID: 7474391194569915099}
   - component: {fileID: 9026814132998696248}
   m_Layer: 0
   m_Name: Player
@@ -95,6 +97,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &4637884215610861862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2424177159785151111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ac5b93946eb4f279241ab9603aabe57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &184958668629452403
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,6 +238,18 @@ MonoBehaviour:
   openAndCloseBookKey: 113
   nextPageKey: 275
   previousPageKey: 276
+--- !u!114 &7474391194569915099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2424177159785151111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d4932c3b61a4f4b88a033784d1e9ec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &9026814132998696248
 MonoBehaviour:
   m_ObjectHideFlags: 0

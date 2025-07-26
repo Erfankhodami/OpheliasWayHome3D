@@ -1,0 +1,75 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting.InputSystem;
+using UnityEngine;
+using UnityEngine.Android;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+
+public class DialogDisplayController : MonoBehaviour
+{
+    public bool isDialogDisplaying = false;
+    [SerializeField] private float typeSpeed=5;
+    private TextMeshProUGUI _dialogText;
+    private DialogSequence _sequence;
+    private int _dialogLineIndex = 0;
+    private Coroutine _dialogLineCoroutine;
+    public event Action OnDialogEnd;
+    
+    private void Start()
+    {
+        _dialogText = GetComponentInChildren<TextMeshProUGUI>();
+    }
+
+    public void StartNewDialog(DialogSequence sequence)
+    {
+        isDialogDisplaying = true;
+        _sequence = sequence;
+        _dialogLineIndex = 0;
+        ShowNextLine();
+    }
+
+    public void ShowNextLine()
+    {
+        if (_dialogLineIndex == _sequence.dialogLines.Count)
+        {
+            EndDialog();
+        }
+
+        if (!isDialogDisplaying)
+        {
+            return;
+        }
+        
+        if (_dialogLineCoroutine is not null)
+        {
+            StopCoroutine(_dialogLineCoroutine);
+        }
+        string text = _sequence.dialogLines[_dialogLineIndex].text;
+        _dialogLineCoroutine = StartCoroutine(ShowLine(text));
+        _dialogLineIndex++;
+    }
+
+    private IEnumerator ShowLine(string text)
+    {
+        _dialogText.text = "";
+        foreach (var character in text)
+        {
+            _dialogText.text += character;
+            yield return new WaitForSeconds(1 / typeSpeed);
+        }
+    }
+
+    private void EndDialog()
+    {
+        _sequence.isShowedOnce = true;
+        isDialogDisplaying=false;
+        _sequence=null;
+        _dialogLineIndex = 0;
+        StopCoroutine(_dialogLineCoroutine);
+        _dialogText.text = "";
+        OnDialogEnd.Invoke();
+    }
+}

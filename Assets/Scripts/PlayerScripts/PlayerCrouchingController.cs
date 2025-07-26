@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CrouchingController : MonoBehaviour
+public class PlayerCrouchingController : MonoBehaviour
 {
     [SerializeField] private float crouchSize;
     [SerializeField] private float crouchSpeed = 5;

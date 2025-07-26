@@ -11,17 +11,13 @@ public class PlayerDrawingBookController : MonoBehaviour
     [SerializeField] private KeyCode previousPageKey = KeyCode.LeftArrow;
     private DrawingBookUIController _drawingBookUIController;
     private DrawingBookController _drawingBookController;
-    private JumpController _playerJumpController;
-    private PlayerMovementController _playerMovementController;
-    private LookingController _lookingController;
+    private PlayerControlsAbilityController _controlsAbilityController;
     private bool isBookOpened = false;
     private PageInspectionAnimationController _pageInspectionAnimationController;
     void Start()
     {
+        _controlsAbilityController = GetComponent<PlayerControlsAbilityController>();
         _pageInspectionAnimationController=FindFirstObjectByType<PageInspectionAnimationController>();
-        _playerJumpController=FindFirstObjectByType<JumpController>();
-        _lookingController=GetComponent<LookingController>();
-        _playerMovementController=GetComponent<PlayerMovementController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
         _drawingBookUIController = FindFirstObjectByType<DrawingBookUIController>();
     }
@@ -89,30 +85,26 @@ public class PlayerDrawingBookController : MonoBehaviour
 
     private void OpenBook(GameObject table)
     {
-        DisableControlls();
+        DisableControls();
         _drawingBookController.OpenBook(table);
         isBookOpened = true;
     }
 
     private void CloseBook()
     {
-        EnableControlls();
+        EnableControls();
         _drawingBookController.CloseBook();
         isBookOpened = false;
     }
 
-    private void DisableControlls()
+    private void DisableControls()
     {
-        _playerJumpController.DisableJumpAbility();
-        _playerMovementController.DisableMovment();
-        _lookingController.DisableLooking();
+        _controlsAbilityController.DisableControls();
     }
 
-    private void EnableControlls()
+    private void EnableControls()
     {
-        _playerJumpController.EnableJumpAbility();
-        _playerMovementController.EnableMovment();
-        _lookingController.EnableLooking();
+        _controlsAbilityController.EnableControls();
     }
     GameObject CheckForGameobject()
     {

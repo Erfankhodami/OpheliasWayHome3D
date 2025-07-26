@@ -50,12 +50,12 @@ public class PlayerMovementController : MonoBehaviour
         _playerRigidbody.linearVelocity *= drag / 10;
     }
 
-    public void DisableMovment()
+    public void DisableMovement()
     {
         _canMove=false;
     }
     
-    public void EnableMovment()
+    public void EnableMovement()
     {
         _canMove=true;
     }

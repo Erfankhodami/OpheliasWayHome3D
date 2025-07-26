@@ -9,7 +9,7 @@ public class FirstPersonCamController : MonoBehaviour
     void Start()
     {
         playerMovementController = FindFirstObjectByType<PlayerMovementController>();
-        FindFirstObjectByType<LookingController>().firstPersonCamController=this;
+        FindFirstObjectByType<PayerLookingController>().firstPersonCamController=this;
     }
     private void LateUpdate()
     {

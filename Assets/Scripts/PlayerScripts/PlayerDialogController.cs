@@ -1,9 +1,57 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections;
+using TMPro;
+using UnityEngine;
 
 public class PlayerDialogController : MonoBehaviour
 {
-    public void ShowDialog(DialogSequence sequence)
+    [SerializeField] private KeyCode dialogSkipKey=KeyCode.RightArrow;
+    private DialogDisplayController _dialogDisplayController;
+    private PlayerControlsAbilityController _controlsAbilityController;
+    private PlayerInventoryController _playerInventoryController;
+    private PayerLookingController _payerLookingController;
+    private void Start()
     {
-        
+        _payerLookingController=GetComponent<PayerLookingController>();
+        _controlsAbilityController=GetComponent<PlayerControlsAbilityController>();
+        _playerInventoryController=GetComponent<PlayerInventoryController>();
+        _dialogDisplayController = FindFirstObjectByType<DialogDisplayController>();
+        _dialogDisplayController.OnDialogEnd += OnDialogEnd;
+    }
+
+    private void Update()
+    {
+        GameObject inSightGameObject = _payerLookingController.GetInSightGameObject();
+        if (inSightGameObject is null)
+        {
+            return;
+        }
+        if (_dialogDisplayController.isDialogDisplaying)
+        {
+            if (Input.GetKeyDown(dialogSkipKey))
+            {
+                _dialogDisplayController.ShowNextLine();
+            }
+            return;
+        }
+        if (inSightGameObject.CompareTag("DialogSequence"))
+        {
+            DialogSequence dialogSequence = inSightGameObject.GetComponent<DialogHolder>().dialogSequence;
+            if (!dialogSequence.isShowedOnce)
+            {
+                StartNewDialog(dialogSequence);
+            }
+        }
+    }
+
+    private void StartNewDialog(DialogSequence sequence)
+    {
+        _controlsAbilityController.DisableControls();
+        _dialogDisplayController.StartNewDialog(sequence);
+    }
+
+    private void OnDialogEnd()
+    {
+        _controlsAbilityController.EnableControls();   
     }
 }

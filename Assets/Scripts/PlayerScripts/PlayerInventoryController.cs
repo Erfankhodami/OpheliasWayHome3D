@@ -21,13 +21,15 @@ public class PlayerInventoryController : MonoBehaviour
     private ItemBehaviour _inHandItemBehaviour;
     private InventoryUIController _inventoryUIController;
     private GameObject _handPlaceHolder;
-    private ItemsInteractionController _itemsInteractionController;
+    private PlayerItemsInteractionController _playerItemsInteractionController;
     private GameObject _inSightGameObject;
     private int? _selectedItemIndex;
+    private PayerLookingController _playerPayerLookingController;
 
     void Start()
     {
-        _itemsInteractionController = GetComponent<ItemsInteractionController>();
+        _playerPayerLookingController=GetComponent<PayerLookingController>();
+        _playerItemsInteractionController = GetComponent<PlayerItemsInteractionController>();
         _handPlaceHolder = FindFirstObjectByType<FirstPersonCamController>().transform.GetChild(0).gameObject;
         _inventoryUIController = FindFirstObjectByType<InventoryUIController>();
     }
@@ -35,7 +37,7 @@ public class PlayerInventoryController : MonoBehaviour
     private void Update()
     {
         _inventoryUIController.DisableDialog();
-        _inSightGameObject = CheckForItem();
+        _inSightGameObject = _playerPayerLookingController.GetInSightGameObject();
         if (_inSightGameObject is not null)
         {
             if (_inSightGameObject.CompareTag("Item"))
@@ -100,17 +102,7 @@ public class PlayerInventoryController : MonoBehaviour
         }
     }
 
-    private GameObject CheckForItem()
-    {
-        Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit, rayDistance))
-        {
-            return hit.transform.gameObject;
-        }
-
-        return null;
-    }
+    
 
     private void PickupItem(GameObject item)
     {
@@ -209,11 +201,5 @@ public class PlayerInventoryController : MonoBehaviour
     public List<InventoryItem> GetInventoryItems()
     {
         return inventoryItems;
-    }
-
-    [CanBeNull]
-    public GameObject GetInSightGameObject()
-    {
-        return _inSightGameObject;
     }
 }

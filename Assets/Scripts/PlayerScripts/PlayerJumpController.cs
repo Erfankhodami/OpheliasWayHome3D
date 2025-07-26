@@ -1,9 +1,10 @@
 using UnityEngine;
 
-public class JumpController : MonoBehaviour
+public class PlayerJumpController : MonoBehaviour
 {
     [SerializeField] private float jumpForce;
     [SerializeField] private float gravityModifierScale=1;
+    private bool _isOnGround=false;
     private bool _canJump=true;
     private Rigidbody _playerRigidbody;
     private CapsuleCollider _capsuleCollider;
@@ -20,9 +21,12 @@ public class JumpController : MonoBehaviour
         
         if (Input.GetKeyDown(_jumpKey))
         {
-            if (_canJump)
+            if (_isOnGround)
             {
-                _playerRigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                if (_canJump)
+                {
+                    _playerRigidbody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                }
             }
         }
 
@@ -37,11 +41,11 @@ public class JumpController : MonoBehaviour
         Collider[] cols=Physics.OverlapBox(position, halfExtents, Quaternion.identity, _floorMask);
         if (cols.Length > 0)
         {
-            EnableJumpAbility();
+            _isOnGround=true;
         }
         else
         {
-            DisableJumpAbility();
+            _isOnGround = false;
             AddGravityForce();
         }
     }
