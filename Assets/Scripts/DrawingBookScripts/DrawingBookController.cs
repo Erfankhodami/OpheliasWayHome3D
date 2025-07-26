@@ -6,7 +6,7 @@ using UnityEngine;
 public class DrawingBookController : MonoBehaviour
 {
     public bool isBookOpen = false;
-    [SerializeField] private static List<Page> pages=new List<Page>(new Page[10]);
+    private static List<Page> pages=new List<Page>(new Page[100]);
     private static int _lastSelectedPageNumber;
     private CamFocusOnTableController _camFocusOnTableController;
     private PageExaminationController _pageExaminationController;

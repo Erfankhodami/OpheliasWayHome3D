@@ -15,7 +15,7 @@ public class PageInspectionAnimationController : MonoBehaviour
 
     void Start()
     {
-        _handPageHolderController = FindObjectOfType<HandPageHolderController>();
+        _handPageHolderController = FindFirstObjectByType<HandPageHolderController>();
         _playableDirector = GetComponent<PlayableDirector>();
         _playerJumpController = FindFirstObjectByType<JumpController>();
         _playerMovementController = FindFirstObjectByType<PlayerMovementController>();

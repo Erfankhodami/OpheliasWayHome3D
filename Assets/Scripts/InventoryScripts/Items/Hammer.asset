@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a066604a87151d44b392734cb02cece, type: 3}
+  m_Name: Hammer
+  m_EditorClassIdentifier: 
+  name: Hammer
+  iconPrefab: {fileID: 8663994064567043214, guid: b7348a0c3bf79fc4598099bb384ff35e, type: 3}
+  modelPrefab: {fileID: 4812867101231339088, guid: c68fd290588fd8a469eeb0bf9b01e806, type: 3}
+  inHandPrefab: {fileID: 1007735673068376252, guid: edb6e9132c93cd54faa53ddc71f9d9f5, type: 3}
+  consumable: 0

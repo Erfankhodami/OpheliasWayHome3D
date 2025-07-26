@@ -12,7 +12,7 @@ public class PageInspectionCameraController : MonoBehaviour
     {
         _cutsceneCinemachineCamera = GetComponent<CinemachineCamera>();
         _playerFollowCinemachineCamera = FindFirstObjectByType<FirstPersonCamController>().GetComponent<CinemachineCamera>();
-        _cutSceneAnimator = _playerFollowCinemachineCamera.transform.GetChild(1).gameObject;
+        _cutSceneAnimator = FindFirstObjectByType<PlayerMovementController>().transform.GetChild(2).gameObject;
     }
 
     private void Update()
