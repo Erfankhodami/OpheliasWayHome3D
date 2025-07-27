@@ -9,17 +9,18 @@ using SuspicionMeterEnums;
 
 public class EnemyBehaviour : MonoBehaviour
 {
+    
     public NavMeshAgent agent;
-    [SerializeField] private float spottingRange = 5;
-    [SerializeField] private float spottingDetectionInSight = 15;
-    [SerializeField] private float spottingRangeWithFlashlight = 20;
-    [SerializeField] private float spottingAngle = 90;
+    public float patrollingSpeed=2;
+    public float chaseSpeed=5;
+    public float investigateSpeed=1;
+    [SerializeField] SuspicionMeterState state = SuspicionMeterState.Cool;
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
     private GameObject _player;
     private FlashlightManager _flashlightManager;
     private SuspicionMeterController _suspicionMeterController;
-
+    
     private void Start()
     {
         _suspicionMeterController = GetComponent<SuspicionMeterController>();
@@ -28,7 +29,7 @@ public class EnemyBehaviour : MonoBehaviour
         _patrolPoints = FindObjectsByType<PatrolPointsController>(FindObjectsSortMode.None).ToList();
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
         _currentState = new PatrolState(this);
-        StartCoroutine(UpdateSuspicion());
+        StartCoroutine(_suspicionMeterController.UpdateSuspicion(_player,_flashlightManager));
     }
 
     private void Update()
@@ -39,7 +40,7 @@ public class EnemyBehaviour : MonoBehaviour
 
     private void UpdateState()
     {
-        SuspicionMeterState state = _suspicionMeterController.GetState();
+        state = _suspicionMeterController.GetState();
         switch (state)
         {
             case SuspicionMeterState.Chase:
@@ -74,40 +75,7 @@ public class EnemyBehaviour : MonoBehaviour
         agent.SetDestination(_player.transform.position);
     }
 
-    private IEnumerator UpdateSuspicion()
-    {
-        while (true)
-        {
-            Vector3 dirToPlayer = _player.transform.position - transform.position;
-            float distance = (dirToPlayer).magnitude;
-            float angle = Vector3.Angle(dirToPlayer, transform.forward);
-
-            if (_flashlightManager.isFlashlightEnabled)
-            {
-                if (distance < spottingRangeWithFlashlight)
-                {
-                    _suspicionMeterController.AddSuspicion(10);
-                }
-            }
-            else if (distance < spottingRange)
-            {
-                _suspicionMeterController.AddSuspicion(10);
-            }
-            else if (angle < (spottingAngle / 2))
-            {
-                if (distance < spottingDetectionInSight)
-                {
-                    _suspicionMeterController.AddSuspicion(20);
-                }
-            }
-            else
-            {
-                _suspicionMeterController.SubtractSuspicion(10);
-            }
-
-            yield return new WaitForSeconds(1);
-        }
-    }
+    
 
     public void Patrol()
     {
@@ -117,6 +85,11 @@ public class EnemyBehaviour : MonoBehaviour
             ChangeState(new IdleState(this));
             StartCoroutine(StopMovementForSeconds(2));
         }
+    }
+
+    public void Investigate()
+    {
+        
     }
 
     IEnumerator StopMovementForSeconds(float time)

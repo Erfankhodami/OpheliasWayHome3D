@@ -16,11 +16,14 @@ public class DialogDisplayController : MonoBehaviour
     private DialogSequence _sequence;
     private int _dialogLineIndex = 0;
     private Coroutine _dialogLineCoroutine;
+    private GameObject _dialogPanel;
     public event Action OnDialogEnd;
     
     private void Start()
     {
+        _dialogPanel = transform.GetChild(0).gameObject;
         _dialogText = GetComponentInChildren<TextMeshProUGUI>();
+        _dialogPanel.SetActive(false);
     }
 
     public void StartNewDialog(DialogSequence sequence)
@@ -33,6 +36,7 @@ public class DialogDisplayController : MonoBehaviour
 
     public void ShowNextLine()
     {
+        _dialogPanel.SetActive(true);
         if (_dialogLineIndex == _sequence.dialogLines.Count)
         {
             EndDialog();
@@ -70,6 +74,7 @@ public class DialogDisplayController : MonoBehaviour
         _dialogLineIndex = 0;
         StopCoroutine(_dialogLineCoroutine);
         _dialogText.text = "";
+        _dialogPanel.SetActive(false);
         OnDialogEnd.Invoke();
     }
 }

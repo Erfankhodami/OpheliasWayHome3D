@@ -9,7 +9,8 @@ public class InvestigateState : IEnemyState
     }
     public void Enter()
     {
-        Debug.Log("InvestigateState Enter");   
+        Debug.Log("InvestigateState Enter");
+        _enemy.agent.speed = _enemy.investigateSpeed;
     }
 
     public void Execute()

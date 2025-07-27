@@ -8,7 +8,7 @@
     }
     public void Enter()
     {
-        _enemy.agent.speed = 4;
+        _enemy.agent.speed = _enemy.chaseSpeed;
     }
 
     public void Execute()

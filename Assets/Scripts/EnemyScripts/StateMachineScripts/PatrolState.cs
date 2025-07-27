@@ -13,7 +13,7 @@ public class PatrolState : IEnemyState
     {
         Debug.Log("entered patrol");
         _enemy.agent.isStopped = false;
-        _enemy.agent.speed = 2;
+        _enemy.agent.speed = _enemy.patrollingSpeed;
     }
 
     public void Execute()
