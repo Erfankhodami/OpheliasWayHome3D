@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 5714972657574713052}
   - component: {fileID: 6260215214064061578}
   - component: {fileID: 107988329138071893}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Dialog
-  m_TagString: DialogSequence
+  m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

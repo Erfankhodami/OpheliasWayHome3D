@@ -3271,7 +3271,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -11.1, y: 0.56, z: -14.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.6006548, y: 1.8939413, z: 1.9793}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1651763167}
@@ -3291,7 +3291,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -4106,6 +4106,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2743726115732580931, guid: 664c6f7cd4b5ee24db19eac24f9ae23b, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3962906129677955046, guid: 664c6f7cd4b5ee24db19eac24f9ae23b, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7118238362930353393, guid: 664c6f7cd4b5ee24db19eac24f9ae23b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.4
@@ -4220,10 +4228,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 241350899}
     m_Modifications:
-    - target: {fileID: 242218139409800778, guid: b54c7d8e78b76f5408bf760ccf9bdb36, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2267372112055488965, guid: b54c7d8e78b76f5408bf760ccf9bdb36, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

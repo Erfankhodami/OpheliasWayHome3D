@@ -148,7 +148,7 @@ GameObject:
   - component: {fileID: 8324295576713236947}
   - component: {fileID: 3854440278512011330}
   - component: {fileID: 2444648260791981186}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Cube.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -609,7 +609,8 @@ GameObject:
   - component: {fileID: 7045209056312949916}
   - component: {fileID: 8107300758679343154}
   - component: {fileID: 2465927955207268305}
-  m_Layer: 0
+  - component: {fileID: 2171846000504813347}
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -717,6 +718,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9532018f452e3fd4cb9aa612b1dcf9fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2171846000504813347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145650250438055991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc66712d9f344aa798fd6e233a1ab47f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogSequence: {fileID: 11400000, guid: e3181c3a3361fc841a8e8929dbee749e, type: 2}
 --- !u!1 &6858109442034078808
 GameObject:
   m_ObjectHideFlags: 0

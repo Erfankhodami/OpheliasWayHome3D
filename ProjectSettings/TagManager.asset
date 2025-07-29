@@ -8,7 +8,6 @@ TagManager:
   - Page
   - Table
   - Locker
-  - DialogSequence
   layers:
   - Default
   - TransparentFX
@@ -20,7 +19,7 @@ TagManager:
   - Light
   - Page
   - Glass
-  - 
+  - DialogSequence
   - 
   - 
   - 

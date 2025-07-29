@@ -1,4 +1,4 @@
-/*using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 
 public class TreeSpawnerEditor : EditorWindow
@@ -49,4 +49,4 @@ public class TreeSpawnerEditor : EditorWindow
             tree.transform.SetParent(parent.transform);
         }
     }
-}*/
+}

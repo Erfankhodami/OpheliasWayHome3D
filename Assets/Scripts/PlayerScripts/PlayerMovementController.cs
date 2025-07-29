@@ -49,7 +49,16 @@ public class PlayerMovementController : MonoBehaviour
         _playerRigidbody.AddForce(movement * moveSpeed*50, ForceMode.Force);
         _playerRigidbody.linearVelocity *= drag / 10;
     }
+    public GameObject CheckOverlapSphere(float radius,LayerMask mask)
+    {
+        Collider[] hits = Physics.OverlapSphere(transform.position, radius, mask);
+        if (hits.Length > 0)
+        {
+            return hits[0].gameObject;
+        }
 
+        return null;
+    }
     public void DisableMovement()
     {
         _canMove=false;
