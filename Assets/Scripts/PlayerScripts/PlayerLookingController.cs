@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PayerLookingController : MonoBehaviour
+public class PlayerLookingController : MonoBehaviour
 {
     public FirstPersonCamController firstPersonCamController;
     [SerializeField] private float sensitivity;
@@ -33,7 +33,19 @@ public class PayerLookingController : MonoBehaviour
         _playerMovementController.transform.Rotate(Vector3.up*inputX);
     }
     
-    private GameObject CheckForItem()
+    public GameObject GetInSightGameObject(LayerMask mask)
+    {
+        Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit, rayDistance, mask))
+        {
+            return hit.transform.gameObject;
+        }
+
+        return null;
+    }
+
+    public GameObject GetInSightGameObject()
     {
         Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
         RaycastHit hit;
@@ -45,10 +57,7 @@ public class PayerLookingController : MonoBehaviour
         return null;
     }
 
-    public GameObject GetInSightGameObject()
-    {
-        return CheckForItem();
-    }
+    
 
     public void DisableLooking()
     {

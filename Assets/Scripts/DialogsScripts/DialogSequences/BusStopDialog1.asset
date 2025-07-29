@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d596124226b433491fd91ec184189f1, type: 3}
   m_Name: BusStopDialog1
   m_EditorClassIdentifier: 
-  isShowedOnce: 0
+  isShowedOnce: 1
   dialogLines:
   - text: 'another boring day
 

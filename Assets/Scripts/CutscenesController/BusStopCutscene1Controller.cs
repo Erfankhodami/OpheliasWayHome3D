@@ -1,16 +1,24 @@
+using System;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class BusStopCutscene1Controller : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private GameObject dialogBox1;
+    private PlayerControlsAbilityController _abilityController;
+    private PlayableDirector _playableDirector;
+    private void Start()
     {
-        
+        dialogBox1.SetActive(false);
+        _playableDirector=GetComponent<PlayableDirector>();
+        _abilityController = FindFirstObjectByType<PlayerControlsAbilityController>();
+        _abilityController.DisableControls();
+        _playableDirector.stopped += OnCutsceneEnd;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnCutsceneEnd(PlayableDirector obj)
     {
-        
+        _abilityController.EnableControls();
+        dialogBox1.SetActive(true);
     }
 }

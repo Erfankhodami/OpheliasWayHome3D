@@ -5,11 +5,11 @@ public class PlayerControlsAbilityController:MonoBehaviour
 {
     private PlayerJumpController _playerPlayerJumpController;
     private PlayerMovementController _playerMovementController;
-    private PayerLookingController _playerPayerLookingController;
+    private PlayerLookingController _playerPlayerLookingController;
 
     private void Start()
     {
-        _playerPayerLookingController=GetComponent<PayerLookingController>();
+        _playerPlayerLookingController=GetComponent<PlayerLookingController>();
         _playerMovementController=GetComponent<PlayerMovementController>();
         _playerPlayerJumpController=GetComponent<PlayerJumpController>();
     }
@@ -18,13 +18,13 @@ public class PlayerControlsAbilityController:MonoBehaviour
     {
         _playerPlayerJumpController.DisableJumpAbility();
         _playerMovementController.DisableMovement();
-        _playerPayerLookingController.DisableLooking(); 
+        _playerPlayerLookingController.DisableLooking(); 
     }
 
     public void EnableControls()
     {
         _playerPlayerJumpController.EnableJumpAbility();
         _playerMovementController.EnableMovement();
-        _playerPayerLookingController.EnableLooking();
+        _playerPlayerLookingController.EnableLooking();
     }
 }

@@ -9,11 +9,11 @@ public class KeyController : ItemBehaviour
     [SerializeField] private InventoryItem itemHolder;
     private PlayerInventoryController _playerInventoryController;
     private ItemGuideController _itemGuideController;
-    private PayerLookingController _payerLookingController;
+    private PlayerLookingController _playerLookingController;
 
     private void Start()
     {
-        _payerLookingController = FindFirstObjectByType<PayerLookingController>();
+        _playerLookingController = FindFirstObjectByType<PlayerLookingController>();
         _itemGuideController = FindFirstObjectByType<ItemGuideController>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
     }
@@ -21,7 +21,7 @@ public class KeyController : ItemBehaviour
     public override void Interact()
     {
         print("interact");
-        GameObject inSightGameObject = _payerLookingController.GetInSightGameObject();
+        GameObject inSightGameObject = _playerLookingController.GetInSightGameObject();
         if (inSightGameObject is null)
         {
             return;

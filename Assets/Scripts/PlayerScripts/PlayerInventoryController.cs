@@ -24,11 +24,11 @@ public class PlayerInventoryController : MonoBehaviour
     private PlayerItemsInteractionController _playerItemsInteractionController;
     private GameObject _inSightGameObject;
     private int? _selectedItemIndex;
-    private PayerLookingController _playerPayerLookingController;
+    private PlayerLookingController _playerPlayerLookingController;
 
     void Start()
     {
-        _playerPayerLookingController=GetComponent<PayerLookingController>();
+        _playerPlayerLookingController=GetComponent<PlayerLookingController>();
         _playerItemsInteractionController = GetComponent<PlayerItemsInteractionController>();
         _handPlaceHolder = FindFirstObjectByType<FirstPersonCamController>().transform.GetChild(0).gameObject;
         _inventoryUIController = FindFirstObjectByType<InventoryUIController>();
@@ -37,7 +37,7 @@ public class PlayerInventoryController : MonoBehaviour
     private void Update()
     {
         _inventoryUIController.DisableDialog();
-        _inSightGameObject = _playerPayerLookingController.GetInSightGameObject();
+        _inSightGameObject = _playerPlayerLookingController.GetInSightGameObject();
         if (_inSightGameObject is not null)
         {
             if (_inSightGameObject.CompareTag("Item"))

@@ -11,14 +11,14 @@ public class PlayerDialogController : MonoBehaviour
     private DialogDisplayController _dialogDisplayController;
     private PlayerControlsAbilityController _controlsAbilityController;
     private PlayerInventoryController _playerInventoryController;
-    private PayerLookingController _payerLookingController;
+    private PlayerLookingController _playerLookingController;
     private PlayerMovementController _playerMovementController;
 
     private void Start()
     {
         _dialogLayerMask = LayerMask.GetMask("DialogSequence");
         _playerMovementController = GetComponent<PlayerMovementController>();
-        _payerLookingController = GetComponent<PayerLookingController>();
+        _playerLookingController = GetComponent<PlayerLookingController>();
         _controlsAbilityController = GetComponent<PlayerControlsAbilityController>();
         _playerInventoryController = GetComponent<PlayerInventoryController>();
         _dialogDisplayController = FindFirstObjectByType<DialogDisplayController>();
@@ -27,14 +27,29 @@ public class PlayerDialogController : MonoBehaviour
 
     private void Update()
     {
-        GameObject inSightGameObject = _payerLookingController.GetInSightGameObject();
-        GameObject dialogGameObject =
-            _playerMovementController.CheckOverlapSphere(overlapSphereRadius, _dialogLayerMask);
-        DialogSequence dialogSequence = null;
+        GameObject inSightGameObject = _playerLookingController.GetInSightGameObject(_dialogLayerMask);
+        GameObject dialogGameObject = _playerMovementController.CheckOverlapSphere(overlapSphereRadius, _dialogLayerMask);
 
-        if (inSightGameObject is null)
+        // ReSharper disable once ReplaceWithSingleAssignment.False
+        bool isDialogHere = false;
+        DialogSequence dialogSequence = null;
+        if (inSightGameObject is not null)
         {
-            return;
+            isDialogHere = true;
+            dialogSequence = inSightGameObject.GetComponent<DialogHolder>().dialogSequence;
+        }
+
+        if (dialogGameObject is not null)
+        {
+            isDialogHere = true;
+            dialogSequence=dialogGameObject.GetComponent<DialogHolder>().dialogSequence;
+        }
+        if (isDialogHere)
+        {
+            if (!dialogSequence.isShowedOnce)
+            {
+                StartNewDialog(dialogSequence);
+            }
         }
 
         if (_dialogDisplayController.isDialogDisplaying)
@@ -43,35 +58,13 @@ public class PlayerDialogController : MonoBehaviour
             {
                 _dialogDisplayController.ShowNextLine();
             }
-
-            return;
-        }
-
-
-        if (((1 << inSightGameObject.layer) & _dialogLayerMask.value) != 0)
-        {
-            dialogSequence = inSightGameObject.GetComponent<DialogHolder>().dialogSequence;
-            if (!dialogSequence.isShowedOnce)
-            {
-                StartNewDialog(dialogSequence);
-            }
-        }
-
-        if (dialogGameObject is null)
-        {
-            return;
-        }
-
-        dialogSequence = dialogGameObject.GetComponent<DialogHolder>().dialogSequence;
-        if (!dialogSequence.isShowedOnce)
-        {
-            StartNewDialog(dialogSequence);
         }
     }
 
 
     private void StartNewDialog(DialogSequence sequence)
     {
+        sequence.isShowedOnce=true;
         _controlsAbilityController.DisableControls();
         _dialogDisplayController.StartNewDialog(sequence);
     }
