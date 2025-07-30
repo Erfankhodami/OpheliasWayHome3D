@@ -5,7 +5,6 @@ using UnityEngine.Serialization;
 public class HammerHeadController : MonoBehaviour
 {
     [SerializeField] private float headRadius=.2f;
-    private bool _checkForCollision = false;
     private Transform _head;
     private LayerMask _glassMask;
     private Animator _animator;

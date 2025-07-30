@@ -56,12 +56,16 @@ public class PlayerDialogController : MonoBehaviour
         {
             if (Input.GetKeyDown(dialogSkipKey))
             {
-                _dialogDisplayController.ShowNextLine();
+                ShowNextLine();
             }
         }
     }
 
 
+    public void ShowNextLine()
+    {
+        _dialogDisplayController.ShowNextLine();
+    }
     private void StartNewDialog(DialogSequence sequence)
     {
         sequence.isShowedOnce=true;

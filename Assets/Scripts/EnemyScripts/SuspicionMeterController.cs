@@ -36,7 +36,6 @@ public class SuspicionMeterController : MonoBehaviour
     [SerializeField] private float minimumSuspicionToInvestigate = 20;
     [SerializeField] private float minimumSuspicionToChase = 80;
     [SerializeField] private float suspicionMax = 100;
-    private SuspicionMeterState _state = SuspicionMeterState.Cool;
     
     public IEnumerator UpdateSuspicion(GameObject player,FlashlightManager flashlightManager)
     {
