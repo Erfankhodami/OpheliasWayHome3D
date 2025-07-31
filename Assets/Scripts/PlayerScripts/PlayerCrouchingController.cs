@@ -13,6 +13,7 @@ public class PlayerCrouchingController : MonoBehaviour
         _playerMovementController = GetComponent<PlayerMovementController>();
         _playerCollider = GetComponent<CapsuleCollider>();
         _normalSize = _playerCollider.height;
+        _canCrouch = true;
     }
 
     void Update()

@@ -10,6 +10,7 @@ public class BusStopCutscene2Controller : CutsceneController
 {
     [SerializeField] private Light directionalLight;
     [SerializeField] private GameObject dialogBox2;
+    [SerializeField] private GameObject dialogBox3;
     [SerializeField] private Material nightSkyBox;
     [SerializeField] private float fogDensity = 0.05f;
     private PlayerLookingController _lookingController;
@@ -32,6 +33,7 @@ public class BusStopCutscene2Controller : CutsceneController
         RenderSettings.skybox = nightSkyBox;
         RenderSettings.fogDensity=fogDensity;
         directionalLight.intensity = 0;
+        EnableDialog3();
     }
 
     public void EnableDialog2()
@@ -39,6 +41,11 @@ public class BusStopCutscene2Controller : CutsceneController
         dialogBox2.SetActive(true);
         SwitchToPlayerCamera();
         abilityController.EnableControls();
+    }
+
+    private void EnableDialog3()
+    {
+        dialogBox3.SetActive(true);
     }
     protected override void OnCutsceneEnd(PlayableDirector obj)
     {
