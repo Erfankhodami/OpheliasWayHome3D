@@ -18,7 +18,7 @@ public class BusStopCutscene1Controller : CutsceneController
         SwitchToPlayerCamera();
     }
 
-    public void EnableDialogBox()
+    public void EnableDialog1()
     {
         dialogBox1.SetActive(true);
     }
