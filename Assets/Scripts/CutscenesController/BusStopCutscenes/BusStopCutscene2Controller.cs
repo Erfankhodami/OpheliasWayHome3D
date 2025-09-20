@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.Playables;
 using UnityEngine.Rendering;
+using UnityEngine.Serialization;
 using RenderSettings = UnityEngine.RenderSettings;
 
 public class BusStopCutscene2Controller : CutsceneController
@@ -13,18 +15,20 @@ public class BusStopCutscene2Controller : CutsceneController
     [SerializeField] private GameObject dialogBox3;
     [SerializeField] private Material nightSkyBox;
     [SerializeField] private float fogDensity = 0.05f;
+    [SerializeField] private List<GameObject> gameObjectsToActivateAfterCutscene;
     private PlayerLookingController _lookingController;
 
     protected override void Start()
     {
         base.Start();
         dialogBox2.SetActive(false);
+        DeactivateGameObjects();
     }
     public void StartCutscene()
     {
         _lookingController = FindFirstObjectByType<PlayerLookingController>();
-        abilityController.DisableControls();
-        playableDirector.Play();
+        AbilityController.DisableControls();
+        PlayableDirector.Play();
         SwitchToCutsceneCamera();
     }
 
@@ -33,6 +37,7 @@ public class BusStopCutscene2Controller : CutsceneController
         RenderSettings.skybox = nightSkyBox;
         RenderSettings.fogDensity=fogDensity;
         directionalLight.intensity = 0;
+        ActivateGameObjects();
         EnableDialog3();
     }
 
@@ -40,7 +45,7 @@ public class BusStopCutscene2Controller : CutsceneController
     {
         dialogBox2.SetActive(true);
         SwitchToPlayerCamera();
-        abilityController.EnableControls();
+        AbilityController.EnableControls();
     }
 
     private void EnableDialog3()
@@ -50,5 +55,21 @@ public class BusStopCutscene2Controller : CutsceneController
     protected override void OnCutsceneEnd(PlayableDirector obj)
     {
         //abilityController.EnableControls();
+    }
+
+    private void ActivateGameObjects()
+    {
+        foreach (var gameObject in gameObjectsToActivateAfterCutscene)
+        {
+            gameObject.SetActive(true);
+        }
+    }
+
+    private void DeactivateGameObjects()
+    {
+        foreach (var gameObject in gameObjectsToActivateAfterCutscene)
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

@@ -5,17 +5,21 @@ using UnityEngine.Playables;
 public class BusStopCutscene1Controller : CutsceneController
 {
     [SerializeField] private GameObject dialogBox1;
+    private PlayerControlsAbilityController _playerControlsAbilityController;
     protected override void Start()
     {
         base.Start();
+        _playerControlsAbilityController = FindFirstObjectByType<PlayerControlsAbilityController>();
+        _playerControlsAbilityController.DisableControls();
         SwitchToCutsceneCamera();
         dialogBox1.SetActive(false);
-        abilityController.DisableControls();
+        AbilityController.DisableControls();
     }
     
     protected override void OnCutsceneEnd(PlayableDirector obj)
     {
         SwitchToPlayerCamera();
+        _playerControlsAbilityController.EnableControls();
     }
 
     public void EnableDialog1()

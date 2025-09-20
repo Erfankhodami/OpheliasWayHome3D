@@ -17,6 +17,7 @@ public class DialogDisplayController : MonoBehaviour
     private int _dialogLineIndex = 0;
     private Coroutine _dialogLineCoroutine;
     private GameObject _dialogPanel;
+    private GameObject _dialogGameObject;
     public event Action<DialogSequence> OnDialogEnd;
     
     private void Start()
@@ -26,8 +27,9 @@ public class DialogDisplayController : MonoBehaviour
         _dialogPanel.SetActive(false);
     }
 
-    public void StartNewDialog(DialogSequence sequence)
+    public void StartNewDialog(DialogSequence sequence,GameObject dialogGameObject)
     {
+        _dialogGameObject=dialogGameObject;
         isDialogDisplaying = true;
         _sequence = sequence;
         _dialogLineIndex = 0;
@@ -69,6 +71,7 @@ public class DialogDisplayController : MonoBehaviour
     private void EndDialog()
     {
         _sequence.isShowedOnce = true;
+        _dialogGameObject.SetActive(false);
         DialogSequence temporarySequence = _sequence;
         isDialogDisplaying=false;
         _sequence=null;

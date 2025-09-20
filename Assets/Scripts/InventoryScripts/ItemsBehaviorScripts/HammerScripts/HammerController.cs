@@ -17,13 +17,13 @@ public class HammerController : ItemBehaviour
         _animator.SetTrigger("Hit");
     }
 
-    public override void ShowGuide()
+    public override void ShowGuide(GameObject inSightGameObject)
     {
         if (isActiveAndEnabled)
         {
             return;
         }
-        base.ShowGuide();
+        base.ShowGuide(inSightGameObject);
         
     }
 }

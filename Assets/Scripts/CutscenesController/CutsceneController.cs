@@ -5,17 +5,21 @@ using UnityEngine.Playables;
 
 public class CutsceneController : MonoBehaviour
 {
-    protected PlayerControlsAbilityController abilityController;
-    protected PlayableDirector playableDirector;
-    protected CinemachineCamera cutsceneCamera;
-    protected CinemachineCamera playerCamera;
+    public bool isPlaying = false;
+    protected PlayerControlsAbilityController AbilityController;
+    protected PlayableDirector PlayableDirector;
+    protected CinemachineCamera CutsceneCamera;
+    protected CinemachineCamera PlayerCamera;
+    private PlayerDialogController _dialogController;
     protected virtual void Start()
     {
-        playerCamera = FindFirstObjectByType<FirstPersonCamController>().GetComponent<CinemachineCamera>();
-        cutsceneCamera = FindFirstObjectByType<CutSceneCameraMarker>().GetComponent<CinemachineCamera>();
-        playableDirector=GetComponent<PlayableDirector>();
-        abilityController = FindFirstObjectByType<PlayerControlsAbilityController>();
-        playableDirector.stopped += OnCutsceneEnd;
+        PlayerCamera = FindFirstObjectByType<FirstPersonCamController>().GetComponent<CinemachineCamera>();
+        CutsceneCamera = FindFirstObjectByType<CutSceneCameraMarker>().GetComponent<CinemachineCamera>();
+        PlayableDirector=this.GetComponent<PlayableDirector>();
+        AbilityController = FindFirstObjectByType<PlayerControlsAbilityController>();
+        PlayableDirector.stopped += OnCutsceneEnd;
+        _dialogController=FindFirstObjectByType<PlayerDialogController>();
+        _dialogController.cutsceneController=this;
     }
 
     protected virtual void OnCutsceneEnd(PlayableDirector obj)
@@ -23,13 +27,13 @@ public class CutsceneController : MonoBehaviour
 
     protected void SwitchToPlayerCamera()
     {
-        playerCamera.Priority = 1;
-        cutsceneCamera.Priority = 0;
+        PlayerCamera.Priority = 1;
+        CutsceneCamera.Priority = 0;
     }
 
     protected void SwitchToCutsceneCamera()
     {
-        playerCamera.Priority = 0;
-        cutsceneCamera.Priority = 1;
+        PlayerCamera.Priority = 0;
+        CutsceneCamera.Priority = 1;
     }
 }

@@ -38,38 +38,9 @@ public class KeyController : ItemBehaviour
             lockerController.OpenLocker();
             _playerInventoryController.ConsumeItem(itemHolder);
         }
-        else
-        {
-            StopAllCoroutines();
-            StartCoroutine(ShowKeyNotWorkingDialog(3));
-        }
     }
 
-    public override void ShowGuide()
-    {
-        if (isGuideShowedOnce)
-        {
-            return;
-        }
-
-        base.ShowGuide();
-        StopAllCoroutines();
-        StartCoroutine(ShowGuideWithTime(2));
-    }
-
-    IEnumerator ShowGuideWithTime(int time)
-    {
-        _itemGuideController.ShowGuide("press F to try opening this lock");
-        yield return new WaitForSeconds(time);
-        _itemGuideController.HideGuide();
-    }
-
-    IEnumerator ShowKeyNotWorkingDialog(int time)
-    {
-        _itemGuideController.ShowGuide("this key is not working for this lock");
-        yield return new WaitForSeconds(time);
-        _itemGuideController.HideGuide();
-    }
+    
 
     private void OnDestroy()
     {

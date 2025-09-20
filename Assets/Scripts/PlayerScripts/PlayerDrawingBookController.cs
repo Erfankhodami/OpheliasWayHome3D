@@ -9,6 +9,7 @@ public class PlayerDrawingBookController : MonoBehaviour
     [SerializeField] private KeyCode openAndCloseBookKey = KeyCode.Q;
     [SerializeField] private KeyCode nextPageKey = KeyCode.RightArrow;
     [SerializeField] private KeyCode previousPageKey = KeyCode.LeftArrow;
+    private GameObject _table;
     private DrawingBookUIController _drawingBookUIController;
     private DrawingBookController _drawingBookController;
     private PlayerControlsAbilityController _controlsAbilityController;
@@ -20,6 +21,7 @@ public class PlayerDrawingBookController : MonoBehaviour
         _pageInspectionAnimationController=FindFirstObjectByType<PageInspectionAnimationController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
         _drawingBookUIController = FindFirstObjectByType<DrawingBookUIController>();
+        _table=GameObject.FindWithTag("Table");
     }
     void Update()
     {
@@ -71,8 +73,10 @@ public class PlayerDrawingBookController : MonoBehaviour
     }
 
     private void CollectPage(GameObject pageGameObject)
-    {
-        Page page = pageGameObject.GetComponent<PageHolder>().page;
+    { 
+        PageHolder pageHolder = pageGameObject.GetComponent<PageHolder>();
+        pageHolder.onCollect?.Invoke();
+        Page page = pageHolder.page;
         _drawingBookController.AddPage(page);
         PlayPageInspectAnimation(page);
         Destroy(pageGameObject);

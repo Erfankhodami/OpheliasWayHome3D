@@ -1,52 +1,36 @@
+/*using UnityEngine;
 using UnityEditor;
-using UnityEngine;
 
-public class TreeSpawnerEditor : EditorWindow
+[ExecuteInEditMode]
+public class TreeSpawnerEditor : MonoBehaviour
 {
-    GameObject treePrefab;
-    int treeCount = 100;
-    Vector2 areaSize = new Vector2(100, 100);
+    [Header("Tree Settings")]
+    public GameObject treePrefab;
+    public int treeCount = 100;
+    public float areaSize = 100f;
 
-    [MenuItem("Tools/Tree Spawner")]
-    public static void ShowWindow()
+    [Header("Terrain Settings")]
+    public Terrain terrain;
+
+    [ContextMenu("Spawn Trees")]
+    public void SpawnTrees()
     {
-        GetWindow<TreeSpawnerEditor>("Tree Spawner");
-    }
-
-    void OnGUI()
-    {
-        GUILayout.Label("Random Tree Spawner", EditorStyles.boldLabel);
-        treePrefab = (GameObject)EditorGUILayout.ObjectField("Tree Prefab", treePrefab, typeof(GameObject), false);
-        treeCount = EditorGUILayout.IntField("Tree Count", treeCount);
-        areaSize = EditorGUILayout.Vector2Field("Area Size (X, Z)", areaSize);
-
-        if (GUILayout.Button("Spawn Trees"))
+        if (treePrefab == null || terrain == null)
         {
-            SpawnTrees();
-        }
-    }
-
-    void SpawnTrees()
-    {
-        if (treePrefab == null)
-        {
-            Debug.LogError("Assign a tree prefab first!");
+            Debug.LogWarning("Assign a Tree Prefab and a Terrain!");
             return;
         }
 
-        GameObject parent = new GameObject("SpawnedTrees");
-
         for (int i = 0; i < treeCount; i++)
         {
-            Vector3 pos = new Vector3(
-                Random.Range(-areaSize.x / 2, areaSize.x / 2),
-                0f,
-                Random.Range(-areaSize.y / 2, areaSize.y / 2)
-            );
+            float x = Random.Range(0f, areaSize);
+            float z = Random.Range(0f, areaSize);
 
-            GameObject tree = (GameObject)PrefabUtility.InstantiatePrefab(treePrefab);
-            tree.transform.position = pos;
-            tree.transform.SetParent(parent.transform);
+            float y = terrain.SampleHeight(new Vector3(x, 0, z)) + terrain.transform.position.y;
+            Vector3 position = new Vector3(x, y, z);
+
+            GameObject tree = (GameObject)PrefabUtility.InstantiatePrefab(treePrefab, this.transform);
+            tree.transform.position = position;
         }
     }
-}
+}*/

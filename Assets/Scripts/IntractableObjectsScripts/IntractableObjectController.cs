@@ -28,6 +28,11 @@ public class IntractableObjectController : MonoBehaviour
             return;
         }
 
+        if (result != this.gameObject)
+        {
+            return;
+        }
+
         if (!_intractableObjectUIController.isEnable)
         {
             _intractableObjectUIController.Enable(text);

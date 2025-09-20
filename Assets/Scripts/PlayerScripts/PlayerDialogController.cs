@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class PlayerDialogController : MonoBehaviour
 {
+    public CutsceneController cutsceneController;
     [SerializeField] private KeyCode dialogSkipKey = KeyCode.RightArrow;
     [SerializeField] private float overlapSphereRadius;
     private LayerMask _dialogLayerMask;
@@ -28,27 +29,31 @@ public class PlayerDialogController : MonoBehaviour
     private void Update()
     {
         GameObject inSightGameObject = _playerLookingController.GetInSightGameObject(_dialogLayerMask);
-        GameObject dialogGameObject = _playerMovementController.CheckOverlapSphere(overlapSphereRadius, _dialogLayerMask);
-
+        GameObject dialogGameObject =
+            _playerMovementController.CheckOverlapSphere(overlapSphereRadius, _dialogLayerMask);
+        GameObject dialogHolder = null;
         // ReSharper disable once ReplaceWithSingleAssignment.False
         bool isDialogHere = false;
         DialogSequence dialogSequence = null;
         if (inSightGameObject is not null)
         {
             isDialogHere = true;
-            dialogSequence = inSightGameObject.GetComponent<DialogHolder>().dialogSequence;
+            dialogHolder = inSightGameObject;
+            dialogSequence = dialogHolder.GetComponent<DialogHolder>().dialogSequence;
         }
 
         if (dialogGameObject is not null)
         {
             isDialogHere = true;
-            dialogSequence=dialogGameObject.GetComponent<DialogHolder>().dialogSequence;
+            dialogHolder = dialogGameObject;
+            dialogSequence = dialogHolder.GetComponent<DialogHolder>().dialogSequence;
         }
+
         if (isDialogHere)
         {
             if (!dialogSequence.isShowedOnce)
             {
-                StartNewDialog(dialogSequence);
+                StartNewDialog(dialogSequence, dialogHolder);
             }
         }
 
@@ -60,21 +65,23 @@ public class PlayerDialogController : MonoBehaviour
             }
         }
     }
-
-
     public void ShowNextLine()
     {
         _dialogDisplayController.ShowNextLine();
     }
-    private void StartNewDialog(DialogSequence sequence)
+
+    private void StartNewDialog(DialogSequence sequence, GameObject dialogGameObject)
     {
-        sequence.isShowedOnce=true;
+        sequence.isShowedOnce = true;
         _controlsAbilityController.DisableControls();
-        _dialogDisplayController.StartNewDialog(sequence);
+        _dialogDisplayController.StartNewDialog(sequence, dialogGameObject);
     }
 
     private void OnDialogEnd(DialogSequence sequence)
     {
-        _controlsAbilityController.EnableControls();
+        if (!cutsceneController.isPlaying)
+        {
+            _controlsAbilityController.EnableControls();
+        }
     }
 }

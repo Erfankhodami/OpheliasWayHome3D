@@ -55,7 +55,7 @@ public class PlayerInventoryController : MonoBehaviour
                 {
                     if (_inSightGameObject.CompareTag("Locker"))
                     {
-                            _inHandItemBehaviour.ShowGuide();
+                            _inHandItemBehaviour.ShowGuide(_inSightGameObject);
                     }
                 }
             }
