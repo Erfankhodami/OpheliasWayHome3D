@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class PlayerDialogController : MonoBehaviour
 {
-    public CutsceneController cutsceneController;
+    public List<CutsceneController> cutsceneControllers;
     [SerializeField] private KeyCode dialogSkipKey = KeyCode.RightArrow;
     [SerializeField] private float overlapSphereRadius;
     private LayerMask _dialogLayerMask;
@@ -79,9 +80,19 @@ public class PlayerDialogController : MonoBehaviour
 
     private void OnDialogEnd(DialogSequence sequence)
     {
-        if (!cutsceneController.isPlaying)
+        bool isCutscenePlaying = false;
+        foreach (var variable in cutsceneControllers)
+        {
+            if (variable.isPlaying)
+            {
+                isCutscenePlaying = true;
+            }    
+        }
+
+        if (!isCutscenePlaying)
         {
             _controlsAbilityController.EnableControls();
         }
+        
     }
 }

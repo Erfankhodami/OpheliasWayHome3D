@@ -18,6 +18,7 @@ public class BusStopCutscene1Controller : CutsceneController
     
     protected override void OnCutsceneEnd(PlayableDirector obj)
     {
+        base.OnCutsceneEnd(obj);
         SwitchToPlayerCamera();
         _playerControlsAbilityController.EnableControls();
     }

@@ -19,11 +19,26 @@ public class CutsceneController : MonoBehaviour
         AbilityController = FindFirstObjectByType<PlayerControlsAbilityController>();
         PlayableDirector.stopped += OnCutsceneEnd;
         _dialogController=FindFirstObjectByType<PlayerDialogController>();
-        _dialogController.cutsceneController=this;
+        _dialogController.cutsceneControllers.Add(this);
+    }
+
+    private void Update()
+    {
+        print("has called");
+        if(PlayableDirector.state==PlayState.Playing)
+        {
+            isPlaying = true;
+        }
+        else
+        {
+            isPlaying = false;
+        }
     }
 
     protected virtual void OnCutsceneEnd(PlayableDirector obj)
-    {}
+    {
+        isPlaying = false;
+    }
 
     protected void SwitchToPlayerCamera()
     {

@@ -54,7 +54,7 @@ public class BusStopCutscene2Controller : CutsceneController
     }
     protected override void OnCutsceneEnd(PlayableDirector obj)
     {
-        //abilityController.EnableControls();
+        base.OnCutsceneEnd(obj);
     }
 
     private void ActivateGameObjects()

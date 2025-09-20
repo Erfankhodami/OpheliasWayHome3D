@@ -11367,7 +11367,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &706970499
 Transform:
   m_ObjectHideFlags: 0
@@ -13173,6 +13173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a378ea7d1cee8884284f10857a036193, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlaying: 0
   dialogBox1: {fileID: 1608899477}
 --- !u!114 &796805130
 MonoBehaviour:
@@ -25813,6 +25814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cab6adc36240df8ede1925f233af13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPlaying: 0
   directionalLight: {fileID: 1041102851}
   dialogBox2: {fileID: 1888612138}
   dialogBox3: {fileID: 801535853}
@@ -29510,6 +29512,7 @@ GameObject:
   - component: {fileID: 1842625056}
   - component: {fileID: 1842625055}
   - component: {fileID: 1842625054}
+  - component: {fileID: 1842625057}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -29551,8 +29554,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.6684603, z: 1}
+  m_Center: {x: 0, y: 0.16577072, z: 0}
 --- !u!23 &1842625055
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29606,6 +29609,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1842625052}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1842625057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842625052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5b8c4303e907674d934190f79da14c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1854617161
 PrefabInstance:
   m_ObjectHideFlags: 0

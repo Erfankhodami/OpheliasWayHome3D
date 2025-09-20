@@ -10,7 +10,6 @@ public class IntoTheWoodsCutscene1Controller : CutsceneController
     {
         base.Start();
         SwitchToCutsceneCamera();
-        isPlaying = true;
         AbilityController.DisableControls();
         dialogBox1.SetActive(false);
     }
@@ -19,7 +18,6 @@ public class IntoTheWoodsCutscene1Controller : CutsceneController
     {
         SwitchToPlayerCamera();
         AbilityController.EnableControls();
-        isPlaying=false;
     }
 
     public void EnableDialogBox1()
