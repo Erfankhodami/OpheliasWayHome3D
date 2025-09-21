@@ -24,15 +24,7 @@ public class CutsceneController : MonoBehaviour
 
     private void Update()
     {
-        print("has called");
-        if(PlayableDirector.state==PlayState.Playing)
-        {
-            isPlaying = true;
-        }
-        else
-        {
-            isPlaying = false;
-        }
+        isPlaying = PlayableDirector.state==PlayState.Playing;
     }
 
     protected virtual void OnCutsceneEnd(PlayableDirector obj)

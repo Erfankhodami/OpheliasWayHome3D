@@ -20132,7 +20132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.5037246
+      value: 10.36
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20140,7 +20140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 17.024376
+      value: 15.1
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24106,7 +24106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.9677963
+      value: 9.45
       objectReference: {fileID: 0}
     - target: {fileID: 756804322688250683, guid: 34e967e39426e1c409333b89fb717a97, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30602,6 +30602,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3850958800784618235, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
     - target: {fileID: 4403548839275498417, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.618
@@ -30640,6 +30644,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4403548839275498417, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7229167645602424456, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
