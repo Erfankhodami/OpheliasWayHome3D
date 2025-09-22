@@ -5206,6 +5206,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MetalBox
       objectReference: {fileID: 0}
+    - target: {fileID: 6618354579250011048, guid: f30528c1c46b7cb4c9fde1caff76547b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

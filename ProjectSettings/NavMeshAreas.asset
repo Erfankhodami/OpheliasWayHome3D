@@ -75,8 +75,8 @@ NavMeshProjectSettings:
     agentTypeID: 0
     agentRadius: 0.46
     agentHeight: 1.45
-    agentSlope: 24.59
-    agentClimb: 0.37
+    agentSlope: 37.6
+    agentClimb: 0.5
     ledgeDropHeight: 0
     maxJumpAcrossDistance: 0
     minRegionArea: 2
