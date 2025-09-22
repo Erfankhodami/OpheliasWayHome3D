@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2411600851403295495}
   - component: {fileID: 1477226659146048063}
   - component: {fileID: 7603912471832387372}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: WoodenBox
   m_TagString: Untagged
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}

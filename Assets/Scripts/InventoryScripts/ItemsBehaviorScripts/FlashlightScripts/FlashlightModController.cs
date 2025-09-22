@@ -11,6 +11,7 @@ public class FlashlightModController : ItemBehaviour
     {
         _flashlightManager=FindFirstObjectByType<FlashlightManager>();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
+        
     }
 
     public override void Interact()

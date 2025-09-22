@@ -8,15 +8,17 @@ public class FlashlightController : ItemBehaviour
     private static bool _hasChargingMod = false;
     [SerializeField] private Light _light;
     [SerializeField] private float maxCharge = 100;
+    [SerializeField] private float lightTriggerRadious=10;
     private static bool _isActive = false;
     private static float _chargeAmount = 100;
     private bool _isCharging = false;
     private FlashlightUIController _flashlightUIController;
     private LayerMask _lightLayerMask;
     private FlashlightManager _flashlightManager;
-
+    private GameObject _chargingModGameObject;
     private void Start()
     {
+        _chargingModGameObject = transform.GetChild(1).gameObject;
         _flashlightManager = FindFirstObjectByType<FlashlightManager>();
         _lightLayerMask = LayerMask.GetMask("Light");
         _flashlightUIController = FindFirstObjectByType<FlashlightUIController>();
@@ -32,6 +34,11 @@ public class FlashlightController : ItemBehaviour
 
         _flashlightUIController.EnableFlashlightUI();
         StartCoroutine(ManageCharging());
+        _chargingModGameObject.SetActive(false);
+        if (_hasChargingMod)
+        {
+            _chargingModGameObject.SetActive(true);
+        }
         //hasChargingMod = true;
     }
 
@@ -42,7 +49,7 @@ public class FlashlightController : ItemBehaviour
             return;
         }
 
-        Collider[] hit = Physics.OverlapSphere(transform.position, 1, _lightLayerMask);
+        Collider[] hit = Physics.OverlapSphere(transform.position, lightTriggerRadious, _lightLayerMask);
         if (hit.Length > 0)
         {
             _isCharging = true;

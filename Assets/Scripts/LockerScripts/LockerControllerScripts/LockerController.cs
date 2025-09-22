@@ -4,7 +4,7 @@ using UnityEngine;
 public class LockerController : MonoBehaviour
 {
     public string lockName;
-    private Animator animator;
+    public Animator animator;
     private Collider _collider;
 
     private void Start()
