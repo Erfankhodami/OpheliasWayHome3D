@@ -29,4 +29,9 @@ public class PlayerItemsInteractionController : MonoBehaviour
             itemInHand.Interact();
         }       
     }
+    
+    public void MakeItemInHandNull()
+    {
+        itemInHand = null;
+    }
 }

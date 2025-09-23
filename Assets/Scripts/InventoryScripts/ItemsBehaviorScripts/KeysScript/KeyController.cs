@@ -36,6 +36,11 @@ public class KeyController : ItemBehaviour
         if (lockerController.lockName == this.keyName)
         {
             lockerController.OpenLocker();
+            IntractableObjectController intractableObjectController = lockerController.GetComponent<IntractableObjectController>();
+            if (intractableObjectController is not null)
+            {
+                intractableObjectController.Interact();
+            }
             _playerInventoryController.ConsumeItem(itemHolder);
         }
     }

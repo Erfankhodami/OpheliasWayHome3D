@@ -121,6 +121,8 @@ public class PlayerInventoryController : MonoBehaviour
     {
         RemoveItemFromInventory(item);
         Destroy(_inHandItemGameObject);
+        selectedItem = null;
+        _playerItemsInteractionController.MakeItemInHandNull();
     }
 
     void SelectItem(int num)
