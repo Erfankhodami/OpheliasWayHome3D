@@ -6,6 +6,7 @@ public class LockerController : MonoBehaviour
     public string lockName;
     private Animator _animator;
     private Collider _collider;
+    private BoxCollider _boxCollider;
 
     private void Start()
     {
@@ -17,5 +18,12 @@ public class LockerController : MonoBehaviour
     {
         _collider.enabled = false;
         _animator.SetBool("Open",true);
+        HideSpotController hideSpotController=GetComponent<HideSpotController>();
+        if (hideSpotController != null)
+        {
+            hideSpotController.enabled = true;
+        }
+
+        this.enabled = false;
     }
 }
