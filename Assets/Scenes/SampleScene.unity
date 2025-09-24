@@ -448,6 +448,66 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1001 &66088663
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.2996979
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.786848
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      propertyPath: m_Name
+      value: father running
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1110187281}
+  m_SourcePrefab: {fileID: 100100000, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
 --- !u!1001 &106192972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1921,6 +1981,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078241276}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1110187279 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 816f3db41de611740b1ca2e79a5d82ff, type: 3}
+  m_PrefabInstance: {fileID: 66088663}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1110187281
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1110187279}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f63cda3eecaaa9d42a4b4d98a6f8d9b3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1175384814 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7170873518161764839, guid: d78ea1056471bc34eb7b63bca1e62c28, type: 3}
@@ -5248,3 +5335,4 @@ SceneRoots:
   - {fileID: 2572584861354906270}
   - {fileID: 3013660341468573620}
   - {fileID: 1297735534}
+  - {fileID: 66088663}

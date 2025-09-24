@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 2093375618477046709}
   - component: {fileID: 7723520557349931468}
   - component: {fileID: 3923782703747047900}
+  - component: {fileID: 693216502830355796}
+  - component: {fileID: 4362554469741181914}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -59,3 +61,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isFlashlightEnabled: 0
+--- !u!114 &693216502830355796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8779589717743504507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73cb0ae7e1bf29844968c42036cc6ba4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4362554469741181914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8779589717743504507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94e051a0b74d395409701392718f16e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  patrolPoints: []
+  enemyPrefab: {fileID: 0}
