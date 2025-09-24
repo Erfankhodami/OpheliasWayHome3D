@@ -19,8 +19,7 @@ public class FlashlightController : ItemBehaviour
     private FlashlightManager _flashlightManager;
     private GameObject _chargingModGameObject;
     private void Start()
-    {
-        _hasChargingMod = true;
+    { 
         _chargingModGameObject = transform.GetChild(1).gameObject;
         _flashlightManager = FindFirstObjectByType<FlashlightManager>();
         _lightLayerMask = LayerMask.GetMask("Light");
