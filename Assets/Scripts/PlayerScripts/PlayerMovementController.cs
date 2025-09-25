@@ -4,14 +4,14 @@ using UnityEngine;
 
 public class PlayerMovementController : MonoBehaviour
 {
-    [HideInInspector] public bool isWalking;
     public float normalSpeed = 10;
     public float moveSpeed;
     [SerializeField] private float drag = 5;
     [SerializeField] private float movementDeadzone = .8f;
     private Rigidbody _playerRigidbody;
-    [HideInInspector] public bool isRunning = false;
     [HideInInspector] public bool isCrouching = false;
+    [HideInInspector] public bool isWalking;
+    [HideInInspector] public bool isRunning = false;
     private bool _canMove = true;
     void Start()
     {

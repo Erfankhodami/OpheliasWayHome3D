@@ -766,7 +766,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2424177159785151111, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2132039652}
   m_SourcePrefab: {fileID: 100100000, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
 --- !u!4 &391868274 stripped
 Transform:
@@ -4522,6 +4525,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.012100592, y: 0.029280756, z: 0.012098866}
   m_Center: {x: 0.0000002390688, y: 0.014545102, z: 0.0002774631}
+--- !u!1 &2132039651 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2424177159785151111, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+  m_PrefabInstance: {fileID: 391803193}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2132039652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132039651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9173f42f71b9c3246b7ebe272a471760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &3720124493993678724
 PrefabInstance:
   m_ObjectHideFlags: 0

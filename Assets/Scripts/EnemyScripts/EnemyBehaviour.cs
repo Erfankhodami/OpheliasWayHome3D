@@ -18,6 +18,7 @@ public class EnemyBehaviour : MonoBehaviour
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
     private GameObject _player;
+    private PlayerSoundController _playerSoundController;
     private FlashlightManager _flashlightManager;
     private SuspicionMeterController _suspicionMeterController;
     
@@ -28,8 +29,9 @@ public class EnemyBehaviour : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         _patrolPoints = FindObjectsByType<PatrolPointsController>(FindObjectsSortMode.None).ToList();
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
+        _playerSoundController = _player.GetComponent<PlayerSoundController>();
         _currentState = new PatrolState(this);
-        StartCoroutine(_suspicionMeterController.UpdateSuspicion(_player,_flashlightManager));
+        StartCoroutine(_suspicionMeterController.UpdateSuspicion(_player,_flashlightManager,_playerSoundController));
     }
 
     private void Update()

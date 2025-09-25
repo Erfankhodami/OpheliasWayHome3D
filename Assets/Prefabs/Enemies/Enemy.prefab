@@ -164,14 +164,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   suspicion: 0
   spottingRange:
-    _range: 15
-    _amountToAdd: 20
+    range: 5
+    amountToAdd: 10
+    rangeMultiplier: 1
   spottingDetectionInSight:
-    _range: 30
-    _amountToAdd: 20
+    range: 20
+    amountToAdd: 10
+    rangeMultiplier: 1
   spottingRangeWithFlashlight:
-    _range: 20
-    _amountToAdd: 10
+    range: 20
+    amountToAdd: 20
+    rangeMultiplier: 1
   spottingAngle: 90
   minimumSuspicionToInvestigate: 20
   minimumSuspicionToChase: 80

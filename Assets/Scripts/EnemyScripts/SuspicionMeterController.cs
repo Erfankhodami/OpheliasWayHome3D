@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using SuspicionMeterEnums;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SuspicionMeterEnums
 {
@@ -18,13 +19,20 @@ public class SuspicionMeterController : MonoBehaviour
 {
     [Serializable] private class Value
     {
-        public float _range;
-        public float _amountToAdd;
+        public float range;
+        public float amountToAdd;
+        [HideInInspector] public float rangeMultiplier;
 
         public Value(float range, float amountToAdd)
         {
-            _range = range;
-            _amountToAdd = amountToAdd;
+            this.range = range;
+            this.amountToAdd = amountToAdd;
+            this.rangeMultiplier = 1;
+        }
+
+        public float GetRange()
+        {
+            return range*rangeMultiplier;
         }
     }
 
@@ -37,7 +45,7 @@ public class SuspicionMeterController : MonoBehaviour
     [SerializeField] private float minimumSuspicionToChase = 80;
     [SerializeField] private float suspicionMax = 100;
     
-    public IEnumerator UpdateSuspicion(GameObject player,FlashlightManager flashlightManager)
+    public IEnumerator UpdateSuspicion(GameObject player,FlashlightManager flashlightManager, PlayerSoundController soundController)
     {
         while (true)
         {
@@ -52,26 +60,27 @@ public class SuspicionMeterController : MonoBehaviour
                 SubtractSuspicion(10);
                 continue;
             }
-            
+
+            SetMultipliers(soundController);
             bool suspicionIncreased = false;
-            if (distance < spottingRange._range)
+            if (distance < spottingRange.GetRange())
             {
-                AddSuspicion(spottingRange._amountToAdd);
+                AddSuspicion(spottingRange.amountToAdd);
                 suspicionIncreased = true;
             }
             if (angle < (spottingAngle / 2))
             {
-                if (distance < spottingDetectionInSight._range)
+                if (distance < spottingDetectionInSight.GetRange())
                 {
-                    AddSuspicion(spottingDetectionInSight._amountToAdd);
+                    AddSuspicion(spottingDetectionInSight.amountToAdd);
                     suspicionIncreased = true;
                 }
             }
             if (flashlightManager.isFlashlightEnabled)
             {
-                if (distance < spottingRangeWithFlashlight._range)
+                if (distance < spottingRangeWithFlashlight.GetRange())
                 {
-                    AddSuspicion(spottingRangeWithFlashlight._amountToAdd);
+                    AddSuspicion(spottingRangeWithFlashlight.amountToAdd);
                     suspicionIncreased = true;
                 }
             }
@@ -83,8 +92,8 @@ public class SuspicionMeterController : MonoBehaviour
             
         }
     }
-    
-    
+
+
     public void AddSuspicion(float amount)
     {
         if (suspicion >= suspicionMax)
@@ -118,5 +127,12 @@ public class SuspicionMeterController : MonoBehaviour
         }
 
         return SuspicionMeterState.Cool;
+    }
+
+    private void SetMultipliers(PlayerSoundController soundController)
+    {
+        spottingRange.rangeMultiplier = soundController.GetSoundMultiplier();
+        spottingRangeWithFlashlight.rangeMultiplier = soundController.GetSoundMultiplier();
+        spottingDetectionInSight.rangeMultiplier = soundController.GetSoundMultiplier();
     }
 }
