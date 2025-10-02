@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class WoodenBoxInteractionController : IntractableObjectController
+public class NoLockBoxInteractionController : IntractableObjectController
 {
     private Collider _collider;
     private Animator _animator;

@@ -176,6 +176,6 @@ MonoBehaviour:
     amountToAdd: 20
     rangeMultiplier: 1
   spottingAngle: 90
-  minimumSuspicionToInvestigate: 20
-  minimumSuspicionToChase: 80
+  minimumSuspicionToInvestigate: 15
+  minimumSuspicionToChase: 60
   suspicionMax: 100
