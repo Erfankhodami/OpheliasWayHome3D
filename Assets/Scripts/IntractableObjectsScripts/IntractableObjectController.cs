@@ -5,14 +5,14 @@ using UnityEngine;
 public class IntractableObjectController : MonoBehaviour
 {
     [SerializeField] private string text;
-    [SerializeField] private KeyCode interactKey=KeyCode.F;
+    [SerializeField] private KeyCode interactKey = KeyCode.F;
     private PlayerLookingController _playerLookingController;
     private LayerMask _intractableObjectLayerMask;
     private IntractableObjectUIController _intractableObjectUIController;
     protected virtual void Start()
     {
         _intractableObjectUIController = FindFirstObjectByType<IntractableObjectUIController>();
-        _intractableObjectLayerMask=LayerMask.GetMask("IntractableObject");
+        _intractableObjectLayerMask = LayerMask.GetMask("IntractableObject");
         _playerLookingController = FindFirstObjectByType<PlayerLookingController>();
     }
 
@@ -35,18 +35,18 @@ public class IntractableObjectController : MonoBehaviour
 
         if (!_intractableObjectUIController.isEnable)
         {
-            _intractableObjectUIController.Enable(text);
+            _intractableObjectUIController.Enable(string.Format(text, interactKey.ToString()));
         }
 
         if (Input.GetKeyDown(interactKey))
         {
-            Interact();    
+            Interact();
         }
-        
+
     }
 
     public virtual void Interact()
     {
-        
+
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerRunningController : MonoBehaviour
@@ -10,6 +9,9 @@ public class PlayerRunningController : MonoBehaviour
     private float _stamina;
     private readonly KeyCode _runKey = KeyCode.LeftShift;
     private Coroutine _fillStaminaRoutine;
+    [Range(-3, 3)]
+    public float fillStaminaMul;
+    [Range(-3, 3)] public float drainStaminaMul;
 
     void Start()
     {
@@ -74,7 +76,7 @@ public class PlayerRunningController : MonoBehaviour
 
     void DrainStamina()
     {
-        _stamina -= Time.deltaTime;
+        _stamina -= Time.deltaTime * drainStaminaMul;
     }
 
     void StopFillingStamina()
@@ -103,15 +105,15 @@ public class PlayerRunningController : MonoBehaviour
                 yield break;
             }
 
-            //filling speed is 1.5 times greater than draining it
-            _stamina += Time.deltaTime*1.5f;
+
+            _stamina += Time.deltaTime * fillStaminaMul;
             yield return null;
         }
     }
 
     public float GetStamina()
     {
-        return _stamina/maxStamina;
+        return _stamina / maxStamina;
     }
-    
+
 }

@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 
 public class PlayerDrawingBookController : MonoBehaviour
@@ -18,10 +16,10 @@ public class PlayerDrawingBookController : MonoBehaviour
     void Start()
     {
         _controlsAbilityController = GetComponent<PlayerControlsAbilityController>();
-        _pageInspectionAnimationController=FindFirstObjectByType<PageInspectionAnimationController>();
+        _pageInspectionAnimationController = FindFirstObjectByType<PageInspectionAnimationController>();
         _drawingBookController = FindFirstObjectByType<DrawingBookController>();
         _drawingBookUIController = FindFirstObjectByType<DrawingBookUIController>();
-        _table=GameObject.FindWithTag("Table");
+        _table = GameObject.FindWithTag("Table");
     }
     void Update()
     {
@@ -45,14 +43,14 @@ public class PlayerDrawingBookController : MonoBehaviour
             {
                 _drawingBookController.PreviousPage();
             }
-            
+
             return;
         }
 
         GameObject _gameObject = CheckForGameobject();
         if (_gameObject is not null)
         {
-            if(_gameObject.CompareTag("Page"))
+            if (_gameObject.CompareTag("Page"))
             {
                 _drawingBookUIController.EnableCollectingDialog();
                 if (Input.GetKeyDown(collectPageKey))
@@ -73,7 +71,7 @@ public class PlayerDrawingBookController : MonoBehaviour
     }
 
     private void CollectPage(GameObject pageGameObject)
-    { 
+    {
         PageHolder pageHolder = pageGameObject.GetComponent<PageHolder>();
         pageHolder.onCollect?.Invoke();
         Page page = pageHolder.page;
@@ -112,7 +110,7 @@ public class PlayerDrawingBookController : MonoBehaviour
     }
     GameObject CheckForGameobject()
     {
-        Ray ray=new Ray(transform.position,Camera.main!.transform.forward);
+        Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
         RaycastHit hit;
         if (Physics.Raycast(ray, out hit, rayDist))
         {
