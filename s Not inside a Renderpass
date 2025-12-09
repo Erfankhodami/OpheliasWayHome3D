@@ -1,0 +1,102 @@
+[33mcommit 977d49cb969a20a36c4995509130b2c79c39aaa7[m[33m ([m[1;36mHEAD -> [m[1;32mErfan[m[33m, [m[1;31morigin/Erfan[m[33m)[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Fri Jul 4 10:21:39 2025 +0330
+
+    finished the charging mod mechanics but still needs some polishing which im gonna work on them later
+    and also made some minor changes like fixing the naming format in other scripts
+
+[33mcommit 1a5154d7b57a2959c573ceda98273f123af34084[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Thu Jul 3 02:47:34 2025 +0330
+
+    added a minor update
+
+[33mcommit d1b8870bfdb23d51bcaa6d8b1bd8e3e5c017a707[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Thu Jul 3 02:33:54 2025 +0330
+
+    added an item dropping mechanic in my way to complete the charging mod
+
+[33mcommit ff495638a5320ec63185f2925d05cae59386f9e6[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Wed Jul 2 15:13:58 2025 +0330
+
+    enough for today i worked on making the charging mod but still needs some works ima do it tomorrow
+
+[33mcommit 6046edf3e50337c3d703577b406eb97709cbdde7[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Tue Jul 1 13:34:39 2025 +0330
+
+    finished the flashlight mechanic and added a basic UI for it
+
+[33mcommit 2cc3a76c4153e84e66878e9bde4cd516d4f665a3[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Mon Jun 30 15:55:25 2025 +0330
+
+    yay, I could finally fix it while i was jerking off it came to my mind and I fixed it immediately
+
+[33mcommit 1d80a6a84d1a2913fdb4539cd69ab6c254722caa[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Mon Jun 30 14:54:05 2025 +0330
+
+    added a basic flashlight controller but still got some bugs and need to be fixed
+
+[33mcommit 38f8492991df18203f20bfb5e0e32381aa178cb0[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Sun Jun 29 12:49:45 2025 +0330
+
+    completed the inventory system and gonna work on the drawing pages system
+
+[33mcommit 06e3f60ae0b54def30f4d1e84aef85a304c760bd[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Sat Jun 28 13:45:04 2025 +0330
+
+    updated the info file
+
+[33mcommit 12c63d5c6e9b60ba23e3d33ca9d3cc0fa1487538[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Sat Jun 28 13:41:23 2025 +0330
+
+    added a basic inventoy system with basic ui
+
+[33mcommit 50535c95d2bec66b057f3a4e03e0d4a1a7cd3b56[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Fri Jun 27 14:21:43 2025 +0330
+
+    added crouch ability
+
+[33mcommit 08a2bb0b38f502d5146d40d5ab235ef7ac601e58[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Fri Jun 13 12:19:50 2025 +0330
+
+    added basic jump system and hope it be enough cuz it doesnt worth of any more time putting on it
+
+[33mcommit f5d88169af756c8a047fec506463e5d24e102546[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Fri Jun 13 09:45:49 2025 +0330
+
+    added RunningController.cs
+
+[33mcommit 271e76a4ad9a5a3d3b55222bd010425de3c033e7[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Fri Jun 13 08:43:17 2025 +0330
+
+    added some physics mat and added camera shake for movement
+
+[33mcommit a9b0549aa24135c2a1abb0eb6416ff6442008a50[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Mon Jun 9 12:17:27 2025 +0330
+
+    implemented basic movment system and later gotta do camera shake effect and also running and crouching ability
+
+[33mcommit ae5f24844ed32943e259be79e7a51b246b357401[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Mon Jun 9 11:47:34 2025 +0330
+
+    added initial files
+
+[33mcommit 624963955fe588bb202293bc86a5e3913df8c5ca[m
+Author: Erfankhodami <khodami.erfan@gmail.com>
+Date:   Mon Jun 9 11:46:36 2025 +0330
+
+    inital commit
