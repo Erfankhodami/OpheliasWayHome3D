@@ -15,6 +15,16 @@ public class PlayerLookingController : MonoBehaviour
         _playerMovementController=GetComponent<PlayerMovementController>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        if (PlayerPrefs.HasKey("MouseSensitivity"))
+        {
+            sensitivity=PlayerPrefs.GetFloat("MouseSensitivity");    
+        }
+        else
+        {
+            sensitivity=100;
+        }
+        
+        
     }
 
     private void Update()
@@ -67,5 +77,10 @@ public class PlayerLookingController : MonoBehaviour
     public void EnableLooking()
     {
         _lock=false;
+    }
+
+    public void ChangeSensitivity(float value)
+    {
+        sensitivity=value;
     }
 }

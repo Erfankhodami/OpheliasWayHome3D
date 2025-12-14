@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.1481885
+      value: -0.138
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2887897
+      value: 0.73
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.6074396
+      value: -0.506
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
       propertyPath: m_LocalRotation.w
@@ -81,9 +81,6 @@ PrefabInstance:
       addedObject: {fileID: -3803042085876095345}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3108011702919007584}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 8328898636285672236}
   m_SourcePrefab: {fileID: 100100000, guid: a6e8d574b72317042bc20d174215dd45, type: 3}
 --- !u!1 &3325520877805030183 stripped
@@ -104,19 +101,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   item: {fileID: 11400000, guid: 8c96a6d29f24cd04dbbe2d46d32314a4, type: 2}
---- !u!114 &3108011702919007584
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3325520877805030183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edbb5a2d1cd7d154386c59870c5b0de0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  item: {fileID: 0}
 --- !u!65 &8328898636285672236
 BoxCollider:
   m_ObjectHideFlags: 0

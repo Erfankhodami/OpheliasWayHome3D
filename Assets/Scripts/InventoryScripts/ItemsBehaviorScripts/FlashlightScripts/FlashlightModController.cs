@@ -27,4 +27,13 @@ public class FlashlightModController : ItemBehaviour
             print("find a flashlight first!");
         }
     }
+    public override void ShowGuide(GameObject inSightGameObject)
+    {
+        if (isActiveAndEnabled)
+        {
+            return;
+        }
+        base.ShowGuide(inSightGameObject);
+        
+    }
 }

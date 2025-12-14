@@ -15,8 +15,11 @@ public class SetTerrainObstacles : MonoBehaviour
     void Start()
     {
         terrain = Terrain.activeTerrain;
+        if (terrain is null)
+        {
+            return;
+        }
         Obstacle = terrain.terrainData.treeInstances;
- 
         lenght = terrain.terrainData.size.z;
         width = terrain.terrainData.size.x;
         hight = terrain.terrainData.size.y;
