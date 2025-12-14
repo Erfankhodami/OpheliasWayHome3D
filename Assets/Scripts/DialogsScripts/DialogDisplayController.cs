@@ -23,7 +23,7 @@ public class DialogDisplayController : MonoBehaviour
     private void Start()
     {
         _dialogPanel = transform.GetChild(0).gameObject;
-        _dialogText = GetComponentInChildren<TextMeshProUGUI>();
+        _dialogText = _dialogPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
         _dialogPanel.SetActive(false);
     }
 

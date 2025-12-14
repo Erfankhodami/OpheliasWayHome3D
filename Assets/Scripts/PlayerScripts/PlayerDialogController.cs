@@ -60,7 +60,7 @@ public class PlayerDialogController : MonoBehaviour
 
         if (_dialogDisplayController.isDialogDisplaying)
         {
-            if (Input.GetKeyDown(dialogSkipKey))
+            if (Input.GetKeyDown(KeyCode.Mouse1))
             {
                 ShowNextLine();
             }
