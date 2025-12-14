@@ -4,7 +4,8 @@ using UnityEngine;
 public class PlayerDialogController : Singleton<PlayerDialogController>
 {
     public List<CutsceneController> cutsceneControllers;
-    public KeyCode dialogSkipKey = KeyCode.RightArrow;
+    
+    public KeyCode nextDialogueKey = KeyCode.Return;
     [SerializeField] private float overlapSphereRadius;
     private LayerMask _dialogLayerMask;
     private DialogDisplayController _dialogDisplayController;
@@ -57,7 +58,7 @@ public class PlayerDialogController : Singleton<PlayerDialogController>
 
         if (_dialogDisplayController.isDialogDisplaying)
         {
-            if (Input.GetKeyDown(KeyCode.Mouse1))
+            if (Input.GetKeyDown(nextDialogueKey))
             {
                 ShowNextLine();
             }

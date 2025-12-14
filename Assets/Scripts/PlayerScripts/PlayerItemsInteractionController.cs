@@ -5,8 +5,9 @@ using UnityEngine.Serialization;
 public class PlayerItemsInteractionController : MonoBehaviour
 {
     [SerializeField] private ItemBehaviour itemInHand;
+    public KeyCode interactKey = KeyCode.Mouse0;
     private PlayerInventoryController _playerInventoryController;
-    
+
     private void Start()
     {
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
@@ -24,12 +25,12 @@ public class PlayerItemsInteractionController : MonoBehaviour
         {
             return;
         }
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Input.GetKeyDown(interactKey))
         {
             itemInHand.Interact();
-        }       
+        }
     }
-    
+
     public void MakeItemInHandNull()
     {
         itemInHand = null;

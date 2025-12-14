@@ -22,7 +22,7 @@ public class DialogDisplayController : MonoBehaviour
     {
         _dialogPanel = transform.GetChild(0).gameObject;
         _dialogText = _dialogPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
-        nextDialgueText.text = string.Format("[{0}]", PlayerDialogController.Instance.dialogSkipKey.ToString());
+        nextDialgueText.text = string.Format("[{0}]", PlayerDialogController.Instance.nextDialogueKey.ToString());
         _dialogPanel.SetActive(false);
     }
 

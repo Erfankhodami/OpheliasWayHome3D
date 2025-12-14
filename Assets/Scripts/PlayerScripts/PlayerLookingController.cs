@@ -9,22 +9,22 @@ public class PlayerLookingController : MonoBehaviour
     private PlayerMovementController _playerMovementController;
     private float _xRotation;
     private bool _lock;
-    
+
     private void Start()
     {
-        _playerMovementController=GetComponent<PlayerMovementController>();
+        _playerMovementController = GetComponent<PlayerMovementController>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         if (PlayerPrefs.HasKey("MouseSensitivity"))
         {
-            sensitivity=PlayerPrefs.GetFloat("MouseSensitivity");    
+            sensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
         }
         else
         {
-            sensitivity=100;
+            sensitivity = 100;
         }
-        
-        
+
+
     }
 
     private void Update()
@@ -33,16 +33,16 @@ public class PlayerLookingController : MonoBehaviour
         {
             return;
         }
-        float inputX = Input.GetAxis("Mouse X")*Time.deltaTime*sensitivity;
-        float inputY = Input.GetAxis("Mouse Y")*Time.deltaTime*sensitivity;
-        
-        _xRotation-= inputY;
+        float inputX = Input.GetAxis("Mouse X") * Time.deltaTime * sensitivity;
+        float inputY = Input.GetAxis("Mouse Y") * Time.deltaTime * sensitivity;
+
+        _xRotation -= inputY;
         _xRotation = Mathf.Clamp(_xRotation, -75f, 75f);
         firstPersonCamController.transform.localRotation = Quaternion.Euler(_xRotation, _playerMovementController.transform.localEulerAngles.y, 0f);
-        
-        _playerMovementController.transform.Rotate(Vector3.up*inputX);
+
+        _playerMovementController.transform.Rotate(Vector3.up * inputX);
     }
-    
+
     public GameObject GetInSightGameObject(LayerMask mask)
     {
         Ray ray = new Ray(transform.position, Camera.main!.transform.forward);
@@ -67,20 +67,20 @@ public class PlayerLookingController : MonoBehaviour
         return null;
     }
 
-    
+
 
     public void DisableLooking()
     {
-        _lock=true;
+        _lock = true;
     }
 
     public void EnableLooking()
     {
-        _lock=false;
+        _lock = false;
     }
 
     public void ChangeSensitivity(float value)
     {
-        sensitivity=value;
+        sensitivity = value;
     }
 }
