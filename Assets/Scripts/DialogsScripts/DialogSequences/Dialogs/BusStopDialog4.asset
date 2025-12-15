@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isShowedOnce: 0
   dialogLines:
-  - text: press F to use
+  - text: '[mouse0] to use'

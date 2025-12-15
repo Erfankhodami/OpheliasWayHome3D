@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 49c902c34de735e42a8111403f60bcc1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.62
+      value: -8.17
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 49c902c34de735e42a8111403f60bcc1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2
+      value: -0.69
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 49c902c34de735e42a8111403f60bcc1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.309999
+      value: 35.33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 49c902c34de735e42a8111403f60bcc1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -92,7 +92,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 129308241227180417}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 96cc9aa085d3ab1499efa66e0def0cea, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
