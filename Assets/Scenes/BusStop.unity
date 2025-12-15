@@ -6899,6 +6899,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 4692496060512226972, guid: b4652986dbc2ff948b2ccd1ee07bee04, type: 3}
+      propertyPath: onPause.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2058399208}
+    - target: {fileID: 4692496060512226972, guid: b4652986dbc2ff948b2ccd1ee07bee04, type: 3}
+      propertyPath: onPause.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 7565303}
+    - target: {fileID: 4692496060512226972, guid: b4652986dbc2ff948b2ccd1ee07bee04, type: 3}
+      propertyPath: onContinue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2058399208}
+    - target: {fileID: 4692496060512226972, guid: b4652986dbc2ff948b2ccd1ee07bee04, type: 3}
+      propertyPath: onContinue.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 7565303}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18365,6 +18381,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MetalBox
       objectReference: {fileID: 0}
+    - target: {fileID: 6991302530107582429, guid: f30528c1c46b7cb4c9fde1caff76547b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25550,7 +25570,6 @@ MonoBehaviour:
   nightSkyBox: {fileID: 2100000, guid: db0786cc287e937498ccbdadfba8c5af, type: 2}
   fogDensity: 0.1
   gameObjectsToActivateAfterCutscene:
-  - {fileID: 7300229977973731508}
   - {fileID: 1201297761}
   - {fileID: 2013344775}
   - {fileID: 978237467}
@@ -32852,6 +32871,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8030349022240885699, guid: d3eaba5be8a8fe749a94a4f5e28d90de, type: 3}
   m_PrefabInstance: {fileID: 2054907351}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2058399208 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5004544358998564386, guid: 5cc43a9b47f169d4ab7fae9ae1a451ec, type: 3}
+  m_PrefabInstance: {fileID: 2379391482284050680}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2075974404
 PrefabInstance:
