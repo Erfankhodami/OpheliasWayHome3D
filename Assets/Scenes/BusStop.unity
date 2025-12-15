@@ -7934,6 +7934,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: a1800befd4df141418163ec3c5fae15a, type: 2}
+    - target: {fileID: -5754084199372789682, guid: 30b83f8e6dc95d946b56f999628a0e85, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -462981019419857548, guid: 30b83f8e6dc95d946b56f999628a0e85, type: 3}
     - target: {fileID: 919132149155446097, guid: 30b83f8e6dc95d946b56f999628a0e85, type: 3}
       propertyPath: m_Name
       value: Road
