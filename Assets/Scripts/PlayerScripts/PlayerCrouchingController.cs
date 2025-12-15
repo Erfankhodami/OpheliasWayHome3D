@@ -4,6 +4,7 @@ public class PlayerCrouchingController : MonoBehaviour
 {
     [SerializeField] private float crouchSize;
     [SerializeField] private float crouchSpeed = 5;
+    public KeyCode crouchKey = KeyCode.LeftControl;
     private PlayerMovementController _playerMovementController;
     private CapsuleCollider _playerCollider;
     private float _normalSize;
@@ -22,14 +23,14 @@ public class PlayerCrouchingController : MonoBehaviour
         {
             return;
         }
-        if (Input.GetKeyDown(KeyCode.LeftControl))
+        if (Input.GetKeyDown(crouchKey))
         {
             _playerCollider.height = crouchSize;
             _playerMovementController.moveSpeed = crouchSpeed;
             _playerMovementController.isCrouching = true;
         }
 
-        if (Input.GetKeyUp(KeyCode.LeftControl))
+        if (Input.GetKeyUp(crouchKey))
         {
             _playerCollider.height = _normalSize;
             _playerMovementController.moveSpeed = _playerMovementController.normalSpeed;
@@ -39,11 +40,11 @@ public class PlayerCrouchingController : MonoBehaviour
 
     public void DisableCrouching()
     {
-        _canCrouch=false;
+        _canCrouch = false;
     }
 
     public void EnableCrouching()
     {
-        _canCrouch=true;
+        _canCrouch = true;
     }
 }

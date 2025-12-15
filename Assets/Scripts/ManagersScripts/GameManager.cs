@@ -8,9 +8,11 @@ public class GameManager : MonoBehaviour
 {
     public UnityEvent onPause;
     public UnityEvent onContinue;
+
+    public KeyCode pauseMenuKeycode = KeyCode.Escape;
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(pauseMenuKeycode))
         {
             onPause.Invoke();
             PauseGame();

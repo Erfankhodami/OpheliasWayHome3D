@@ -1,35 +1,34 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting.InputSystem;
 using UnityEngine;
-using UnityEngine.Android;
-using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
 public class DialogDisplayController : MonoBehaviour
 {
     public bool isDialogDisplaying = false;
-    [SerializeField] private float typeSpeed=5;
-    private TextMeshProUGUI _dialogText;
+    [SerializeField] private float typeSpeed = 5;
+    public TextMeshProUGUI _dialogText;
+    public TextMeshProUGUI nextDialgueText;
     private DialogSequence _sequence;
     private int _dialogLineIndex = 0;
     private Coroutine _dialogLineCoroutine;
     private GameObject _dialogPanel;
     private GameObject _dialogGameObject;
     public event Action<DialogSequence> OnDialogEnd;
-    
+    public AudioSource uiAudioSource;
+    public AudioClip typeEffectAudioSource; // todo: complete logic of this
+
     private void Start()
     {
         _dialogPanel = transform.GetChild(0).gameObject;
         _dialogText = _dialogPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        nextDialgueText.text = string.Format("[{0}]", PlayerDialogController.Instance.nextDialogueKey.ToString());
         _dialogPanel.SetActive(false);
     }
 
-    public void StartNewDialog(DialogSequence sequence,GameObject dialogGameObject)
+    public void StartNewDialog(DialogSequence sequence, GameObject dialogGameObject)
     {
-        _dialogGameObject=dialogGameObject;
+        _dialogGameObject = dialogGameObject;
         isDialogDisplaying = true;
         _sequence = sequence;
         _dialogLineIndex = 0;
@@ -48,7 +47,7 @@ public class DialogDisplayController : MonoBehaviour
         {
             return;
         }
-        
+
         if (_dialogLineCoroutine is not null)
         {
             StopCoroutine(_dialogLineCoroutine);
@@ -73,8 +72,8 @@ public class DialogDisplayController : MonoBehaviour
         _sequence.isShowedOnce = true;
         _dialogGameObject.SetActive(false);
         DialogSequence temporarySequence = _sequence;
-        isDialogDisplaying=false;
-        _sequence=null;
+        isDialogDisplaying = false;
+        _sequence = null;
         _dialogLineIndex = 0;
         StopCoroutine(_dialogLineCoroutine);
         _dialogText.text = "";

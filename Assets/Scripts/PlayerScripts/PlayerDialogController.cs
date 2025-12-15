@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerDialogController : MonoBehaviour
+public class PlayerDialogController : Singleton<PlayerDialogController>
 {
     public List<CutsceneController> cutsceneControllers;
-    [SerializeField] private KeyCode dialogSkipKey = KeyCode.RightArrow;
+    
+    public KeyCode nextDialogueKey = KeyCode.Return;
     [SerializeField] private float overlapSphereRadius;
     private LayerMask _dialogLayerMask;
     private DialogDisplayController _dialogDisplayController;
@@ -60,7 +58,7 @@ public class PlayerDialogController : MonoBehaviour
 
         if (_dialogDisplayController.isDialogDisplaying)
         {
-            if (Input.GetKeyDown(KeyCode.Mouse1))
+            if (Input.GetKeyDown(nextDialogueKey))
             {
                 ShowNextLine();
             }
@@ -86,13 +84,13 @@ public class PlayerDialogController : MonoBehaviour
             if (variable.isPlaying)
             {
                 isCutscenePlaying = true;
-            }    
+            }
         }
 
         if (!isCutscenePlaying)
         {
             _controlsAbilityController.EnableControls();
         }
-        
+
     }
 }
