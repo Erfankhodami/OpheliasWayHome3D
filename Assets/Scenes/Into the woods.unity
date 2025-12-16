@@ -830,7 +830,7 @@ Terrain:
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 9185a234906b71848adb4bcdd9f5d6df, type: 2}
   m_TreeDistance: 5000
-  m_TreeBillboardDistance: 51
+  m_TreeBillboardDistance: 622
   m_TreeCrossFadeLength: 5
   m_TreeMaximumFullLODCount: 380
   m_DetailObjectDistance: 147
@@ -4976,8 +4976,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 496813701261285125, guid: 8ade3be574e1f504fbac3673329a09ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 408293496150075046}
   m_SourcePrefab: {fileID: 100100000, guid: 8ade3be574e1f504fbac3673329a09ac, type: 3}
+--- !u!1 &408293496150075045 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 496813701261285125, guid: 8ade3be574e1f504fbac3673329a09ac, type: 3}
+  m_PrefabInstance: {fileID: 408293496150075044}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &408293496150075046
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408293496150075045}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5219046, y: 0.2001982, z: 0.16403832}
+  m_Center: {x: -0.0151804285, y: 0.0067711454, z: 0.087982334}
 --- !u!1001 &3720124493993678724
 PrefabInstance:
   m_ObjectHideFlags: 0
