@@ -21,13 +21,13 @@ public class KeyController : ItemBehaviour
     {
         print("interact");
         GameObject inSightGameObject = _playerLookingController.GetInSightGameObject();
-        if (inSightGameObject is null)
+        if (!inSightGameObject)
         {
             return;
         }
 
         LockerController lockerController = inSightGameObject.GetComponent<LockerController>();
-        if (lockerController is null)
+        if (!lockerController)
         {
             return;
         }
@@ -36,7 +36,7 @@ public class KeyController : ItemBehaviour
         {
             lockerController.OpenLocker();
             IntractableObjectController intractableObjectController = lockerController.GetComponent<IntractableObjectController>();
-            if (intractableObjectController is not null)
+            if (!intractableObjectController)
             {
                 intractableObjectController.Interact();
             }

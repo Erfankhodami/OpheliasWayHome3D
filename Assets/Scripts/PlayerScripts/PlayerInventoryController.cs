@@ -38,7 +38,7 @@ public class PlayerInventoryController : MonoBehaviour
     {
         _inventoryUIController.DisableDialog();
         _inSightGameObject = _playerPlayerLookingController.GetInSightGameObject();
-        if (_inSightGameObject is not null)
+        if (!_inSightGameObject)
         {
             if (_inSightGameObject.CompareTag("Item"))
             {
@@ -49,21 +49,15 @@ public class PlayerInventoryController : MonoBehaviour
                 }
             }
 
-            if (_inHandItemGameObject is not null)
+            if (!_inHandItemGameObject && !_inHandItemBehaviour && _inSightGameObject.CompareTag("Locker"))
             {
-                if (_inHandItemBehaviour is not null)
-                {
-                    if (_inSightGameObject.CompareTag("Locker"))
-                    {
-                            _inHandItemBehaviour.ShowGuide(_inSightGameObject);
-                    }
-                }
+                _inHandItemBehaviour.ShowGuide(_inSightGameObject);
             }
         }
 
-        if (_inSightGameObject is null || !_inSightGameObject.CompareTag("Locker"))
+        if (_inSightGameObject || !_inSightGameObject.CompareTag("Locker"))
         {
-            if (_inHandItemBehaviour is not null)
+            if (!_inHandItemBehaviour)
             {
                 _inHandItemBehaviour.isGuideShowedOnce = false;
             }
@@ -72,7 +66,7 @@ public class PlayerInventoryController : MonoBehaviour
 
         if (Input.GetKeyDown(dropKey))
         {
-            if (_inHandItemGameObject is not null)
+            if (!_inHandItemGameObject)
             {
                 InventoryItem item = _inHandItemGameObject.GetComponent<ItemHolder>().item;
                 DropItem(item);
@@ -90,7 +84,7 @@ public class PlayerInventoryController : MonoBehaviour
             {
                 if (i == _selectedItemIndex)
                 {
-                    if (_inHandItemGameObject is not null)
+                    if (!_inHandItemGameObject)
                     {
                         return;
                     }
@@ -129,7 +123,7 @@ public class PlayerInventoryController : MonoBehaviour
     {
         _inventoryUIController.MoveSelectionIndicator(num);
         Destroy(_inHandItemGameObject);
-        if (inventoryItems[num] is null)
+        if (!inventoryItems[num])
         {
             return;
         }
@@ -147,7 +141,7 @@ public class PlayerInventoryController : MonoBehaviour
         int index = FindInventoryItemInList(item, inventoryItems);
         inventoryItems[index] = null;
         _inventoryUIController.RemoveItem(item);
-        InventoryManager.instance.RemoveItemFromInventory(item);
+        InventoryManager.Instance.RemoveItemFromInventory(item);
     }
 
     private int AddItemToInventory(GameObject gameObject)
@@ -156,7 +150,7 @@ public class PlayerInventoryController : MonoBehaviour
         int index = FindFirstEmptyCellIndex(inventoryItems);
         inventoryItems[index] = item;
         _inventoryUIController.AddItem(item, index);
-        InventoryManager.instance.AddItemToInventory(item);
+        InventoryManager.Instance.AddItemToInventory(item);
         return index;
     }
 
@@ -191,7 +185,7 @@ public class PlayerInventoryController : MonoBehaviour
     {
         for (int i = 0; i < items.Count; i++)
         {
-            if (items[i] is null)
+            if (items[i] == null)
             {
                 return i;
             }

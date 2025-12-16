@@ -18,7 +18,7 @@ public class IntractableObjectController : MonoBehaviour
     private void Update()
     {
         GameObject result = _playerLookingController.GetInSightGameObject(_intractableObjectLayerMask);
-        if (result is null)
+        if (!result)
         {
             if (_intractableObjectUIController.isEnable)
             {
