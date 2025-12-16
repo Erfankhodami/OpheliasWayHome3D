@@ -10,55 +10,55 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 30.000002
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 30.000002
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 30.000002
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.4256873
+      value: -0.46954164
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.005777741
+      value: 0.58065593
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.256692
+      value: 0.32253858
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7004471
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.05701222
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7072302
+      value: 0.70809376
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7069834
+      value: -0.068750896
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -89.98
+      value: -180.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 139.808
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 170.09799
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -70,7 +70,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9dc3ba88fb25b97468b7b2196a058c33, type: 2}
     - target: {fileID: 919132149155446097, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_Name
-      value: Andgry dad page
+      value: Page4
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_TagString
@@ -114,8 +118,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.014963069, y: 0.019999996, z: 0.01}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.014963069, y: 0.019999996, z: 0.0053408677}
+  m_Center: {x: -0.000000002224601, y: -3.5527943e-12, z: 0.0023295626}
 --- !u!114 &2874750140192839587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,8 +134,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onCollect:
     m_PersistentCalls:
-      m_Calls: []
-  page: {fileID: 11400000, guid: 77e0efb5b97d55d4fa542fa479ee7030, type: 2}
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: EnemySpawnManager, Assembly-CSharp
+        m_MethodName: SpawnEnemy
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  page: {fileID: 11400000, guid: 5e2eaf06117fd0f47b3b15c544db2d68, type: 2}
 --- !u!95 &2222877431672750416
 Animator:
   serializedVersion: 7

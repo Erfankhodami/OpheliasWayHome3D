@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: 6737356468366719046}
   - component: {fileID: 3850958800784618235}
   - component: {fileID: 7229167645602424456}
+  - component: {fileID: 8549341557525662060}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -145,7 +146,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   firstPersonCamController: {fileID: 0}
   sensitivity: 70
-  rayDistance: 2
+  rayDistance: 3
 --- !u!114 &6898426463999421931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   crouchSize: 1
   crouchSpeed: 5
+  crouchKey: 306
 --- !u!114 &2904171221002499467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,6 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemInHand: {fileID: 0}
+  interactKey: 323
 --- !u!114 &2245757843020553951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -257,7 +260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cutsceneControllers: []
-  dialogSkipKey: 13
+  nextDialogueKey: 13
   overlapSphereRadius: 0
 --- !u!114 &9026814132998696248
 MonoBehaviour:
@@ -358,6 +361,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8549341557525662060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2424177159785151111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9173f42f71b9c3246b7ebe272a471760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3831681994753429906
 GameObject:
   m_ObjectHideFlags: 0
