@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 1b446637819974b49915c505f0cb8c51, type: 2}
     - target: {fileID: 919132149155446097, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_Name
-      value: Dad! page
+      value: Page3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fde1b08a2e80ba84f974d318889053c8, type: 3}
       propertyPath: m_TagString
@@ -131,7 +131,7 @@ MonoBehaviour:
   onCollect:
     m_PersistentCalls:
       m_Calls: []
-  page: {fileID: 11400000, guid: 77e0efb5b97d55d4fa542fa479ee7030, type: 2}
+  page: {fileID: 11400000, guid: 25e162b63304efa4db4495b2dcfce912, type: 2}
 --- !u!95 &2222877431672750416
 Animator:
   serializedVersion: 7
