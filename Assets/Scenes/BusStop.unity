@@ -18405,6 +18405,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MetalBox
       objectReference: {fileID: 0}
+    - target: {fileID: 6618354579250011048, guid: f30528c1c46b7cb4c9fde1caff76547b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6991302530107582429, guid: f30528c1c46b7cb4c9fde1caff76547b, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -34674,6 +34678,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SettingsMenuUI
       objectReference: {fileID: 0}
+    - target: {fileID: 2754380659732736683, guid: a06d765a7aa5af1468a33d3c72fb4092, type: 3}
+      propertyPath: m_MinValue
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 6795310614516376160, guid: a06d765a7aa5af1468a33d3c72fb4092, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -34842,7 +34850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 485915637854740778, guid: b160fe15333d1b04e8e65cd25a9feb0e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1240748718664665544, guid: b160fe15333d1b04e8e65cd25a9feb0e, type: 3}
       propertyPath: m_Layer

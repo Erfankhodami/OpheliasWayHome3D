@@ -14,8 +14,22 @@ public class SetTerrainObstacles : MonoBehaviour
     bool isError;
     void Start()
     {
+        
         terrain = Terrain.activeTerrain;
         if (terrain == null) return;
+        
+        //this part fixes the scaling of the trees
+        var data = terrain.terrainData;
+        var trees = data.treeInstances;
+
+        for (int i1 = 0; i1 < trees.Length; i1++)
+        {
+            trees[i1].heightScale = Random.Range(0.8f, 1.2f);
+            trees[i1].widthScale  = Random.Range(0.8f, 1.2f);
+        }
+
+        
+        data.treeInstances = trees;
         Obstacle = terrain.terrainData.treeInstances;
 
         lenght = terrain.terrainData.size.z;
