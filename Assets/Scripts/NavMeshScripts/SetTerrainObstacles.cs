@@ -24,8 +24,8 @@ public class SetTerrainObstacles : MonoBehaviour
 
         for (int i1 = 0; i1 < trees.Length; i1++)
         {
-            trees[i1].heightScale = Random.Range(0.8f, 1.2f);
-            trees[i1].widthScale  = Random.Range(0.8f, 1.2f);
+            trees[i1].heightScale = 1.2f;
+            trees[i1].widthScale = 1.2f;
         }
 
         
