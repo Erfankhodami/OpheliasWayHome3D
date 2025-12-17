@@ -3,14 +3,22 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class InventoryManager : Singleton<InventoryManager>
+public class InventoryManager : MonoBehaviour
 {
-
+    public static InventoryManager instance;
     public List<InventoryItem> inventoryItems = new List<InventoryItem>();
     private PlayerInventoryController _playerInventoryController;
-    protected override void Awake()
+    private void Awake()
     {
-        DontDestroyOnLoad(gameObject);
+        if (instance is null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void Start()
@@ -27,7 +35,7 @@ public class InventoryManager : Singleton<InventoryManager>
             _playerInventoryController.AddItemToInventory(item);
         }
     }
-
+    
     public void AddItemToInventory(InventoryItem item)
     {
         inventoryItems.Add(item);
@@ -38,5 +46,5 @@ public class InventoryManager : Singleton<InventoryManager>
         inventoryItems.Remove(item);
     }
 
-
+    
 }
