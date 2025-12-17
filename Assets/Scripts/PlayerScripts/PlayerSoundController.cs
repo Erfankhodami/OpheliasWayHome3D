@@ -36,7 +36,7 @@ public class PlayerSoundController : MonoBehaviour
             _currentState=PlayerState.Idle;
         }
         _noiseMeter = (float)_currentState;
-        //print(_noiseMeter);
+        print(_noiseMeter);
     }
 
     public float GetSoundMultiplier()
