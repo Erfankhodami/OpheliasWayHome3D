@@ -48,7 +48,7 @@ public class DialogDisplayController : MonoBehaviour
             return;
         }
 
-        if (_dialogLineCoroutine is not null)
+        if (_dialogLineCoroutine != null)
         {
             StopCoroutine(_dialogLineCoroutine);
         }
