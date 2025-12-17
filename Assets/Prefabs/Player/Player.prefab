@@ -246,7 +246,7 @@ MonoBehaviour:
   collectPageKey: 101
   openAndCloseBookKey: 113
   nextPageKey: 280
-  previousPageKey: 281
+  previousPageKey: 274
 --- !u!114 &7474391194569915099
 MonoBehaviour:
   m_ObjectHideFlags: 0
