@@ -60,6 +60,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   headRadius: 0.2
+  glassMask:
+    serializedVersion: 2
+    m_Bits: 513
 --- !u!1 &7113976978951437598
 GameObject:
   m_ObjectHideFlags: 0
