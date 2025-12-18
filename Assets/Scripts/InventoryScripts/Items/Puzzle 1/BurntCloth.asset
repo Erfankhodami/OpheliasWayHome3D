@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a066604a87151d44b392734cb02cece, type: 3}
+  m_Name: BurntCloth
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
+  name: Burnt Cloth
+  iconPrefab: {fileID: 8663994064567043214, guid: b52ddf906e6264c4585da063fc341427, type: 3}
+  modelPrefab: {fileID: 4779044129830277009, guid: 36f909d79a3db6449b8f553ce55b6c50, type: 3}
+  inHandPrefab: {fileID: 4779044129830277009, guid: a2773e51c54c8c24e83fc866cbd10ab8, type: 3}
+  consumable: 1

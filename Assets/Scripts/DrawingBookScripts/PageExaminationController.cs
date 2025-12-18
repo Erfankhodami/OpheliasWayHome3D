@@ -11,7 +11,7 @@ public class PageExaminationController : MonoBehaviour
 
     public void ShowBook(List<Page> pages, GameObject table)
     {
-        Transform pageTransform = table.transform.GetComponentInChildren<BookPlaceHolder>().transform;
+        Transform pageTransform = table.transform.GetComponentInChildren<TableItemPlaceHolder>().transform;
 
         foreach (var page in pages)
         {

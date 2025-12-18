@@ -67,12 +67,8 @@ public class PlayerInventoryController : MonoBehaviour
 
         if (Input.GetKeyDown(dropKey) && _inHandItemGameObject)
         {
-            var holder = _inHandItemGameObject.GetComponent<ItemHolder>();
-            if (holder != null)
-            {
-                InventoryItem item = holder.item;
-                if (item != null) DropItem(item);
-            }
+            DropItem(selectedItem);
+
         }
 
         CheckForItemSelection();
@@ -106,7 +102,13 @@ public class PlayerInventoryController : MonoBehaviour
         if (item == null) return;
         ConsumeItem(item);
         if (item.modelPrefab != null)
-            Instantiate(item.modelPrefab, transform.position, Quaternion.identity);
+        {
+            var dropedItem = Instantiate(item.modelPrefab, transform.position + transform.forward, Quaternion.identity);
+            if (dropedItem.TryGetComponent<Rigidbody>(out var rigidbody))
+            {
+                rigidbody.isKinematic = false;
+            }
+        }
     }
 
     public void ConsumeItem(InventoryItem item)

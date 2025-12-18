@@ -5,9 +5,13 @@ using System.Collections.Generic;
 
 public class InventoryManager : Singleton<InventoryManager>
 {
-    public static InventoryManager instance;
+
     public List<InventoryItem> inventoryItems = new();
     private PlayerInventoryController _playerInventoryController;
+
+    public Action<InventoryItem> OnItemAdded;
+    public Action<InventoryItem> OnItemRemoved;
+
     protected override void Awake()
     {
         base.Awake();
@@ -26,18 +30,19 @@ public class InventoryManager : Singleton<InventoryManager>
         foreach (var item in inventoryItems)
         {
             _playerInventoryController.AddItemToInventory(item);
+            OnItemAdded?.Invoke(item);
         }
     }
 
     public void AddItemToInventory(InventoryItem item)
     {
         inventoryItems.Add(item);
+        OnItemAdded?.Invoke(item);
     }
 
     public void RemoveItemFromInventory(InventoryItem item)
     {
         inventoryItems.Remove(item);
+        OnItemRemoved?.Invoke(item);
     }
-
-
 }

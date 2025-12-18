@@ -4,27 +4,37 @@ using UnityEngine.Serialization;
 
 public class HammerHeadController : MonoBehaviour
 {
-    [SerializeField] private float headRadius=.2f;
+    [SerializeField] private float headRadius = .2f;
+    public LayerMask glassMask;
+
     private Transform _head;
-    private LayerMask _glassMask;
     private Animator _animator;
     private void Start()
     {
         _animator = transform.GetComponentInChildren<Animator>();
         _head = FindFirstObjectByType<HammerHeadLocator>().transform;
-        _glassMask=LayerMask.GetMask("Glass");
     }
 
     private void Update()
     {
         if (!CheckForIgnoringCollision())
         {
-            return;   
+            return;
         }
-        Collider[] hits=Physics.OverlapSphere(_head.position, headRadius, _glassMask);
+        Collider[] hits = Physics.OverlapSphere(_head.position, headRadius, glassMask);
         if (hits.Length > 0)
         {
-            hits[0].gameObject.GetComponentInParent<DefaultGlassLocator>().Break();
+            var glassLocator = hits[0].gameObject.GetComponentInParent<DefaultGlassLocator>();
+            if (glassLocator)
+            {
+                glassLocator.Break();
+                return;
+            }
+            var damagedCrowbar = hits[0].gameObject.GetComponentInParent<DamagedCrowbar>();
+            if (damagedCrowbar)
+            {
+                damagedCrowbar.Repair();
+            }
         }
     }
 
@@ -33,7 +43,7 @@ public class HammerHeadController : MonoBehaviour
         AnimatorStateInfo stateInfo = _animator.GetCurrentAnimatorStateInfo(0);
         if (stateInfo.IsName("Hit"))
         {
-            return true;   
+            return true;
         }
         return false;
     }
