@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2651543487026227872}
-  - component: {fileID: 1489611435208581942}
-  - component: {fileID: 403122489978925117}
-  - component: {fileID: 2719692641866195870}
   - component: {fileID: 2026429902910464804}
+  - component: {fileID: 8683331890383599278}
+  - component: {fileID: 426481144177127340}
+  - component: {fileID: 8672118485497719356}
   m_Layer: 11
   m_Name: Fuel
   m_TagString: Item
@@ -30,20 +30,25 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.18066496, y: 0, z: 0, w: 0.9835447}
   m_LocalPosition: {x: 0, y: 0.03, z: -1.308}
-  m_LocalScale: {x: 0.48, y: 1.04, z: 0.48}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -20.817, y: 0, z: 0}
---- !u!33 &1489611435208581942
-MeshFilter:
+--- !u!114 &2026429902910464804
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4779044129830277009}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &403122489978925117
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edbb5a2d1cd7d154386c59870c5b0de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemHolder
+  item: {fileID: 11400000, guid: 0874b35d5bcd6a14f86d28e865f76552, type: 2}
+--- !u!23 &8683331890383599278
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -68,7 +73,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 276ed5338075b6648844020c0b166dfe, type: 2}
+  - {fileID: -6478536213147159724, guid: 2f6a8203523054e409a04adb14d72cbe, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -92,8 +97,16 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &2719692641866195870
-CapsuleCollider:
+--- !u!33 &426481144177127340
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4779044129830277009}
+  m_Mesh: {fileID: 5514206467825403805, guid: 2f6a8203523054e409a04adb14d72cbe, type: 3}
+--- !u!65 &8672118485497719356
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -110,21 +123,6 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2026429902910464804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4779044129830277009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edbb5a2d1cd7d154386c59870c5b0de0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemHolder
-  item: {fileID: 11400000, guid: 0874b35d5bcd6a14f86d28e865f76552, type: 2}
+  serializedVersion: 3
+  m_Size: {x: 1.5678346, y: 2.060514, z: 0.72}
+  m_Center: {x: -0.030955702, y: -0.0022189617, z: -0.010000005}

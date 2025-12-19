@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1922407891792596430}
   - component: {fileID: 6497011026877310390}
-  - component: {fileID: 4535795591337034182}
   m_Layer: 0
   m_Name: InHandHammer
   m_TagString: Untagged
@@ -47,22 +46,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isGuideShowedOnce: 0
---- !u!114 &4535795591337034182
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1007735673068376252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d6763d1326e7c4e975373d262c47d0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  headRadius: 0.2
-  glassMask:
+  animator: {fileID: 7458097059278380271}
+  hitLayerMask:
     serializedVersion: 2
-    m_Bits: 513
+    m_Bits: 2560
+  headTransform: {fileID: 6197895530608773670}
+  hitDistance: 2
 --- !u!1 &7113976978951437598
 GameObject:
   m_ObjectHideFlags: 0
@@ -72,7 +61,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6197895530608773670}
-  - component: {fileID: 2856579048758547393}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -88,25 +76,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7113976978951437598}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.00381, y: -0.00328, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5809731499635065146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2856579048758547393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7113976978951437598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63327100a41a47a99fd89355abbf9bba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &5522708817530660107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205,6 +181,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de8af7218373c644f948414241df4c4d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7458097059278380271}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: de8af7218373c644f948414241df4c4d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6131769364674415671}
   m_SourcePrefab: {fileID: 100100000, guid: de8af7218373c644f948414241df4c4d, type: 3}
 --- !u!1 &4640382968426666074 stripped
 GameObject:
@@ -233,6 +212,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6131769364674415671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4640382968426666074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f0771ef97d835c498077fe13c7033ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HammerEventBridge
+  hammerController: {fileID: 6497011026877310390}
 --- !u!4 &5417305978303955680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de8af7218373c644f948414241df4c4d, type: 3}
