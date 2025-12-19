@@ -1,15 +1,24 @@
 using UnityEngine;
 
-public class DryWood : IntractableObjectController
+[RequireComponent(typeof(Animator))]
+public class DryWood : MonoBehaviour
 {
-    public IndleTheFirePuzzle indleTheFirePuzzle;
-    public ParticleSystem fire;
-    public override void Interact()
+    [SerializeField] ParticleSystem fireEffect;
+
+    Animator animator;
+    public bool IsFuelEffected { get; set; }
+
+    private void Awake()
     {
-        if (indleTheFirePuzzle.IsReadyToFireDryWood())
+        animator = GetComponent<Animator>();
+    }
+    public void Interact()
+    {
+        if (IsFuelEffected)
         {
-            Debug.Log("The wood is dry and ready to be used for a fire.");
-            fire.Play();
+            Debug.Log("fire.");
+            gameObject.layer = LayerMask.NameToLayer("Defualt");
+            if (fireEffect) fireEffect.Play();
         }
         else
         {
