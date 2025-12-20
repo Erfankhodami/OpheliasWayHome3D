@@ -10,4 +10,9 @@ public class InventoryItem : ScriptableObject
     public GameObject modelPrefab;
     public GameObject inHandPrefab;
     public bool consumable;
+
+    public bool Equals(InventoryItem other)
+    {
+        return other != null && name == other.name;
+    }
 }
