@@ -4,8 +4,8 @@ public class PlayerJumpController : MonoBehaviour
 {
     [SerializeField] private float jumpForce;
     [SerializeField] private float gravityModifierScale=1;
+    [SerializeField] private bool _canJump=true;
     private bool _isOnGround=false;
-    private bool _canJump=true;
     private Rigidbody _playerRigidbody;
     private CapsuleCollider _capsuleCollider;
     private LayerMask _floorMask;
