@@ -171,10 +171,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerFollowCam
       objectReference: {fileID: 0}
-    - target: {fileID: 8724711810920762422, guid: 26d87e8a91982a141a21116e6e4d7f4e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -3,11 +3,23 @@ using UnityEngine;
 
 public class JumpScareController : MonoBehaviour
 {
+    public bool shouldPlay=true;
+    
+    
     private void OnTriggerEnter(Collider other)
     {
+        if (!shouldPlay)
+        {
+            return;
+        }
         if (other.CompareTag("Player"))
         {
-            Debug.LogError("the jumpscare hasnt implemented!");
+            PlayJumpScare();    
         }
+    }
+
+    private void PlayJumpScare()
+    {
+        FindFirstObjectByType<JumpscareCameraShake>().TriggerJumpscareShake();
     }
 }
