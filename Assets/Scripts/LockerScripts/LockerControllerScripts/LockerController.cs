@@ -1,13 +1,14 @@
-using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
 public class LockerController : MonoBehaviour
 {
     public string lockName;
+    [field: SerializeField] public bool IsBreakable { get; private set; }
+
     private Animator _animator;
     private Collider _collider;
-    private BoxCollider _boxCollider;
+
 
     private void Start()
     {

@@ -40,8 +40,13 @@ public class HammerController : ItemBehaviour
             }
 
             var envInteratable = col.GetComponentInParent<IEnvInteractable>();
-            if (envInteratable != null)
+            if (envInteratable != null && envInteratable is DamagedCrowbar || envInteratable is DefaultGlassLocator || envInteratable is LockerController)
             {
+                var lockerController = envInteratable as LockerController;
+                if (lockerController && !lockerController.IsBreakable)
+                {
+                    return;
+                }
                 envInteratable.Interact();
                 return;
             }

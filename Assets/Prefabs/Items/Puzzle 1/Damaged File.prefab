@@ -93,6 +93,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lockName: 
+  <IsBreakable>k__BackingField: 1
 --- !u!65 &8633742118809123154
 BoxCollider:
   m_ObjectHideFlags: 0

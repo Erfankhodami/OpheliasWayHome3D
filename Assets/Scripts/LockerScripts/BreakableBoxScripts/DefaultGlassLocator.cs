@@ -4,8 +4,9 @@ using UnityEngine;
 public class DefaultGlassLocator : MonoBehaviour, IEnvInteractable
 {
     public BreakableBoxController breakableBoxController;
-    
-    public void Interact(){
+
+    public void Interact()
+    {
         breakableBoxController.Break();
     }
 }
