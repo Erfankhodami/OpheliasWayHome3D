@@ -47,9 +47,11 @@ public class HammerController : ItemBehaviour
                 return;
             }
 
+           
             var damagedCrowbar = col.GetComponentInParent<DamagedCrowbar>();
             if (damagedCrowbar != null)
             {
+                
                 damagedCrowbar.TryRepair();
                 return;
             }

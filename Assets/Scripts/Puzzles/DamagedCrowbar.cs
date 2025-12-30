@@ -23,6 +23,7 @@ public class DamagedCrowbar : MonoBehaviour
 
     public void TryRepair()
     {
+        if (!transform.parent.TryGetComponent<UpgradeTable>(out var _)) return;
         if (currentHitCount >= hitCountToRepair)
             return;
 

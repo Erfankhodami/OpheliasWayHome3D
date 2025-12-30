@@ -10,7 +10,9 @@ public class UpgradeTable : MonoBehaviour
             if (other.TryGetComponent<DamagedCrowbar>(out var _) && !other.attachedRigidbody.isKinematic)
             {
                 other.attachedRigidbody.isKinematic = true;
+                other.transform.SetParent(transform);
                 other.transform.SetPositionAndRotation(itemPlaceHolder.position, itemPlaceHolder.rotation);
+                
             }
         }
     }
