@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class HammerController : ItemBehaviour
@@ -40,19 +39,15 @@ public class HammerController : ItemBehaviour
                 continue;
             }
 
-            var glassLocator = col.GetComponentInParent<DefaultGlassLocator>();
-            if (glassLocator != null)
+            var envInteratable = col.GetComponentInParent<IEnvInteractable>();
+            if (envInteratable != null && envInteratable is DamagedCrowbar || envInteratable is DefaultGlassLocator || envInteratable is LockerController)
             {
-                glassLocator.Break();
-                return;
-            }
-
-           
-            var damagedCrowbar = col.GetComponentInParent<DamagedCrowbar>();
-            if (damagedCrowbar != null)
-            {
-                
-                damagedCrowbar.TryRepair();
+                var lockerController = envInteratable as LockerController;
+                if (lockerController && !lockerController.IsBreakable)
+                {
+                    return;
+                }
+                envInteratable.Interact();
                 return;
             }
         }

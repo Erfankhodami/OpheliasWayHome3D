@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-public class BreakableBoxController : MonoBehaviour
+public class BreakableBoxController : MonoBehaviour, IBreakable
 {
     private GameObject _defaultGlass;
     private GameObject _shatteredGlass;

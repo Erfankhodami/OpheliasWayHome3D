@@ -1,17 +1,11 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Animator))]
 public class DryWood : MonoBehaviour
 {
     [SerializeField] ParticleSystem fireEffect;
 
-    Animator animator;
     public bool IsFuelEffected { get; set; }
 
-    private void Awake()
-    {
-        animator = GetComponent<Animator>();
-    }
     public void Interact()
     {
         if (IsFuelEffected)

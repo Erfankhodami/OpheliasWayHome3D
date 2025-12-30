@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DamagedCrowbar : MonoBehaviour
+public class DamagedCrowbar : MonoBehaviour, IEnvInteractable
 {
     public int hitCountToRepair = 5;
 
@@ -21,7 +21,7 @@ public class DamagedCrowbar : MonoBehaviour
         indleTheFirePuzzle = FindFirstObjectByType<IndleTheFirePuzzle>();
     }
 
-    public void TryRepair()
+    public void Interact()
     {
         if (!transform.parent.TryGetComponent<UpgradeTable>(out var _)) return;
         if (currentHitCount >= hitCountToRepair)

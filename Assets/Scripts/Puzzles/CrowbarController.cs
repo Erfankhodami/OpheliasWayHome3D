@@ -14,8 +14,8 @@ public class CrowbarController : ItemBehaviour
             Debug.Log(hitInfo.collider.name);
             if (hitInfo.collider != null && hitInfo.collider.TryGetComponent<LockerController>(out var locker))
             {
-                locker.OpenLocker();
-
+                if (locker && locker.IsBreakable)
+                    locker.OpenLocker();
             }
         }
     }
