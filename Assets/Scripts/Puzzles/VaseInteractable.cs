@@ -2,16 +2,19 @@ using UnityEngine;
 
 public class VaseInteractable : MonoBehaviour, IEnvInteractable
 {
-    public GameObject flowerPrefab;
+    public GameObject seedPrefab;
+    public Transform seedTransform;
+
     private bool isSeedPlaced = false;
-    private Transform flowerTransform;
+    
     public void Interact()
     {
         if (isSeedPlaced)
         {
             return;
         }
-        Instantiate(flowerPrefab, flowerTransform);
+        var seed = Instantiate(seedPrefab, seedTransform);
+
         isSeedPlaced = true;
 
     }
