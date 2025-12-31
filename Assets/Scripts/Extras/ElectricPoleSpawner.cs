@@ -3,6 +3,7 @@ using UnityEditor; // Required for handling undos and editor logic
 
 public class PoleGeneratorEditor : MonoBehaviour
 {
+    
     public GameObject polePrefab;
     public int numberOfPoles = 10;
 
