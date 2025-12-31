@@ -1255,6 +1255,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6bcc4a745114a41ad3ab23fe78ce33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  treePrefab: {fileID: 0}
+  treeCount: 100
+  areaSize: 100
+  terrain: {fileID: 0}
 --- !u!4 &1344442105
 Transform:
   m_ObjectHideFlags: 0

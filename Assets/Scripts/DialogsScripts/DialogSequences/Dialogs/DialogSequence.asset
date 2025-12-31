@@ -10,9 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d596124226b433491fd91ec184189f1, type: 3}
-  m_Name: DialogSequence1
-  m_EditorClassIdentifier: 
-  isShowedOnce: 1
-  dialogLines:
-  - text: 'hi i am a new player '
-  - text: here is my teratory
+  m_Name: DialogSequence
+  m_EditorClassIdentifier: Assembly-CSharp::DialogSequence
+  isShowedOnce: 0
+  dialogLines: []
