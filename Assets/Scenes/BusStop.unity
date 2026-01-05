@@ -2410,6 +2410,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: bed2f50c83ced4041900bad1f72888d0, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &137029898
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13388,7 +13391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPlaying: 0
-  dialogBox1: {fileID: 1608899477}
+  dialogBox1: {fileID: 0}
 --- !u!114 &796805130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13527,6 +13530,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: 4712bbdf0bbf5cf429b73fdf4db0cd38, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &801535856
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22388,6 +22394,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: 50d1b22af5d08a3478aaf890487bbdef, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1366115291
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24320,6 +24329,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: c71a44cbbf36fe8449dcfcef964b3439, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1464341193
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26453,6 +26465,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: 72a3cd657770c7044b1a719d0fc1364c, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1608899479
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28313,6 +28328,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8030349022240885699, guid: d3eaba5be8a8fe749a94a4f5e28d90de, type: 3}
   m_PrefabInstance: {fileID: 1712856405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1714543189
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6198248535729787231, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_Name
+      value: Bus
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.1646248
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.25447875
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 26.063755
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320898301810228026, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+--- !u!95 &1714543190 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4903614609978816152, guid: f7c5060eba9fa934faf76ac12122edf9, type: 3}
+  m_PrefabInstance: {fileID: 1714543189}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1715925994
 PrefabInstance:
@@ -30929,6 +31006,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: b9386b92010e93041a99c0ca9a4d5b72, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1888612140
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31206,6 +31286,14 @@ PrefabInstance:
     - target: {fileID: 4403548839275498417, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5590313511492813815, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+      propertyPath: m_Height
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5590313511492813815, guid: 08258b5dd4566e0499727c8b7ce2b804, type: 3}
+      propertyPath: m_Radius
+      value: 0.22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32971,6 +33059,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogSequence: {fileID: 11400000, guid: 4075e654deede314db1728769e476e8a, type: 2}
+  onDialogEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &1986816171
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -34420,6 +34511,8 @@ PlayableDirector:
     value: {fileID: 342640073}
   - key: {fileID: 2778583661170559971, guid: afb925880b5ebb64287d888010cac723, type: 2}
     value: {fileID: 1858214557}
+  - key: {fileID: 8759600816343034502, guid: afb925880b5ebb64287d888010cac723, type: 2}
+    value: {fileID: 1714543190}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &2104289867
@@ -35830,9 +35923,69 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1131498656}
     m_Modifications:
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 6839094015339628318}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetBlendShapeKeyWeight
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: TelephoneInteractionController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_FloatArgument
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onInteract.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3308258169430845073, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
       propertyPath: m_Name
       value: TelephoneBooth
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6839094015339628318}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetBlendShapeKeyWeight
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TelephoneInteractionController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569084669419531272, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: onDialogEnd.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7131046409566563063, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35874,6 +36027,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8951162785158458540, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35884,6 +36041,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7131046409566563063, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
   m_PrefabInstance: {fileID: 6839094015339628315}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6839094015339628318 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1832622361011738944, guid: 93064c56bd8f1534d8bfc30011c25d79, type: 3}
+  m_PrefabInstance: {fileID: 6839094015339628315}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cb37512d500c584b84d8f64314e6f20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TelephoneInteractionController
 --- !u!1001 &6849133218671575339
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36078,3 +36246,4 @@ SceneRoots:
   - {fileID: 1217091249586425902}
   - {fileID: 615605020}
   - {fileID: 477755048}
+  - {fileID: 1714543189}

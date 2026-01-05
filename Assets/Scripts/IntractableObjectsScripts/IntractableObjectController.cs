@@ -8,6 +8,7 @@ public class IntractableObjectController : MonoBehaviour
     private PlayerLookingController _playerLookingController;
     private LayerMask _intractableObjectLayerMask;
     private IntractableObjectUIController _intractableObjectUIController;
+
     protected virtual void Start()
     {
         _intractableObjectUIController = FindFirstObjectByType<IntractableObjectUIController>();

@@ -70,6 +70,10 @@ public class DialogDisplayController : MonoBehaviour
     private void EndDialog()
     {
         _sequence.isShowedOnce = true;
+        if (_dialogGameObject.TryGetComponent<DialogHolder>(out var dialogHolder))
+        {
+            dialogHolder.onDialogEnd?.Invoke();
+        }
         _dialogGameObject.SetActive(false);
         DialogSequence temporarySequence = _sequence;
         isDialogDisplaying = false;
