@@ -5,24 +5,24 @@ using UnityEngine;
 public class PageExaminationController : MonoBehaviour
 {
     [SerializeField] private int animationFramesCount = 30;
-    private List<GameObject> _instantiatedPages = new List<GameObject>();
-    private static int _selectedPageIndex = 0;
+    private List<GameObject> _instantiatedPages=new List<GameObject>();
+    private static int _selectedPageIndex=0;
     private bool _isAnimationPlaying;
-
-    public void ShowBook(List<Page> pages, GameObject table)
+    
+    public void ShowBook(List<Page> pages,GameObject table)
     {
-        Transform pageTransform = table.transform.GetComponentInChildren<TableItemPlaceHolder>().transform;
-
+        Transform pageTransform = table.transform.GetComponentInChildren<BookPlaceHolder>().transform;
+        
         foreach (var page in pages)
         {
-            if (page)
+            if (page is not null)
             {
-                GameObject instantiatedPage = Instantiate(page.pagePrefab, pageTransform.position, pageTransform.rotation, pageTransform);
+                GameObject instantiatedPage = Instantiate(page.pagePrefab,pageTransform.position,pageTransform.rotation, pageTransform);
                 _instantiatedPages.Add(instantiatedPage);
             }
         }
 
-        if (_instantiatedPages != null)
+        if (_instantiatedPages is not null)
         {
             SelectPage(_selectedPageIndex);
         }
@@ -34,7 +34,7 @@ public class PageExaminationController : MonoBehaviour
         {
             return;
         }
-        if (_selectedPageIndex == _instantiatedPages.Count - 1)
+        if (_selectedPageIndex == _instantiatedPages.Count-1)
         {
             return;
         }
@@ -62,7 +62,7 @@ public class PageExaminationController : MonoBehaviour
         GameObject nextPage = _instantiatedPages[_selectedPageIndex];
         nextPage.transform.localPosition = new Vector3(0, -1, 0);
         nextPage.SetActive(true);
-        Animator animator = nextPage.GetComponent<Animator>();
+        Animator animator=nextPage.GetComponent<Animator>();
         animator.enabled = true;
         animator.SetTrigger("Turn");
         for (int i = 0; i < animationFramesCount; i++)
@@ -78,22 +78,22 @@ public class PageExaminationController : MonoBehaviour
         _isAnimationPlaying = true;
         GameObject previousPage = _instantiatedPages[_selectedPageIndex];
         GameObject currentPage = _instantiatedPages[_selectedPageIndex + 1];
-        Animator animator = currentPage.GetComponent<Animator>();
+        Animator animator=currentPage.GetComponent<Animator>();
         animator.enabled = true;
         animator.SetTrigger("ReverseTurn");
         yield return new WaitForEndOfFrame();
         previousPage.SetActive(true);
         for (int i = 0; i < animationFramesCount; i++)
-        {
+        { 
             yield return null;
         }
         SelectPage(_selectedPageIndex);
         _isAnimationPlaying = false;
     }
-
+    
     private void SelectPage(int pageIndex)
     {
-
+        
         for (int i = 0; i < _instantiatedPages.Count; i++)
         {
             if (i == pageIndex)
@@ -111,9 +111,9 @@ public class PageExaminationController : MonoBehaviour
     {
         foreach (var page in _instantiatedPages)
         {
-            if (page)
+            if (page is not null)
             {
-                Destroy(page);
+                Destroy(page);    
             }
         }
         _instantiatedPages.Clear();

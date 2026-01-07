@@ -21,7 +21,7 @@ public class PlayerItemsInteractionController : MonoBehaviour
 
     void Update()
     {
-        if (itemInHand == null)
+        if (itemInHand is null)
         {
             return;
         }

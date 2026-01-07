@@ -8,7 +8,6 @@ public class IntractableObjectController : MonoBehaviour
     private PlayerLookingController _playerLookingController;
     private LayerMask _intractableObjectLayerMask;
     private IntractableObjectUIController _intractableObjectUIController;
-
     protected virtual void Start()
     {
         _intractableObjectUIController = FindFirstObjectByType<IntractableObjectUIController>();
@@ -19,7 +18,7 @@ public class IntractableObjectController : MonoBehaviour
     private void Update()
     {
         GameObject result = _playerLookingController.GetInSightGameObject(_intractableObjectLayerMask);
-        if (!result)
+        if (result is null)
         {
             if (_intractableObjectUIController.isEnable)
             {

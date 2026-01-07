@@ -6,7 +6,7 @@ public class FlashlightManager : MonoBehaviour
     public bool isFlashlightEnabled = false;
     private bool _hasModInstalled;
     private PlayerInventoryController _playerInventoryController;
-
+    
     private void Start()
     {
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
@@ -15,14 +15,14 @@ public class FlashlightManager : MonoBehaviour
 
     private void CheckForItemInHand(GameObject gameObject)
     {
-        ItemBehaviour item = gameObject.GetComponent<ItemBehaviour>();
+        ItemBehaviour item= gameObject.GetComponent<ItemBehaviour>();
         if (item is FlashlightController)
         {
             if (_hasModInstalled)
             {
                 print("installing mod on flashlight");
                 item.GetComponent<FlashlightController>().InstallMod();
-            }
+            }        
         }
     }
 
@@ -33,7 +33,7 @@ public class FlashlightManager : MonoBehaviour
         {
             if (item.name == "Flashlight")
             {
-                _hasModInstalled = true;
+                _hasModInstalled=true;
                 return true;
             }
         }

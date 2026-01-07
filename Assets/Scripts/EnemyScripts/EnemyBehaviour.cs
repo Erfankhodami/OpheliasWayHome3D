@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,10 +9,11 @@ using SuspicionMeterEnums;
 
 public class EnemyBehaviour : MonoBehaviour
 {
+    
     public NavMeshAgent agent;
-    public float patrollingSpeed = 2;
-    public float chaseSpeed = 5;
-    public float investigateSpeed = 1;
+    public float patrollingSpeed=2;
+    public float chaseSpeed=5;
+    public float investigateSpeed=1;
     [SerializeField] SuspicionMeterState state = SuspicionMeterState.Cool;
     private List<PatrolPointsController> _patrolPoints;
     private IEnemyState _currentState;
@@ -19,7 +21,7 @@ public class EnemyBehaviour : MonoBehaviour
     private PlayerSoundController _playerSoundController;
     private FlashlightManager _flashlightManager;
     private SuspicionMeterController _suspicionMeterController;
-
+    
     private void Start()
     {
         _suspicionMeterController = GetComponent<SuspicionMeterController>();
@@ -29,7 +31,7 @@ public class EnemyBehaviour : MonoBehaviour
         _player = FindFirstObjectByType<PlayerMovementController>().gameObject;
         _playerSoundController = _player.GetComponent<PlayerSoundController>();
         _currentState = new PatrolState(this);
-        StartCoroutine(_suspicionMeterController.UpdateSuspicion(_player, _flashlightManager, _playerSoundController));
+        StartCoroutine(_suspicionMeterController.UpdateSuspicion(_player,_flashlightManager,_playerSoundController));
     }
 
     private void Update()
@@ -75,7 +77,7 @@ public class EnemyBehaviour : MonoBehaviour
         agent.SetDestination(_player.transform.position);
     }
 
-
+    
 
     public void Patrol()
     {
@@ -89,7 +91,7 @@ public class EnemyBehaviour : MonoBehaviour
 
     public void Investigate()
     {
-
+        
     }
 
     IEnumerator StopMovementForSeconds(float time)

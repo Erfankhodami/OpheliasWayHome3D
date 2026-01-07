@@ -127,73 +127,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &8037428170108266326
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2297081264010485038}
-  - component: {fileID: 274222973889660079}
-  - component: {fileID: 1941608736196600070}
-  m_Layer: 10
-  m_Name: RememberPageDialog
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2297081264010485038
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8037428170108266326}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.028805934, y: -0.6843382, z: -0.027074862, w: 0.7280923}
-  m_LocalPosition: {x: 0.0021054968, y: 0.0031933913, z: 0.0018976915}
-  m_LocalScale: {x: 0.005043191, y: 0.02210048, z: 0.023350885}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3911018736247411921}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &274222973889660079
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8037428170108266326}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1941608736196600070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8037428170108266326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc66712d9f344aa798fd6e233a1ab47f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dialogSequence: {fileID: 11400000, guid: 44d86bae3f2b76445b2e12f01ec6fcba, type: 2}
 --- !u!1001 &3588247043821400890
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -276,9 +209,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6e3b2f7f93e42c84bbe008552e1029ca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2459129180348105050}
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6e3b2f7f93e42c84bbe008552e1029ca, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2297081264010485038}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6e3b2f7f93e42c84bbe008552e1029ca, type: 3}
       insertIndex: -1

@@ -48,7 +48,7 @@ public class PlayerDrawingBookController : MonoBehaviour
         }
 
         GameObject _gameObject = CheckForGameobject();
-        if (_gameObject)
+        if (_gameObject is not null)
         {
             if (_gameObject.CompareTag("Page"))
             {

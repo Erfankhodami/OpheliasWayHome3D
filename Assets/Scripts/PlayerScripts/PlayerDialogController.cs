@@ -34,14 +34,14 @@ public class PlayerDialogController : Singleton<PlayerDialogController>
         // ReSharper disable once ReplaceWithSingleAssignment.False
         bool isDialogHere = false;
         DialogSequence dialogSequence = null;
-        if (inSightGameObject)
+        if (inSightGameObject is not null)
         {
             isDialogHere = true;
             dialogHolder = inSightGameObject;
             dialogSequence = dialogHolder.GetComponent<DialogHolder>().dialogSequence;
         }
 
-        if (dialogGameObject)
+        if (dialogGameObject is not null)
         {
             isDialogHere = true;
             dialogHolder = dialogGameObject;

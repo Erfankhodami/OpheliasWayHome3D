@@ -4,12 +4,11 @@ public class PlayerCrouchingController : MonoBehaviour
 {
     [SerializeField] private float crouchSize;
     [SerializeField] private float crouchSpeed = 5;
-    [SerializeField] private bool _canCrouch;
     public KeyCode crouchKey = KeyCode.LeftControl;
     private PlayerMovementController _playerMovementController;
     private CapsuleCollider _playerCollider;
     private float _normalSize;
-
+    private bool _canCrouch;
     void Start()
     {
         _playerMovementController = GetComponent<PlayerMovementController>();

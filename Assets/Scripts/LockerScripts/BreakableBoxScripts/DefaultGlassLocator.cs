@@ -1,12 +1,11 @@
 using System;
 using UnityEngine;
 
-public class DefaultGlassLocator : MonoBehaviour, IEnvInteractable
+public class DefaultGlassLocator : MonoBehaviour
 {
     public BreakableBoxController breakableBoxController;
-
-    public void Interact()
-    {
+    
+    public void Break(){
         breakableBoxController.Break();
     }
 }

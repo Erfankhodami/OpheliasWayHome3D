@@ -6,6 +6,6 @@ public class HammerEventBridge : MonoBehaviour
 
     public void Hit()
     {
-        hammerController.Hit();
+        //hammerController.Hit();
     }
 }

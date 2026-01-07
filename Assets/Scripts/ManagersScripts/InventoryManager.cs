@@ -3,19 +3,22 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class InventoryManager : Singleton<InventoryManager>
+public class InventoryManager : MonoBehaviour
 {
-
-    public List<InventoryItem> inventoryItems = new();
+    public static InventoryManager instance;
+    public List<InventoryItem> inventoryItems = new List<InventoryItem>();
     private PlayerInventoryController _playerInventoryController;
-
-    public Action<InventoryItem> OnItemAdded;
-    public Action<InventoryItem> OnItemRemoved;
-
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
-        DontDestroyOnLoad(gameObject);
+        if (instance is null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void Start()
@@ -23,26 +26,25 @@ public class InventoryManager : Singleton<InventoryManager>
         StartCoroutine(Setup());
     }
 
-    private IEnumerator Setup()
+    IEnumerator Setup()
     {
         yield return new WaitForEndOfFrame();
         _playerInventoryController = FindFirstObjectByType<PlayerInventoryController>();
         foreach (var item in inventoryItems)
         {
             _playerInventoryController.AddItemToInventory(item);
-            OnItemAdded?.Invoke(item);
         }
     }
-
+    
     public void AddItemToInventory(InventoryItem item)
     {
         inventoryItems.Add(item);
-        OnItemAdded?.Invoke(item);
     }
 
     public void RemoveItemFromInventory(InventoryItem item)
     {
         inventoryItems.Remove(item);
-        OnItemRemoved?.Invoke(item);
     }
+
+    
 }

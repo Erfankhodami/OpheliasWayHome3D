@@ -12,7 +12,7 @@ public class PlayerMovementController : MonoBehaviour
     [HideInInspector] public bool isCrouching = false;
     [HideInInspector] public bool isWalking;
     [HideInInspector] public bool isRunning = false;
-    [SerializeField] private bool _canMove = true;
+    private bool _canMove = true;
     void Start()
     {
         _playerRigidbody = GetComponent<Rigidbody>();

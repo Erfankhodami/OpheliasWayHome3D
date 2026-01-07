@@ -1,17 +1,9 @@
-
-using UnityEngine;
-
-#if UNITY_EDITOR
-
+/*using UnityEngine;
 using UnityEditor;
-
-#endif
 
 [ExecuteInEditMode]
 public class TreeSpawnerEditor : MonoBehaviour
 {
-#if UNITY_EDITOR
-
     [Header("Tree Settings")]
     public GameObject treePrefab;
     public int treeCount = 100;
@@ -41,6 +33,4 @@ public class TreeSpawnerEditor : MonoBehaviour
             tree.transform.position = position;
         }
     }
-#endif
-}
-
+}*/

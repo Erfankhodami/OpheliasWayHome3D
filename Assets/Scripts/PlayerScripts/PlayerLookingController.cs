@@ -6,9 +6,9 @@ public class PlayerLookingController : MonoBehaviour
     public FirstPersonCamController firstPersonCamController;
     [SerializeField] private float sensitivity;
     [SerializeField] private float rayDistance;
-    [SerializeField] private bool _lock;
     private PlayerMovementController _playerMovementController;
     private float _xRotation;
+    private bool _lock;
 
     private void Start()
     {

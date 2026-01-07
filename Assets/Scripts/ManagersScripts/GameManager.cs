@@ -10,26 +10,17 @@ public class GameManager : MonoBehaviour
     public UnityEvent onContinue;
 
     public KeyCode pauseMenuKeycode = KeyCode.Escape;
-    public bool isGamePaused = false;
-
     private void Update()
     {
         if (Input.GetKeyDown(pauseMenuKeycode))
         {
-            if (!isGamePaused)
-            {
-                PauseGame();
-            }
-            else
-            {
-                Continue();
-            }
+            onPause.Invoke();
+            PauseGame();
         }
     }
 
     public void PauseGame()
     {
-        onPause.Invoke();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0;
@@ -37,9 +28,9 @@ public class GameManager : MonoBehaviour
 
     public void Continue()
     {
-        onContinue.Invoke();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        onContinue.Invoke();
         Time.timeScale = 1;
     }
 }
