@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spray
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
   name: Spray
-  iconPrefab: {fileID: 8663994064567043214, guid: dcdd597582a2fcc4ea84d98131e04d91, type: 3}
-  modelPrefab: {fileID: 1619145799639233683, guid: cb634855befe8354482584f3850f9e50, type: 3}
-  inHandPrefab: {fileID: 1619145799639233683, guid: 743735b27a36c2d478653bedab9f1d7f, type: 3}
+  iconPrefab: {fileID: 8663994064567043214, guid: b7348a0c3bf79fc4598099bb384ff35e, type: 3}
+  modelPrefab: {fileID: 3188744457739023448, guid: 12c02dd027ba2e14b96a92ade1d0271a, type: 3}
+  inHandPrefab: {fileID: 3188744457739023448, guid: 7d6a04fad9692e443b14070f3b387595, type: 3}
   consumable: 0

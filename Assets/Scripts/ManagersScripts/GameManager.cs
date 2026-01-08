@@ -31,6 +31,6 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         onContinue.Invoke();
-        Time.timeScale = 1;
+        Time.timeScale = 5;
     }
 }

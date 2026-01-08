@@ -48,25 +48,7 @@ public class PlayerInventoryController : MonoBehaviour
                     PickupItem(_inSightGameObject);
                 }
             }
-
-            if (_inHandItemGameObject is not null)
-            {
-                if (_inHandItemBehaviour is not null)
-                {
-                    if (_inSightGameObject.CompareTag("Locker"))
-                    {
-                            _inHandItemBehaviour.ShowGuide(_inSightGameObject);
-                    }
-                }
-            }
-        }
-
-        if (_inSightGameObject is null || !_inSightGameObject.CompareTag("Locker"))
-        {
-            if (_inHandItemBehaviour is not null)
-            {
-                _inHandItemBehaviour.isGuideShowedOnce = false;
-            }
+            
         }
 
 

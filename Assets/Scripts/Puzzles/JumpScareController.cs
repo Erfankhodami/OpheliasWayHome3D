@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class JumpScareController : MonoBehaviour
 {
     public bool shouldPlay=true;
-    
+    public UnityEvent onScare;
     
     private void OnTriggerEnter(Collider other)
     {
@@ -20,6 +21,11 @@ public class JumpScareController : MonoBehaviour
 
     private void PlayJumpScare()
     {
-        FindFirstObjectByType<JumpscareCameraShake>().TriggerJumpscareShake();
+        onScare.Invoke();
+    }
+
+    public void Kill()
+    {
+        shouldPlay = false;
     }
 }

@@ -6,13 +6,13 @@ public class HammerHeadController : MonoBehaviour
 {
     [SerializeField] private float headRadius=.2f;
     private Transform _head;
-    private LayerMask _glassMask;
+    private LayerMask _BreakableMask;
     private Animator _animator;
     private void Start()
     {
         _animator = transform.GetComponentInChildren<Animator>();
         _head = FindFirstObjectByType<HammerHeadLocator>().transform;
-        _glassMask=LayerMask.GetMask("Glass");
+        _BreakableMask=LayerMask.GetMask("Glass");
     }
 
     private void Update()
@@ -21,10 +21,10 @@ public class HammerHeadController : MonoBehaviour
         {
             return;   
         }
-        Collider[] hits=Physics.OverlapSphere(_head.position, headRadius, _glassMask);
+        Collider[] hits=Physics.OverlapSphere(_head.position, headRadius, _BreakableMask);
         if (hits.Length > 0)
         {
-            hits[0].gameObject.GetComponentInParent<DefaultGlassLocator>().Break();
+            hits[0].gameObject.GetComponentInParent<BreakableInterface>().Break();
         }
     }
 

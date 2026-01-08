@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LockerController : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class LockerController : MonoBehaviour
     private Animator _animator;
     private Collider _collider;
     private BoxCollider _boxCollider;
+    public UnityEvent onOpen;
 
     private void Start()
     {
@@ -16,6 +18,7 @@ public class LockerController : MonoBehaviour
 
     public void OpenLocker()
     {
+        onOpen.Invoke();
         _collider.enabled = false;
         _animator.SetBool("Open",true);
         HideSpotController hideSpotController=GetComponent<HideSpotController>();
